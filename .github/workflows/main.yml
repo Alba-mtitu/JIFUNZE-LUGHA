@@ -1,0 +1,320 @@
+# HATUA YA 2: ANDROID APK + ICON YA VIPUTO VYA MAZUNGUMZO + SAUTI YA MATAMSHI + NOTIFICATIONS + IPHONE PWA!
+#
+# JINSI YA KUTUMIA:
+# 1. Bonyeza Copy chini ya meseji hii.
+# 2. Kwenye repo lako jipya la Jifunze Lugha (GitHub Chrome) -> Code -> Add file -> Create new file.
+# 3. Andika jina la faili:  .github/workflows/main.yml
+# 4. Paste code zote, FUTA mstari wa kwanza (```yaml) na mstari wa mwisho (```), kisha Commit changes!
+# 5. Nenda Settings -> Pages -> chagua Source: "GitHub Actions" (kwa ajili ya link ya iPhone).
+# 6. Subiri dakika ~3 kwenye Actions:
+#    - Utapata "app-debug.apk" moja kwa moja (bila zip!) kwenye Artifacts!
+#    - Link ya iPhone itawaka kwenye https://<jina-lako>.github.io/<jina-la-repo>/
+
+name: Build JIFUNZE LUGHA (Android + iPhone)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Capacitor & Android
+        run: |
+          npm init -y
+          npm install @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8
+          echo '{"appId":"com.jifunze.lugha","appName":"JIFUNZE LUGHA","webDir":"www"}' > capacitor.config.json
+          npx cap add android
+
+      - name: Add Speech Bubbles App Icon & Notification Icon
+        run: |
+          mkdir -p android/app/src/main/res/drawable android/app/src/main/res/mipmap-anydpi-v26
+
+          cat << 'EOF' > android/app/src/main/res/drawable/jifunze_icon_bg.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#0B1219" android:pathData="M0,0h108v108h-108z"/>
+              <path android:fillColor="#112A27" android:pathData="M54,54m-42,0a42,42 0,1 1,84 0a42,42 0,1 1,-84 0"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > android/app/src/main/res/drawable/jifunze_icon_fg.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#F59E0B" android:pathData="M55,28 L73,28 A9,9 0,0 1,82 37 L82,47 A9,9 0,0 1,73 56 L77,63 L67,56 L55,56 A9,9 0,0 1,46 47 L46,37 A9,9 0,0 1,55 28 Z"/>
+              <path android:fillColor="#10B981" android:strokeColor="#0B1219" android:strokeWidth="2.5" android:pathData="M36,42 L56,42 A10,10 0,0 1,66 52 L66,62 A10,10 0,0 1,56 72 L39,72 L27,80 L31,70 A10,10 0,0 1,26 62 L26,52 A10,10 0,0 1,36 42 Z"/>
+              <path android:fillColor="#FFFFFF" android:pathData="M39,57m-2.7,0a2.7,2.7 0,1 1,5.4 0a2.7,2.7 0,1 1,-5.4 0"/>
+              <path android:fillColor="#FFFFFF" android:pathData="M46,57m-2.7,0a2.7,2.7 0,1 1,5.4 0a2.7,2.7 0,1 1,-5.4 0"/>
+              <path android:fillColor="#FFFFFF" android:pathData="M53,57m-2.7,0a2.7,2.7 0,1 1,5.4 0a2.7,2.7 0,1 1,-5.4 0"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > android/app/src/main/res/drawable/ic_notif_bubble.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#FFFFFF" android:pathData="M20,2H4C2.9,2 2,2.9 2,4v18l4,-4h14c1.1,0 2,-0.9 2,-2V4C22,2.9 21.1,2 20,2z"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@drawable/jifunze_icon_bg"/>
+              <foreground android:drawable="@drawable/jifunze_icon_fg"/>
+              <monochrome android:drawable="@drawable/jifunze_icon_fg"/>
+          </adaptive-icon>
+          EOF
+          cp android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+
+      - name: Add Native TTS, Motivational Reminders & Manifest
+        run: |
+          python3 -c '
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p).read()
+          perms = """    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+              <uses-permission android:name="android.permission.INTERNET" />
+          """
+          rec = """        <receiver android:name="com.jifunze.lugha.ReminderReceiver" android:exported="false" />
+              </application>"""
+          s = s.replace("<application", perms + "<application", 1).replace("</application>", rec, 1)
+          open(p, "w").write(s)
+          '
+
+          cat << 'EOF' > android/app/src/main/java/com/jifunze/lugha/ReminderReceiver.java
+          package com.jifunze.lugha;
+
+          import android.app.*;
+          import android.content.*;
+          import android.os.Build;
+
+          public class ReminderReceiver extends BroadcastReceiver {
+              public static final String CHANNEL_ID = "jifunze_reminders";
+              private static final String[] QUOTES = {
+                  "Dakika 5 za mazoezi leo zinatosha! Njoo ujifunze maneno mapya.",
+                  "Usipoteze Streak yako! Kichina, Kikorea, Kiingereza au Kihispania vinakusubiri.",
+                  "Neno moja kila siku ni hatua kubwa. Ingia ufanye Quiz ya leo!",
+                  "Hongera kwa bidii yako! Rudi ucheze Flashcards ujiongezee XP."
+              };
+
+              @Override public void onReceive(Context ctx, Intent intent) {
+                  String title = intent.getStringExtra("title");
+                  String body = intent.getStringExtra("body");
+                  if (title == null) title = "🔥 Jifunze Lugha — Muda wa Somo!";
+                  if (body == null) body = QUOTES[(int) (System.currentTimeMillis() % QUOTES.length)];
+                  showNotif(ctx, title, body);
+              }
+
+              public static void showNotif(Context ctx, String title, String body) {
+                  try {
+                      NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+                      if (nm == null) return;
+                      if (Build.VERSION.SDK_INT >= 26) {
+                          NotificationChannel ch = new NotificationChannel(CHANNEL_ID, "Motisha & Ukumbusho", NotificationManager.IMPORTANCE_DEFAULT);
+                          nm.createNotificationChannel(ch);
+                      }
+                      PendingIntent pi = PendingIntent.getActivity(ctx, 0, new Intent(ctx, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                      Notification.Builder nb = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(ctx, CHANNEL_ID) : new Notification.Builder(ctx);
+                      nb.setSmallIcon(R.drawable.ic_notif_bubble).setContentTitle(title).setContentText(body)
+                        .setStyle(new Notification.BigTextStyle().bigText(body)).setAutoCancel(true).setContentIntent(pi);
+                      nm.notify(202, nb.build());
+                  } catch (Exception ignored) {}
+              }
+          }
+          EOF
+
+          cat << 'EOF' > android/app/src/main/java/com/jifunze/lugha/JifunzeNativePlugin.java
+          package com.jifunze.lugha;
+
+          import android.Manifest;
+          import android.app.*;
+          import android.content.*;
+          import android.content.pm.PackageManager;
+          import android.os.Build;
+          import android.speech.tts.TextToSpeech;
+          import androidx.core.app.ActivityCompat;
+          import androidx.core.content.ContextCompat;
+          import com.getcapacitor.*;
+          import com.getcapacitor.annotation.*;
+          import java.util.*;
+
+          @CapacitorPlugin(name = "JifunzeNative")
+          public class JifunzeNativePlugin extends Plugin {
+              private TextToSpeech tts;
+              private boolean ttsReady = false;
+              private boolean askedNotif = false;
+
+              @Override public void load() {
+                  tts = new TextToSpeech(getContext(), status -> {
+                      ttsReady = (status == TextToSpeech.SUCCESS);
+                  });
+              }
+
+              @Override protected void handleOnDestroy() {
+                  if (tts != null) { tts.stop(); tts.shutdown(); }
+              }
+
+              @PluginMethod public void speak(PluginCall call) {
+                  String text = call.getString("text", "");
+                  String lang = call.getString("lang", "en-US");
+                  float rate = call.getFloat("rate", 0.95f);
+                  if (!ttsReady || text.isEmpty()) { call.reject("TTS unavailable"); return; }
+
+                  int res = tts.setLanguage(Locale.forLanguageTag(lang));
+                  if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+                      call.reject("Voice missing");
+                      return;
+                  }
+                  tts.setSpeechRate(rate);
+                  tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "jl_tts");
+                  call.resolve();
+              }
+
+              private void ensureNotifPerm() {
+                  if (Build.VERSION.SDK_INT >= 33 && !askedNotif && getActivity() != null) {
+                      if (ContextCompat.checkSelfPermission(getContext(), Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                          askedNotif = true;
+                          getActivity().runOnUiThread(() -> ActivityCompat.requestPermissions(getActivity(), new String[]{ Manifest.permission.POST_NOTIFICATIONS }, 9101));
+                      }
+                  }
+              }
+
+              @PluginMethod public void showMotivationNow(PluginCall call) {
+                  ensureNotifPerm();
+                  ReminderReceiver.showNotif(getContext(), call.getString("title", "🔥 Jifunze Lugha"), call.getString("body", "Dakika 5 za somo leo!"));
+                  call.resolve();
+              }
+
+              @PluginMethod public void scheduleReminder(PluginCall call) {
+                  boolean enabled = Boolean.TRUE.equals(call.getBoolean("enabled", true));
+                  int hour = call.getInt("hour", 19);
+                  AlarmManager am = (AlarmManager) getContext().getSystemService(Context.ALARM_SERVICE);
+                  Intent i = new Intent(getContext(), ReminderReceiver.class);
+                  PendingIntent pi = PendingIntent.getBroadcast(getContext(), 77, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+
+                  if (am != null) {
+                      am.cancel(pi);
+                      if (enabled) {
+                          ensureNotifPerm();
+                          Calendar cal = Calendar.getInstance();
+                          cal.set(Calendar.HOUR_OF_DAY, hour);
+                          cal.set(Calendar.MINUTE, 0);
+                          cal.set(Calendar.SECOND, 0);
+                          if (cal.getTimeInMillis() <= System.currentTimeMillis()) cal.add(Calendar.DAY_OF_YEAR, 1);
+                          am.setInexactRepeating(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pi);
+                      }
+                  }
+                  call.resolve();
+              }
+          }
+          EOF
+
+          cat << 'EOF' > android/app/src/main/java/com/jifunze/lugha/MainActivity.java
+          package com.jifunze.lugha;
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+          public class MainActivity extends BridgeActivity {
+              @Override public void onCreate(Bundle s) { registerPlugin(JifunzeNativePlugin.class); super.onCreate(s); }
+          }
+          EOF
+
+      - name: Sync & Build APK
+        run: |
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v7
+        with:
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          archive: false
+
+  deploy-ios-web:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Generate iPhone Icons, Manifest & Offline Service Worker
+        run: |
+          sudo apt-get update && sudo apt-get install -y librsvg2-bin
+
+          cat << 'EOF' > /tmp/jifunze-icon.svg
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+            <rect width="108" height="108" fill="#0B1219"/>
+            <circle cx="54" cy="54" r="42" fill="#112A27"/>
+            <path d="M55,28 L73,28 A9,9 0,0 1,82 37 L82,47 A9,9 0,0 1,73 56 L77,63 L67,56 L55,56 A9,9 0,0 1,46 47 L46,37 A9,9 0,0 1,55 28 Z" fill="#F59E0B"/>
+            <path d="M36,42 L56,42 A10,10 0,0 1,66 52 L66,62 A10,10 0,0 1,56 72 L39,72 L27,80 L31,70 A10,10 0,0 1,26 62 L26,52 A10,10 0,0 1,36 42 Z" fill="#10B981" stroke="#0B1219" stroke-width="2.5"/>
+            <circle cx="39" cy="57" r="2.7" fill="#FFFFFF"/>
+            <circle cx="46" cy="57" r="2.7" fill="#FFFFFF"/>
+            <circle cx="53" cy="57" r="2.7" fill="#FFFFFF"/>
+          </svg>
+          EOF
+
+          rsvg-convert -w 180 -h 180 /tmp/jifunze-icon.svg -o www/icon-180.png
+          rsvg-convert -w 192 -h 192 /tmp/jifunze-icon.svg -o www/icon-192.png
+          rsvg-convert -w 512 -h 512 /tmp/jifunze-icon.svg -o www/icon-512.png
+
+          cat << 'EOF' > www/manifest.json
+          {
+            "name": "JIFUNZE LUGHA",
+            "short_name": "Jifunze",
+            "description": "Jifunze Kiingereza, Kihispania, Kifaransa, Kichina na Kikorea kwa Kiswahili",
+            "start_url": "./",
+            "scope": "./",
+            "display": "standalone",
+            "background_color": "#0b0f17",
+            "theme_color": "#0d1117",
+            "icons": [
+              { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+              { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+            ]
+          }
+          EOF
+
+          cat << 'EOF' > www/sw.js
+          const CACHE_NAME = 'jifunze-lugha-v1';
+          const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
+          self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });
+          self.addEventListener('activate', (e) => {
+            e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))));
+            self.clients.claim();
+          });
+          self.addEventListener('fetch', (e) => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(
+              caches.match(e.request).then((c) => c || fetch(e.request).then((r) => {
+                if (r && r.status === 200 && r.type === 'basic') { const cp = r.clone(); caches.open(CACHE_NAME).then((ca) => ca.put(e.request, cp)); }
+                return r;
+              }).catch(() => caches.match('./index.html')))
+            );
+          });
+          EOF
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: 'www'
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
