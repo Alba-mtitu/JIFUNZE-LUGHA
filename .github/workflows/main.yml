@@ -1,13 +1,12 @@
-# HATUA YA 2: ANDROID APK + ICON YA MTU ANASOMA KITABU + SAUTI KWA LUGHA ZOTE 5 + NOTIFICATIONS + IPHONE!
-# (Hakuna mabadiliko yoyote yanayohitajika kwenye www/index.html—icon mpya inabadilika hapa hapa!)
+# HATUA YA 2: ANDROID APK + ICON YA MTU ANASOMA KITABU + SAUTI KWA LUGHA ZOTE 5 + MIC SPEAKING + NOTIFICATIONS + IPHONE!
 #
 # JINSI YA KUTUMIA:
 # 1. Bonyeza Copy chini ya meseji hii.
 # 2. Kwenye repo lako la Jifunze Lugha (GitHub Chrome) -> fungua .github/workflows/main.yml (au Create new file).
 # 3. Paste code zote, FUTA mstari wa kwanza (```yaml) na mstari wa mwisho (```), kisha Commit changes!
-# 4. Nenda Settings -> Pages -> hakikisha Source ni "GitHub Actions".
+# 4. Nenda Settings -> Pages -> hakikisha Source ni "GitHub Actions" (kwa link ya iPhone).
 # 5. Subiri dakika ~3 kwenye Actions:
-#    - Utapata "app-debug.apk" moja kwa moja yenye Sauti za Kichina, Kikorea, Kihispania, Kifaransa & Kiingereza!
+#    - Utapata "app-debug.apk" moja kwa moja (bila zip!) kwenye Artifacts!
 #    - Link ya iPhone itawaka na icon mpya ya Mtu Anasoma Kitabu!
 
 name: Build JIFUNZE LUGHA (Android + iPhone)
@@ -84,13 +83,15 @@ jobs:
           EOF
           cp android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
 
-      - name: Add 5-Language TTS + Cached MP3 Audio, Reminders & Manifest
+      - name: Add 5-Language TTS + Cached MP3 Audio, Mic Permission & Reminders
         run: |
           python3 -c '
           p = "android/app/src/main/AndroidManifest.xml"
           s = open(p).read()
           perms = """    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
               <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.RECORD_AUDIO" />
+              <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
           """
           rec = """        <receiver android:name="com.jifunze.lugha.ReminderReceiver" android:exported="false" />
               </application>"""
@@ -108,10 +109,10 @@ jobs:
           public class ReminderReceiver extends BroadcastReceiver {
               public static final String CHANNEL_ID = "jifunze_reminders";
               private static final String[] QUOTES = {
-                  "Dakika 5 za mazoezi leo zinatosha! Njoo ujifunze maneno mapya.",
+                  "Dakika 5 za mazoezi leo zinatosha! Njoo ufungue ngazi inayofuata.",
                   "Usipoteze Streak yako! Kichina, Kikorea, Kiingereza au Kihispania vinakusubiri.",
-                  "Neno moja kila siku ni hatua kubwa kuelekea ufasaha (A1 -> C2)!",
-                  "Hongera kwa bidii yako! Ingia ucheze Oanisha Picha ujiongezee XP."
+                  "Neno moja kila siku ni hatua kubwa kuelekea ufasaha (A1.01 -> C2.30)!",
+                  "Hongera kwa bidii yako! Ingia ufanye Speaking Assessment ujiongezee XP."
               };
 
               @Override public void onReceive(Context ctx, Intent intent) {
@@ -191,11 +192,9 @@ jobs:
                   float rate = call.getFloat("rate", 0.95f);
                   if (text.isEmpty()) { call.reject("Empty"); return; }
 
-                  // 1. Try native offline Android TTS first
                   if (ttsReady) {
                       Locale loc = Locale.forLanguageTag(lang);
-                      int avail = tts.isLanguageAvailable(loc);
-                      if (avail >= TextToSpeech.LANG_AVAILABLE) {
+                      if (tts.isLanguageAvailable(loc) >= TextToSpeech.LANG_AVAILABLE) {
                           tts.setLanguage(loc);
                           tts.setSpeechRate(rate);
                           tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "jl_tts");
@@ -204,7 +203,6 @@ jobs:
                       }
                   }
 
-                  // 2. Fallback: Play cached MP3 or download once from TTS stream so ALL 5 languages work!
                   new Thread(() -> {
                       try {
                           String tl = lang.startsWith("zh") ? "zh-CN" : (lang.contains("-") ? lang.split("-")[0] : lang);
@@ -360,7 +358,7 @@ jobs:
           {
             "name": "JIFUNZE LUGHA",
             "short_name": "Jifunze",
-            "description": "Jifunze Kiingereza, Kihispania, Kifaransa, Kichina na Kikorea kwa Kiswahili (A1-C2)",
+            "description": "Jifunze Kiingereza, Kihispania, Kifaransa, Kichina na Kikorea (180 Sub-levels)",
             "start_url": "./",
             "scope": "./",
             "display": "standalone",
@@ -374,7 +372,7 @@ jobs:
           EOF
 
           cat << 'EOF' > www/sw.js
-          const CACHE_NAME = 'jifunze-lugha-v2';
+          const CACHE_NAME = 'jifunze-lugha-v3';
           const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
           self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });
           self.addEventListener('activate', (e) => {
