@@ -1,14 +1,11 @@
+
 <!DOCTYPE html>
 <!--
-  JIFUNZE LUGHA v6.0 — COMPLETE EDITION (NO CUT-OFF!)
-  1. Namba KAMILI bila kuruka hata moja:
-     - A1.03: 1, 2, 3 ... 1,000
-     - A2.07: 1,000, 1,001 ... 10,000
-     - B1.05: 10,000, 10,001 ... 100,000
-     - B2.03: 100,000, 100,001 ... 1,000,000
-  2. Kamusi imerekebishwa! Inaonyesha maneno yote mara moja, inatafuta namba yoyote 0–1,000,000, na ina "Tafsiri Online & Hifadhi Offline".
-  3. Kujifunza kwa Picha sasa kunabadilika kulingana na Level (A1–C2) & Sub-level!
-  4. Injini ya kukuza misamiati (Phrase Expander) kwa A1–C2 (+ tayari kupokea pakiti kubwa za vocab-extra.js).
+  JIFUNZE LUGHA v7.0 — TOPIC-MATCHED SUB-LEVELS + 24H REMINDERS + USER PROFILE + 5 THEMES + ZERO-REPEAT GAMES!
+  - Kila sub-level (mf. A1.04 Siku & Muda, A1.05 Familia, A1.06 Vinywaji...) sasa ina masomo yake HALISI yanayoendana na mada!
+  - Namba kamili bila kuruka: A1.03 (1–1,000), A2.07 (1,000–10,000), B1.05 (10,000–100,000), B2.03 (100,000–1,000,000).
+  - Michezo ina sentensi nyingi zisizojirudia (No-Repeat Deck!).
+  - Mipangilio ina: User Profile (Jina, Avatar, Lengo), Themes 5 (pamoja na Light Mode), na Saa zote 24 za Ukumbusho!
 
   JINSI YA KUWEKA:
   1. Bonyeza Copy chini ya meseji hii -> fungua www/index.html kule GitHub -> Edit -> Select All & Paste.
@@ -22,96 +19,107 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="JIFUNZE LUGHA" />
-  <meta name="theme-color" content="#0d1117" />
+  <meta name="theme-color" content="#0b0f17" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <title>JIFUNZE LUGHA</title>
   <style>
     :root { --bg:#0b0f17; --card:#151b28; --soft:#1e2738; --acc:#10b981; --acc2:#f59e0b; --acc3:#38bdf8; --glow:rgba(16,185,129,0.35); --red:#ef4444; --txt:#f8fafc; --mut:#94a3b8; --brd:#263147; --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px); }
+    [data-theme="ocean"] { --bg:#07131f; --card:#0f2136; --soft:#17304d; --acc:#0ea5e9; --acc2:#fbbf24; --acc3:#34d399; --brd:#214266; }
+    [data-theme="sunset"] { --bg:#160d0b; --card:#241512; --soft:#331e19; --acc:#f97316; --acc2:#facc15; --acc3:#38bdf8; --brd:#4a2b24; }
+    [data-theme="royal"] { --bg:#110b1a; --card:#1c132b; --soft:#291c3f; --acc:#a855f7; --acc2:#f59e0b; --acc3:#38bdf8; --brd:#3b2959; }
+    [data-theme="light"] { --bg:#f1f5f9; --card:#ffffff; --soft:#e2e8f0; --acc:#059669; --acc2:#d97706; --acc3:#0284c7; --txt:#0f172a; --mut:#475569; --brd:#cbd5e1; }
+
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; }
-    body { background:#06080d; color:var(--txt); min-height:100vh; min-height:100dvh; display:flex; justify-content:center; }
-    .app-shell { width:100%; max-width:700px; min-height:100vh; min-height:100dvh; background:radial-gradient(circle at 15% 0%,#132a2e 0%,var(--bg) 45%); display:flex; flex-direction:column; border-left:1px solid var(--brd); border-right:1px solid var(--brd); }
-    .top-bar { padding:calc(14px + var(--st)) 16px 10px; background:rgba(11,15,23,0.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--brd); position:sticky; top:0; z-index:20; }
+    body { background:var(--bg); color:var(--txt); min-height:100vh; min-height:100dvh; display:flex; justify-content:center; }
+    .app-shell { width:100%; max-width:700px; min-height:100vh; min-height:100dvh; background:var(--bg); display:flex; flex-direction:column; border-left:1px solid var(--brd); border-right:1px solid var(--brd); }
+    .top-bar { padding:calc(14px + var(--st)) 16px 10px; background:var(--card); border-bottom:1px solid var(--brd); position:sticky; top:0; z-index:20; }
     .top-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
     .brand { display:flex; align-items:center; gap:8px; font-weight:800; font-size:1rem; }
-    .brand-icon { width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,var(--acc),#059669); display:grid; place-items:center; }
+    .brand-icon { width:30px; height:30px; border-radius:9px; background:var(--acc); color:#fff; display:grid; place-items:center; }
     .stats-pills { display:flex; align-items:center; gap:5px; }
     .stat-pill { background:var(--soft); border:1px solid var(--brd); padding:4px 9px; border-radius:999px; font-size:0.72rem; font-weight:700; }
     .lang-strip,.level-strip { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px 0; }
     .lang-strip::-webkit-scrollbar,.level-strip::-webkit-scrollbar { display:none; }
-    .lang-pill { background:var(--card); border:1px solid var(--brd); color:var(--mut); padding:7px 12px; border-radius:999px; font-size:0.8rem; font-weight:600; cursor:pointer; white-space:nowrap; display:flex; align-items:center; gap:5px; }
-    .lang-pill.active { background:var(--acc); border-color:var(--acc); color:#041d15; font-weight:800; }
+    .lang-pill { background:var(--soft); border:1px solid var(--brd); color:var(--mut); padding:7px 12px; border-radius:999px; font-size:0.8rem; font-weight:600; cursor:pointer; white-space:nowrap; display:flex; align-items:center; gap:5px; }
+    .lang-pill.active { background:var(--acc); border-color:var(--acc); color:#fff; font-weight:800; }
     .lvl-chip { background:var(--soft); border:1px solid var(--brd); color:var(--mut); padding:7px 12px; border-radius:12px; font-size:0.78rem; font-weight:700; cursor:pointer; white-space:nowrap; }
-    .lvl-chip.active { background:rgba(56,189,248,0.16); border-color:var(--acc3); color:#7dd3fc; }
+    .lvl-chip.active { background:var(--acc3); border-color:var(--acc3); color:#fff; }
     .main-scroll { flex:1; overflow-y:auto; padding:14px 16px calc(92px + var(--sb)); display:flex; flex-direction:column; gap:12px; }
     .card { background:var(--card); border:1px solid var(--brd); border-radius:18px; padding:15px; }
-    .cefr-banner { background:linear-gradient(135deg,#0f2925 0%,#161f33 100%); border:1px solid #22544a; border-radius:18px; padding:14px 16px; }
-    .progress-track { width:100%; height:8px; background:#0b111c; border-radius:999px; overflow:hidden; margin-top:8px; }
-    .progress-fill { height:100%; background:linear-gradient(90deg,var(--acc),#34d399); transition:width 0.3s ease; }
+    .cefr-banner { background:linear-gradient(135deg,var(--soft) 0%,var(--card) 100%); border:1.5px solid var(--acc); border-radius:18px; padding:14px 16px; }
+    .progress-track { width:100%; height:8px; background:var(--bg); border-radius:999px; overflow:hidden; margin-top:8px; }
+    .progress-fill { height:100%; background:var(--acc); transition:width 0.3s ease; }
     .sublevels-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
     @media (min-width:520px) { .sublevels-grid { grid-template-columns:repeat(5,1fr); } }
     .sub-tile { background:var(--card); border:1.5px solid var(--brd); border-radius:14px; padding:10px 6px; text-align:center; cursor:pointer; display:flex; flex-direction:column; gap:3px; align-items:center; }
-    .sub-tile.current { border-color:var(--acc); background:rgba(16,185,129,0.12); box-shadow:0 0 12px rgba(16,185,129,0.22); }
-    .sub-tile.completed { border-color:var(--acc); background:rgba(16,185,129,0.18); }
+    .sub-tile.current { border-color:var(--acc); box-shadow:0 0 10px var(--glow); }
+    .sub-tile.completed { border-color:var(--acc); background:var(--soft); }
     .sub-tile.locked { opacity:0.48; cursor:not-allowed; }
     .sub-code { font-size:0.86rem; font-weight:800; }
     .sub-name { font-size:0.65rem; color:var(--mut); line-height:1.2; height:2.4em; overflow:hidden; }
-    .gate-card { background:#101622; border:1px solid #2b3a55; border-radius:16px; padding:13px; display:flex; flex-direction:column; gap:7px; }
-    .gate-row { display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; padding:7px 10px; border-radius:10px; background:var(--card); }
-    .gate-row.pass { color:#6ee7b7; border:1px solid rgba(16,185,129,0.45); }
+    .gate-card { background:var(--card); border:1.5px solid var(--brd); border-radius:16px; padding:13px; display:flex; flex-direction:column; gap:7px; }
+    .gate-row { display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; padding:7px 10px; border-radius:10px; background:var(--soft); }
+    .gate-row.pass { color:var(--acc); border:1px solid var(--acc); }
     .module-box { background:var(--card); border:1px solid var(--brd); border-radius:16px; padding:14px; display:flex; flex-direction:column; gap:8px; }
     .module-head { font-weight:800; font-size:0.88rem; color:var(--acc3); display:flex; justify-content:space-between; gap:6px; }
     .lesson-btn { background:var(--soft); border:1px solid var(--brd); border-radius:12px; padding:10px 12px; color:var(--txt); display:flex; justify-content:space-between; align-items:center; cursor:pointer; text-align:left; font-size:0.84rem; gap:8px; }
-    .lesson-btn.done { border-color:rgba(16,185,129,0.55); }
+    .lesson-btn.done { border-color:var(--acc); }
     .action-row-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
     .stage-btn { background:var(--soft); border:1.5px solid var(--brd); border-radius:14px; padding:12px 6px; color:var(--txt); font-weight:700; font-size:0.78rem; cursor:pointer; text-align:center; }
-    .stage-btn.pass { border-color:var(--acc); background:rgba(16,185,129,0.16); color:#6ee7b7; }
-    .stage-btn.highlight { border-color:var(--acc2); color:#fcd34d; }
+    .stage-btn.pass { border-color:var(--acc); color:var(--acc); }
+    .stage-btn.highlight { border-color:var(--acc2); color:var(--acc2); }
     .word-card { background:var(--card); border:1px solid var(--brd); border-radius:16px; padding:13px; display:flex; flex-direction:column; gap:6px; }
-    .word-target { font-size:1.12rem; font-weight:800; color:#fff; }
-    .word-roman { font-size:0.8rem; color:#93c5fd; }
-    .word-pron { font-size:0.76rem; color:#fcd34d; }
-    .word-sw { font-size:0.88rem; font-weight:600; color:#6ee7b7; padding-top:6px; border-top:1px solid var(--brd); }
-    .grammar-tip { background:rgba(56,189,248,0.1); border-left:3px solid var(--acc3); padding:8px 11px; border-radius:10px; font-size:0.78rem; color:#bae6fd; line-height:1.4; }
-    .num-pager { display:flex; justify-content:space-between; align-items:center; gap:6px; background:#101622; padding:10px; border-radius:14px; border:1px solid var(--brd); flex-wrap:wrap; }
-    .hidden-word-box { background:linear-gradient(135deg,#1b2234,#111622); border:2px dashed #3b4b6b; border-radius:16px; padding:20px 14px; text-align:center; margin:10px 0; cursor:pointer; }
+    .word-target { font-size:1.12rem; font-weight:800; }
+    .word-roman { font-size:0.8rem; color:var(--acc3); }
+    .word-pron { font-size:0.76rem; color:var(--acc2); }
+    .word-sw { font-size:0.88rem; font-weight:600; color:var(--acc); padding-top:6px; border-top:1px solid var(--brd); }
+    .grammar-tip { background:var(--soft); border-left:3px solid var(--acc3); padding:8px 11px; border-radius:10px; font-size:0.78rem; color:var(--mut); line-height:1.4; }
+    .num-pager { display:flex; justify-content:space-between; align-items:center; gap:6px; background:var(--card); padding:10px; border-radius:14px; border:1px solid var(--brd); flex-wrap:wrap; }
+    .hidden-word-box { background:var(--soft); border:2px dashed var(--brd); border-radius:16px; padding:20px 14px; text-align:center; margin:10px 0; cursor:pointer; }
     .hidden-word-box.revealed { border-style:solid; border-color:var(--acc); }
-    .text-input,.search-box { width:100%; background:#0d131d; color:var(--txt); border:1.5px solid var(--brd); border-radius:12px; padding:11px 12px; font-size:0.94rem; outline:none; }
+    .text-input,.search-box { width:100%; background:var(--bg); color:var(--txt); border:1.5px solid var(--brd); border-radius:12px; padding:11px 12px; font-size:0.94rem; outline:none; }
     .text-input:focus,.search-box:focus { border-color:var(--acc); }
-    .blitz-hud { display:flex; justify-content:space-between; align-items:center; background:#101622; padding:10px 14px; border-radius:14px; border:1px solid var(--brd); font-weight:800; margin-bottom:10px; }
-    .mic-btn { width:80px; height:80px; border-radius:50%; background:var(--acc); color:#041d15; border:none; font-size:2rem; display:grid; place-items:center; margin:12px auto; cursor:pointer; box-shadow:0 0 24px var(--glow); }
-    .mic-btn.listening { background:var(--red); color:#fff; animation:pulseMic 0.9s infinite alternate; }
+    .blitz-hud { display:flex; justify-content:space-between; align-items:center; background:var(--soft); padding:10px 14px; border-radius:14px; border:1px solid var(--brd); font-weight:800; margin-bottom:10px; }
+    .mic-btn { width:80px; height:80px; border-radius:50%; background:var(--acc); color:#fff; border:none; font-size:2rem; display:grid; place-items:center; margin:12px auto; cursor:pointer; }
+    .mic-btn.listening { background:var(--red); animation:pulseMic 0.9s infinite alternate; }
     @keyframes pulseMic { from { transform:scale(1); } to { transform:scale(1.08); } }
     .btn-sm { background:var(--soft); border:1px solid var(--brd); color:var(--txt); padding:7px 11px; border-radius:999px; font-size:0.75rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:4px; }
-    .btn-sm.primary { background:var(--acc); border-color:var(--acc); color:#041d15; font-weight:800; }
-    .cta-full { width:100%; background:var(--acc); color:#041d15; border:none; padding:12px; border-radius:12px; font-size:0.92rem; font-weight:800; cursor:pointer; margin-top:8px; }
-    .donate-panel { background:linear-gradient(135deg,rgba(245,158,11,0.14),rgba(16,185,129,0.08)); border:1px solid rgba(245,158,11,0.35); border-radius:16px; padding:11px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; }
+    .btn-sm.primary { background:var(--acc); border-color:var(--acc); color:#fff; font-weight:800; }
+    .cta-full { width:100%; background:var(--acc); color:#fff; border:none; padding:12px; border-radius:12px; font-size:0.92rem; font-weight:800; cursor:pointer; margin-top:8px; }
+    .donate-panel { background:var(--card); border:1.5px solid var(--acc2); border-radius:16px; padding:11px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; }
     .donate-cta { background:var(--acc2); color:#1c1000; border:none; padding:7px 12px; border-radius:999px; font-size:0.76rem; font-weight:800; flex-shrink:0; }
     .pic-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
     .pic-card { background:var(--card); border:1.5px solid var(--brd); border-radius:16px; overflow:hidden; cursor:pointer; }
-    .pic-card.seen { border-color:rgba(16,185,129,0.6); }
-    .pic-stage { height:86px; display:grid; place-items:center; font-size:2.8rem; position:relative; }
+    .pic-card.seen { border-color:var(--acc); }
+    .pic-stage { height:84px; display:grid; place-items:center; font-size:2.8rem; position:relative; }
     .pic-check { position:absolute; top:6px; left:8px; font-size:0.85rem; }
     .pic-body { padding:9px 11px; }
     .quiz-option { width:100%; background:var(--soft); border:1.5px solid var(--brd); color:var(--txt); padding:12px 14px; border-radius:14px; font-size:0.9rem; font-weight:600; text-align:left; cursor:pointer; margin-bottom:8px; }
-    .quiz-option.correct { background:rgba(16,185,129,0.22); border-color:var(--acc); color:#6ee7b7; }
-    .quiz-option.wrong { background:rgba(239,68,68,0.22); border-color:var(--red); color:#fca5a5; }
+    .quiz-option.correct { background:rgba(16,185,129,0.22); border-color:var(--acc); }
+    .quiz-option.wrong { background:rgba(239,68,68,0.22); border-color:var(--red); }
     .match-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     .match-col { display:flex; flex-direction:column; gap:8px; }
     .match-tile { background:var(--soft); border:1.5px solid var(--brd); color:var(--txt); padding:10px 8px; border-radius:12px; font-size:0.84rem; font-weight:600; text-align:center; cursor:pointer; min-height:52px; display:grid; place-items:center; }
-    .match-tile.selected { border-color:var(--acc2); background:rgba(245,158,11,0.18); }
-    .match-tile.matched { border-color:var(--acc); background:rgba(16,185,129,0.15); color:#6ee7b7; opacity:0.5; pointer-events:none; }
-    .scramble-answer { min-height:50px; background:#0d131d; border:1.5px dashed #334155; border-radius:14px; padding:10px; display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
-    .word-chip { background:var(--soft); border:1px solid var(--brd); color:#fff; padding:7px 12px; border-radius:999px; font-size:0.84rem; font-weight:600; cursor:pointer; }
-    .bottom-nav { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:700px; background:rgba(15,20,30,0.96); backdrop-filter:blur(14px); border-top:1px solid var(--brd); display:grid; grid-template-columns:repeat(5,1fr); padding:8px 4px calc(8px + var(--sb)); z-index:30; }
+    .match-tile.selected { border-color:var(--acc2); }
+    .match-tile.matched { border-color:var(--acc); opacity:0.45; pointer-events:none; }
+    .scramble-answer { min-height:50px; background:var(--bg); border:1.5px dashed var(--brd); border-radius:14px; padding:10px; display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+    .word-chip { background:var(--soft); border:1px solid var(--brd); color:var(--txt); padding:7px 12px; border-radius:999px; font-size:0.84rem; font-weight:600; cursor:pointer; }
+    .avatar-row { display:flex; gap:8px; margin:8px 0 12px; flex-wrap:wrap; }
+    .av-btn { width:40px; height:40px; border-radius:12px; border:1.5px solid var(--brd); background:var(--soft); font-size:1.3rem; cursor:pointer; }
+    .av-btn.active { border-color:var(--acc); background:var(--acc); }
+    .theme-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:8px; }
+    .theme-btn { background:var(--soft); border:1.5px solid var(--brd); color:var(--txt); padding:10px; border-radius:12px; font-size:0.8rem; font-weight:700; cursor:pointer; text-align:left; }
+    .theme-btn.active { border-color:var(--acc); }
+    .bottom-nav { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:700px; background:var(--card); border-top:1px solid var(--brd); display:grid; grid-template-columns:repeat(5,1fr); padding:8px 4px calc(8px + var(--sb)); z-index:30; }
     .nav-btn { background:transparent; border:none; color:var(--mut); display:flex; flex-direction:column; align-items:center; gap:3px; font-size:0.66rem; font-weight:600; cursor:pointer; padding:4px 0; }
     .nav-btn .ico { font-size:1.18rem; }
     .nav-btn.active { color:var(--acc); }
     .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.74); z-index:60; display:none; align-items:flex-end; justify-content:center; }
     .modal-backdrop.open { display:flex; }
-    .sheet { width:100%; max-width:520px; background:#151b28; border-top:1px solid var(--brd); border-top-left-radius:22px; border-top-right-radius:22px; padding:20px 20px calc(24px + var(--sb)); max-height:85vh; overflow-y:auto; }
+    .sheet { width:100%; max-width:520px; background:var(--card); border-top:1px solid var(--brd); border-top-left-radius:22px; border-top-right-radius:22px; padding:20px 20px calc(24px + var(--sb)); max-height:85vh; overflow-y:auto; }
     .sheet-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--brd); }
-    .donate-box { background:#0d131d; border:1px solid #2b3852; border-radius:14px; padding:14px; text-align:center; margin:12px 0; }
+    .donate-box { background:var(--bg); border:1px solid var(--brd); border-radius:14px; padding:14px; text-align:center; margin:12px 0; }
     .donate-num { font-size:1.45rem; font-weight:900; color:var(--acc2); letter-spacing:1px; margin:6px 0; }
   </style>
 </head>
@@ -119,7 +127,7 @@
   <div class="app-shell">
     <header class="top-bar">
       <div class="top-row">
-        <div class="brand"><div class="brand-icon">📖</div><span>JIFUNZE LUGHA</span></div>
+        <div class="brand"><div class="brand-icon" id="topAvatar">📖</div><span>JIFUNZE LUGHA</span></div>
         <div class="stats-pills">
           <div class="stat-pill" id="courseProgressPill">0/180</div>
           <div class="stat-pill" id="streakPill">🔥 1</div>
@@ -141,11 +149,11 @@
   <div class="modal-backdrop" id="donateModal">
     <div class="sheet">
       <div class="sheet-head"><span style="font-weight:800;font-size:1.05rem;">❤️ Changia Jifunze Lugha</span><button class="btn-sm" id="closeDonateBtn">Funga</button></div>
-      <p style="font-size:0.86rem;color:#cbd5e1;line-height:1.5;">App hii ni <b>100% Bure na haina matangazo (No Ads)</b>. Unaweza kuchangia kwa hiari yako:</p>
+      <p style="font-size:0.86rem;color:var(--mut);line-height:1.5;">App hii ni <b>100% Bure na haina matangazo (No Ads)</b>. Unaweza kuchangia kwa hiari yako:</p>
       <div class="donate-box">
         <div style="font-size:0.78rem;color:var(--mut);" id="donateNetLabel">M-Pesa</div>
         <div class="donate-num" id="donateNumText">07XX XXX XXX</div>
-        <div style="font-size:0.82rem;color:#e2e8f0;" id="donateNameLabel">Jina: JIFUNZE LUGHA</div>
+        <div style="font-size:0.82rem;" id="donateNameLabel">Jina: JIFUNZE LUGHA</div>
       </div>
       <button class="cta-full" id="copyDonateBtn">📋 Copy Namba ya Kuchangia</button>
       <button class="cta-full" id="callDonateBtn" style="background:var(--acc2);color:#1a1000;">📞 Fungua Simu (Piga / Tuma)</button>
@@ -159,20 +167,20 @@
     const DONATE_CONFIG = { name: "JIFUNZE LUGHA", network: "M-Pesa", number: "07XX XXX XXX" };
 
     const LANGUAGES = [
-      { id: "en", name: "Kiingereza", course: "ENGLISH COURSE", flag: "🇬🇧", tts: "en-US", tl: "en" },
-      { id: "es", name: "Kihispania", course: "SPANISH COURSE", flag: "🇪🇸", tts: "es-ES", tl: "es" },
-      { id: "fr", name: "Kifaransa", course: "FRENCH COURSE", flag: "🇫🇷", tts: "fr-FR", tl: "fr" },
-      { id: "zh", name: "Kichina", course: "CHINESE COURSE", flag: "🇨🇳", tts: "zh-CN", tl: "zh-CN" },
-      { id: "ko", name: "Kikorea", course: "KOREAN COURSE", flag: "🇰🇷", tts: "ko-KR", tl: "ko" }
+      { id:"en", name:"Kiingereza", course:"ENGLISH COURSE", flag:"🇬🇧", tts:"en-US", tl:"en" },
+      { id:"es", name:"Kihispania", course:"SPANISH COURSE", flag:"🇪🇸", tts:"es-ES", tl:"es" },
+      { id:"fr", name:"Kifaransa", course:"FRENCH COURSE", flag:"🇫🇷", tts:"fr-FR", tl:"fr" },
+      { id:"zh", name:"Kichina", course:"CHINESE COURSE", flag:"🇨🇳", tts:"zh-CN", tl:"zh-CN" },
+      { id:"ko", name:"Kikorea", course:"KOREAN COURSE", flag:"🇰🇷", tts:"ko-KR", tl:"ko" }
     ];
 
     const LEVELS = [
-      { id: "A1", name: "A1 BEGINNER", desc: "Lengo: 500+ msamiati (Namba 1–1,000)" },
-      { id: "A2", name: "A2 ELEMENTARY", desc: "Lengo: 1,000+ msamiati (Namba 1,000–10,000)" },
-      { id: "B1", name: "B1 INTERMEDIATE", desc: "Lengo: 2,000+ msamiati (Namba 10,000–100,000)" },
-      { id: "B2", name: "B2 UPPER INTERMEDIATE", desc: "Lengo: 4,000+ msamiati (Namba 100,000–1,000,000)" },
-      { id: "C1", name: "C1 ADVANCED", desc: "Lengo: 8,000+ msamiati wa kina" },
-      { id: "C2", name: "C2 PROFICIENT", desc: "Lengo: 10,000+ msamiati wa ufasaha" }
+      { id:"A1", name:"A1 BEGINNER", desc:"Namba 1–1,000 + Msingi wa Kila Siku" },
+      { id:"A2", name:"A2 ELEMENTARY", desc:"Namba 1,000–10,000 + Mawasiliano" },
+      { id:"B1", name:"B1 INTERMEDIATE", desc:"Namba 10,000–100,000 + Mazungumzo" },
+      { id:"B2", name:"B2 UPPER INTERMEDIATE", desc:"Namba 100,000–1,000,000 + Biashara" },
+      { id:"C1", name:"C1 ADVANCED", desc:"Lugha Changamano & Taaluma" },
+      { id:"C2", name:"C2 PROFICIENT", desc:"Ufasaha wa Kiwango cha Juu Sana" }
     ];
 
     const LEVEL_THEMES = {
@@ -184,245 +192,206 @@
       C2: ["Ufasaha Kamili","Methali Asili","Nahau Juu","Ushairi","Balagha","Mahakama","Falsafa Juu","Tafsiri Kuu","Habari Kuu","Kilele","Lugha Fiche","Mitindo","Mhadhara","Maswali Ghafla","Toni Mzawa","Dunia","Uongozi Juu","Jamii Kale","Isimu","Ubunifu","Ucheshi Asili","Misemo Kale","Fasihi Kuu","Vitabu","Kasi Sana","Changamano","Sarufi Kuu","Kimataifa","Mtihani Mwisho","Cheti C2"]
     };
 
-    // Level-Tagged Pictures (Pictures change dynamically as you switch Levels A1->C2 & Sub-levels!)
-    const PIC_BANK = {
-      A1: [
-        ["💧","#0ea5e9,#0369a1","Maji","Water||Wo-ta","Agua||A-gwa","Eau||O","水|Shuǐ|Shwei","물|Mul|Mul"],
-        ["🍞","#f59e0b,#92400e","Mkate","Bread||Bred","Pan||Pan","Pain||Pan","面包|Miànbāo|Myen-bao","빵|Ppang|Pang"],
-        ["🏠","#10b981,#065f46","Nyumba","House||Haus","Casa||Ka-sa","Maison||Me-zon","房子|Fángzi|Fang-dzi","집|Jip|Jip"],
-        ["☕","#78350f,#451a03","Kahawa","Coffee||Ko-fi","Café||Ka-fe","Café||Ka-fe","咖啡|Kāfēi|Ka-fei","커피|Keopi|Ko-pi"],
-        ["🍎","#ef4444,#991b1b","Tufaa","Apple||A-po","Manzana||Man-za-na","Pomme||Pom","苹果|Píngguǒ|Ping-gwo","사과|Sagwa|Sa-gwa"],
-        ["🐶","#b45309,#451a03","Mbwa","Dog||Dog","Perro||Pe-rro","Chien||Shyan","狗|Gǒu|Go","개|Gae|Ge"],
-        ["☀️","#eab308,#a16207","Jua","Sun||San","Sol||Sol","Soleil||So-lei","太阳|Tàiyáng|Tai-yang","태양|Taeyang|Te-yang"],
-        ["📖","#8b5cf6,#4c1d95","Kitabu","Book||Buk","Libro||Li-bro","Livre||Li-vre","书|Shū|Shu","책|Chaek|Chek"]
-      ],
-      A2: [
-        ["🚗","#3b82f6,#1e3a8a","Gari","Car||Kaa","Coche||Ko-che","Voiture||Vwa-tyur","汽车|Qìchē|Chi-che","자동차|Jadongcha|Ja-dong-cha"],
-        ["✈️","#06b6d4,#164e63","Ndege","Airplane||Ea-plein","Avión||A-vyon","Avion||A-vyon","飞机|Fēijī|Fei-ji","비행기|Bihaenggi|Bi-heng-gi"],
-        ["🏥","#f43f5e,#881337","Hospitali","Hospital||Hos-pi-to","Hospital||Os-pi-tal","Hôpital||O-pi-tal","医院|Yīyuàn|Yi-ywen","병원|Byeongwon|Byong-won"],
-        ["💵","#22c55e,#14532d","Pesa","Money||Ma-ni","Dinero||Di-ne-ro","Argent||Ar-zhan","钱|Qián|Chyen","돈|Don|Don"],
-        ["📱","#6366f1,#312e81","Simu","Phone||Fon","Teléfono||Te-le-fo-no","Téléphone||Te-le-fon","手机|Shǒujī|Sho-ji","핸드폰|Haendeupon|Hen-du-pon"],
-        ["🏨","#d97706,#78350f","Hoteli","Hotel||Ho-tel","Hotel||O-tel","Hôtel||O-tel","酒店|Jiǔdiàn|Jyo-dyen","호텔|Hotel|Ho-tel"]
-      ],
-      B1: [
-        ["💻","#0ea5e9,#1e3a8a","Kompyuta","Computer||Kom-pyu-ta","Computadora||Kom-pu-ta-do-ra","Ordinateur||Or-di-na-ter","电脑|Diànnǎo|Dyen-nao","컴퓨터|Keompyuteo|Kom-pyu-to"],
-        ["🏫","#14b8a6,#115e59","Shule / Chuo","School||Skuul","Escuela||Es-kwe-la","École||E-kol","学校|Xuéxiào|Shwe-shyao","학교|Hakgyo|Hak-gyo"],
-        ["💼","#475569,#1e293b","Biashara / Kazi","Business||Biz-nes","Negocios||Ne-go-syos","Affaires||A-fer","生意|Shēngyi|Sheng-yi","사업|Saeop|Sa-op"],
-        ["🌳","#22c55e,#14532d","Mazingira / Mti","Environment||En-vai-ro-ment","Naturaleza||Na-tu-ra-le-sa","Nature||Na-tyur","自然|Zìrán|Dzi-ran","자연|Jayeon|Ja-yon"],
-        ["🚆","#6366f1,#1e1b4b","Treni","Train||Trein","Tren||Tren","Train||Tran","火车|Huǒchē|Hwo-che","기차|Gicha|Gi-cha"],
-        ["📰","#64748b,#0f172a","Habari","News||Nyuz","Noticias||No-ti-syas","Nouvelles||Nu-vel","新闻|Xīnwén|Shin-wen","뉴스|Nyuseu|Nyu-su"]
-      ],
-      B2: [
-        ["📊","#10b981,#064e3b","Takwimu","Statistics||Sta-tis-tiks","Estadísticas||Es-ta-dis-ti-kas","Statistiques||Sta-tis-tik","数据|Shùjù|Shu-jyu","통계|Tonggye|Tong-gye"],
-        ["⚖️","#f59e0b,#78350f","Sheria & Haki","Justice||Jas-tis","Justicia||Hus-ti-sya","Justice||Zhyus-tis","法律|Fǎlǜ|Fa-lyu","법률|Beomnyul|Bom-nyul"],
-        ["🔬","#06b6d4,#164e63","Sayansi","Science||Sa-yans","Ciencia||Syen-sya","Sciences||Syans","科学|Kēxué|Ke-shwe","과학|Gwahak|Gwa-hak"],
-        ["🤝","#3b82f6,#1e3a8a","Makubaliano","Agreement||A-gri-ment","Acuerdo||A-kwer-do","Accord||A-kor","协议|Xiéyì|Shye-yi","합의|Habui|Ha-bui"]
-      ],
-      C1: [
-        ["🏛️","#6366f1,#312e81","Diplomasia","Diplomacy||Di-plo-ma-si","Diplomacia||Di-plo-ma-sya","Diplomatie||Di-plo-ma-si","外交|Wàijiāo|Wai-jyao","외교|Oegyo|We-gyo"],
-        ["🧠","#ec4899,#831843","Saikolojia","Psychology||Sai-ko-lo-ji","Psicología||Si-ko-lo-hi-a","Psychologie||Psi-ko-lo-zhi","心理学|Xīnlǐxué|Shin-li-shwe","심리학|Simnihak|Shim-ni-hak"],
-        ["📜","#b45309,#451a03","Mkataba","Contract||Kon-trakt","Contrato||Kon-tra-to","Contrat||Kon-tra","合同|Hétong|He-tong","계약|Gyeyak|Gye-yak"],
-        ["🤖","#0ea5e9,#0c4a6e","Akili Bandia (AI)","Artificial Intelligence||A-ti-fi-shol In-te-li-jens","Inteligencia Artificial||In-te-li-hen-sya","Intelligence Artificielle||An-te-li-zhans","人工智能|Réngōng zhìnéng|Ren-gong ji-neng","인공지능|Ingongjineung|In-gong-ji-nung"]
-      ],
-      C2: [
-        ["👑","#f59e0b,#92400e","Ufasaha Kilele","Eloquence||E-lo-kwens","Elocuencia||E-lo-kwen-sya","Éloquence||E-lo-kans","雄辩|Xióngbiàn|Shyong-byen","웅변|Ungbyeon|Ung-byon"],
-        ["🎭","#a855f7,#3b0764","Fasihi & Sanaa","Literature||Li-tre-cha","Literatura||Li-te-ra-tu-ra","Littérature||Li-te-ra-tyur","文学|Wénxué|Wen-shwe","문학|Munhak|Mun-hak"],
-        ["🌍","#10b981,#064e3b","Ulimwengu","Globalization||Glo-ba-lai-zei-shon","Globalización||Glo-ba-li-sa-syon","Mondialisation||Mon-dya-li-za-syon","全球化|Quánqiúhuà|Chwen-chyo-hwa","세계화|Segyehwa|Se-gye-hwa"],
-        ["🏆","#eab308,#713f12","Ushindi / Ubora","Excellence||Ek-se-lens","Excelencia||Ek-se-len-sya","Excellence||Ek-se-lans","卓越|Zhuóyuè|Jwo-ywe","탁월함|Tagwolham|Ta-gwor-ham"]
-      ]
-    };
+    // Topic-Matched Multi-Language Rows: [topicTag, Swahili, "en|pron", "es|pron", "fr|pron", "zh|rom|pron", "ko|rom|pron"]
+    const TOPIC_ROWS = [
+      // A1.01 Salamu & Adabu
+      ["greet","Habari / Hujambo","Hello|He-lo","Hola|O-la","Bonjour|Bon-zhuu","你好|Nǐ hǎo|Ni hao","안녕하세요|Annyeonghaseyo|An-nyong-ha-se-yo"],
+      ["greet","Habari za asubuhi","Good morning|Gud mo-ning","Buenos días|Bwe-nos di-as","Bonjour (matin)|Bon-zhuu","早上好|Zǎoshang hǎo|Dzao-shang hao","좋은 아침이에요|Joeun achimieyo|Jo-un a-chi-mi-e-yo"],
+      ["greet","Habari za mchana","Good afternoon|Gud af-ta-nun","Buenas tardes|Bwe-nas tar-des","Bon après-midi|Bon a-pre mi-di","下午好|Xiàwǔ hǎo|Shya-wu hao","안녕하세요 (오후)|Annyeonghaseyo|An-nyong-ha-se-yo"],
+      ["greet","Habari za jioni","Good evening|Gud iv-ning","Buenas tardes/noches|Bwe-nas no-ches","Bonsoir|Bon-swaa","晚上好|Wǎnshang hǎo|Wan-shang hao","안녕하세요 (저녁)|Annyeonghaseyo|An-nyong-ha-se-yo"],
+      ["greet","Usiku mwema","Good night|Gud nait","Buenas noches|Bwe-nas no-ches","Bonne nuit|Bon nwi","晚安|Wǎn'ān|Wan-an","잘 자요|Jal jayo|Jal ja-yo"],
+      ["greet","Hali yako?","How are you?|Hau a yu?","¿Cómo estás?|Ko-mo es-tas?","Comment ça va ?|Ko-man sa va?","你好吗？|Nǐ hǎo ma?|Ni hao ma?","잘 지냈어요?|Jal jinaesseoyo?|Jal ji-ne-so-yo?"],
+      ["greet","Mzuri sana, asante","I am fine, thank you|Ai em fain, thenk yu","Muy bien, gracias|Mui byen, gra-syas","Ça va bien, merci|Sa va byen, mer-si","我很好，谢谢|Wǒ hěn hǎo, xièxie|Wo hen hao, shye-shye","잘 지냈어요, 감사합니다|Jal jinaesseoyo, gamsahamnida|Jal ji-ne-so-yo, gam-sa-ham-ni-da"],
+      ["greet","Tafadhali","Please|Pliiz","Por favor|Por fa-vor","S'il vous plaît|Sil vu ple","请|Qǐng|Ching","부탁해요|Butakhaeyo|Bu-tak-he-yo"],
+      ["greet","Asante sana","Thank you very much|Thenk yu ve-ri mach","Muchas gracias|Mu-chas gra-syas","Merci beaucoup|Mer-si bo-ku","非常感谢|Fēicháng gǎnxiè|Fei-chang gan-shye","정말 감사합니다|Jeongmal gamsahamnida|Jong-mal gam-sa-ham-ni-da"],
+      ["greet","Karibu (usijali)","You are welcome|Yu a wel-kam","De nada|De na-da","De rien|De ryan","不客气|Bú kèqi|Bu ke-chi","천만에요|Cheonmaneyo|Chon-ma-ne-yo"],
+      ["greet","Samahani / Pole","Excuse me / Sorry|Eks-kyuuz mi / So-ri","Perdón / Disculpa|Per-don / Dis-kul-pa","Excusez-moi / Désolé|Eks-kyu-ze mwa","对不起|Duìbuqǐ|Dwei-bu-chi","죄송합니다|Joesonghamnida|Jwe-song-ham-ni-da"],
+      ["greet","Kwaheri, tutaonana","Goodbye, see you|Gud-bai, sii yu","Adiós, hasta luego|A-dyos, as-ta lwe-go","Au revoir, à bientôt|O re-vwa, a byan-to","再见|Zàijiàn|Dzai-jyen","안녕히 가세요|Annyeonghi gaseyo|An-nyong-hi ga-se-yo"],
+      // A1.02 Utambulisho
+      ["intro","Jina langu ni...","My name is...|Mai neim iz...","Me llamo...|Me ya-mo...","Je m'appelle...|Zhe ma-pel...","我叫...|Wǒ jiào...|Wo jyao...","제 이름은 ...입니다|Je ireumeun ...imnida|Je i-ru-mun ...im-ni-da"],
+      ["intro","Jina lako ni nani?","What is your name?|Wot iz yo neim?","¿Cómo te llamas?|Ko-mo te ya-mas?","Comment vous appelez-vous ?|Ko-man vu za-ple vu?","你叫什么名字？|Nǐ jiào shénme míngzi?|Ni jyao shen-me ming-dzi?","이름이 뭐예요?|Ireumi mwoyeyo?|I-ru-mi mwo-ye-yo?"],
+      ["intro","Nimefurahi kukutana nawe","Nice to meet you|Nais tu miit yu","Mucho gusto|Mu-cho gus-to","Enchanté|An-shan-te","很高兴认识你|Hěn gāoxìng rènshi nǐ|Hen gao-shing ren-shi ni","만나서 반갑습니다|Mannaseo bangapseumnida|Man-na-so ban-gap-sum-ni-da"],
+      ["intro","Natoka Tanzania","I am from Tanzania|Ai em from Tanzania","Soy de Tanzania|Soi de Tanzania","Je viens de Tanzanie|Zhe vyan de Tanzani","我来自坦桑尼亚|Wǒ láizì Tǎnsāngníyà|Wo lai-dzi Tan-sang-ni-ya","탄자니아에서 왔어요|Tanjaniaeseo wasseoyo|Tan-ja-ni-a-e-so wa-so-yo"],
+      ["intro","Unatoka wapi?","Where are you from?|Wea a yu from?","¿De dónde eres?|De don-de e-res?","D'où venez-vous ?|Du ve-ne vu?","你是哪国人？|Nǐ shì nǎ guórén?|Ni shi na gwo-ren?","어디에서 왔어요?|Eodieseo wasseoyo?|O-di-e-so wa-so-yo?"],
+      ["intro","Ninajifunza lugha","I am learning a language|Ai em la-ning a lang-gwij","Estoy aprendiendo|Es-toi a-pren-dyen-do","J'apprends une langue|Zha-pran yun lang","我在学语言|Wǒ zài xué yǔyán|Wo dzai shwe yu-yen","언어를 배우고 있어요|Eoneoreul baeugo isseoyo|O-no-rul be-u-go i-so-yo"],
+      // A1.04 Siku & Muda (EXACTLY Days & Time!)
+      ["time","Jumatatu","Monday|Man-dei","Lunes|Lu-nes","Lundi|Lan-di","星期一|Xīngqīyī|Shing-chi-yi","월요일|Woryoil|Wo-ryo-il"],
+      ["time","Jumanne","Tuesday|Tyuz-dei","Martes|Mar-tes","Mardi|Mar-di","星期二|Xīngqī'èr|Shing-chi-ar","화요일|Hwayoil|Hwa-yo-il"],
+      ["time","Jumatano","Wednesday|Wenz-dei","Miércoles|Myer-ko-les","Mercredi|Mer-kre-di","星期三|Xīngqīsān|Shing-chi-san","수요일|Suyoil|Su-yo-il"],
+      ["time","Alhamisi","Thursday|Thaz-dei","Jueves|Hwe-ves","Jeudi|Zheu-di","星期四|Xīngqīsì|Shing-chi-si","목요일|Mogyoil|Mo-gyo-il"],
+      ["time","Ijumaa","Friday|Frai-dei","Viernes|Byer-nes","Vendredi|Van-dre-di","星期五|Xīngqīwǔ|Shing-chi-wu","금요일|Geumyoil|Gum-yo-il"],
+      ["time","Jumamosi","Saturday|Sa-ta-dei","Sábado|Sa-ba-do","Samedi|Sam-di","星期六|Xīngqīliù|Shing-chi-lyo","토요일|Toyoil|To-yo-il"],
+      ["time","Jumapili","Sunday|San-dei","Domingo|Do-min-go","Dimanche|Di-mansh","星期日|Xīngqīrì|Shing-chi-ri","일요일|Iryoil|I-ryo-il"],
+      ["time","Leo / Kesho / Jana","Today / Tomorrow / Yesterday|Tu-dei / Tu-mo-ro / Yes-ta-dei","Hoy / Mañana / Ayer|Oi / Ma-nya-na / A-yer","Aujourd'hui / Demain / Hier|O-zhur-dwi / De-man / I-yer","今天 / 明天 / 昨天|Jīntiān / Míngtiān / Zuótiān|Jin-tyen / Ming-tyen / Dzwo-tyen","오늘 / 내일 / 어제|Oneul / Naeil / Eoje|O-nul / Ne-il / O-je"],
+      ["time","Saa ngapi sasa?","What time is it now?|Wot taim iz it nau?","¿Qué hora es?|Ke o-ra es?","Quelle heure est-il ?|Kel er e-til?","现在几点？|Xiànzài jǐ diǎn?|Syen-dzai ji dyen?","지금 몇 시예요?|Jigeum myeot siyeyo?|Ji-gum myot si-ye-yo?"],
+      ["time","Saa / Dakika / Wiki","Hour / Minute / Week|A-wa / Mi-nit / Wiik","Hora / Minuto / Semana|O-ra / Mi-nu-to / Se-ma-na","Heure / Minute / Semaine|Er / Mi-nyut / Se-men","小时 / 分钟 / 星期|Xiǎoshí / Fēnzhōng / Xīngqī|Shyao-shi / Fen-jong / Shing-chi","시간 / 분 / 주|Sigan / Bun / Ju|Shi-gan / Bun / Ju"],
+      // A1.05 Familia
+      ["family","Mama","Mother|Ma-dha","Madre|Ma-dre","Mère|Mer","妈妈|Māma|Ma-ma","어머니|Eomeoni|O-mo-ni"],
+      ["family","Baba","Father|Fa-dha","Padre|Pa-dre","Père|Per","爸爸|Bàba|Ba-ba","아버지|Abeoji|A-bo-ji"],
+      ["family","Kaka","Brother|Bra-dha","Hermano|Er-ma-no","Frère|Frer","哥哥 / 弟弟|Gēge / Dìdi|Ge-ge / Di-di"],
+      ["family","Dada","Sister|Sis-ta","Hermana|Er-ma-na","Sœur|Ser","姐姐 / 妹妹|Jiějie / Mèimei|Jye-jye / Mei-mei"],
+      ["family","Mtoto / Mwana","Child|Chaild","Niño / Hijo|Ni-nyo / I-ho","Enfant|An-fan","孩子|Háizi|Hai-dzi","아이|Ai|A-i"],
+      ["family","Rafiki yangu","My friend|Mai frend","Mi amigo|Mi a-mi-go","Mon ami|Mon a-mi","我的朋友|Wǒ de péngyou|Wo de peng-yo","내 친구|Nae chingu|Ne chin-gu"],
+      ["family","Babu na Bibi","Grandfather and Grandmother|Grand-fa-dha end Grand-ma-dha","Abuelo y Abuela|A-bwe-lo i A-bwe-la","Grand-père et Grand-mère|Gran-per e Gran-mer","爷爷和奶奶|Yéye hé Nǎinai|Ye-ye he Nai-nai","할아버지와 할머니|Harabeojiwa Halmeoni|Ha-ra-bo-ji-wa Hal-mo-ni"],
+      ["family","Familia yangu","My family|Mai fe-mi-li","Mi familia|Mi fa-mi-lya","Ma famille|Ma fa-mii","我的家人|Wǒ de jiārén|Wo de jya-ren","우리 가족|Uri gajok|U-ri ga-jok"],
+      // A1.06 Vinywaji
+      ["drinks","Maji ya kunywa","Drinking water|Drin-king wo-ta","Agua potable|A-gwa po-ta-ble","Eau potable|O po-ta-bl","饮用水|Yǐnyòngshuǐ|Yin-yong-shwei","마실 물|Masil mul|Ma-shil mul"],
+      ["drinks","Chai ya moto","Hot tea|Hot tii","Té caliente|Te ka-lyen-te","Thé chaud|Te sho","热茶|Rè chá|Re cha","따뜻한 차|Ttatteuthan cha|Ta-tu-tan cha"],
+      ["drinks","Kahawa","Coffee|Ko-fi","Café|Ka-fe","Café|Ka-fe","咖啡|Kāfēi|Ka-fei","커피|Keopi|Ko-pi"],
+      ["drinks","Maziwa safi","Fresh milk|Fresh milk","Leche fresca|Le-che fres-ka","Lait frais|Le fre","鲜牛奶|Xiān niúnǎi|Shyen nyo-nai","신선한 우유|Sinseonhan uyu|Shin-son-han u-yu"],
+      ["drinks","Juisi ya matunda","Fruit juice|Frut jus","Jugo de frutas|Hu-go de fru-tas","Jus de fruits|Zhyu de frwi","果汁|Guǒzhī|Gwo-ji","과일 주스|Gwail juseu|Gwa-il ju-su"],
+      ["drinks","Nataka kunywa maji","I want to drink water|Ai wont tu drink wo-ta","Quiero beber agua|Kye-ro be-ber a-gwa","Je veux boire de l'eau|Zhe veu bwar de lo","我想喝水|Wǒ xiǎng hē shuǐ|Wo shyang he shwei","물 마시고 싶어요|Mul masigo sipeoyo|Mul ma-shi-go shi-po-yo"],
+      // A1.07 Chakula
+      ["food","Mkate","Bread|Bred","Pan|Pan","Pain|Pan","面包|Miànbāo|Myen-bao","빵|Ppang|Pang"],
+      ["food","Wali","Rice|Rais","Arroz|A-rroz","Riz|Ri","米饭|Mǐfàn|Mi-fan","밥|Bap|Bap"],
+      ["food","Yai / Mayai","Egg / Eggs|Eg / Egz","Huevo / Huevos|We-vo / We-vos","Œuf / Œufs|Ef / Eu","鸡蛋|Jīdàn|Ji-dan","계란|Gyeran|Gye-ran"],
+      ["food","Samaki na Nyama","Fish and Meat|Fish end Miit","Pescado y Carne|Pes-ka-do i Kar-ne","Poisson et Viande|Pwa-son e Vyand","鱼和肉|Yú hé Ròu|Yu he Ro","생선과 고기|Saengseongwa Gogi|Seng-son-gwa Go-gi"],
+      ["food","Chumvi na Sukari","Salt and Sugar|Solt end Shu-ga","Sal y Azúcar|Sal i A-su-kar","Sel et Sucre|Sel e Syukr","盐和糖|Yán hé Táng|Yen he Tang","소금과 설탕|Sogeumgwa Seoltang|So-gum-gwa Sol-tang"],
+      ["food","Chakula ni kitamu","The food is delicious|Dha fuud iz di-li-shas","La comida está deliciosa|La ko-mi-da es-ta de-li-syo-sa","C'est délicieux|Se de-li-syeu","食物很好吃|Shíwù hěn hǎochī|Shi-wu hen hao-chi","음식이 맛있어요|Eumsigi masisseoyo|Um-shi-gi ma-shi-so-yo"],
+      // A1.08 Matunda & Mboga
+      ["fruits","Tufaa (Apple)","Apple|A-po","Manzana|Man-za-na","Pomme|Pom","苹果|Píngguǒ|Ping-gwo","사과|Sagwa|Sa-gwa"],
+      ["fruits","Ndizi","Banana|Ba-na-na","Plátano|Pla-ta-no","Banane|Ba-nan","香蕉|Xiāngjiāo|Shyang-jyao","바나나|Banana|Ba-na-na"],
+      ["fruits","Embe","Mango|Man-go","Mango|Man-go","Mangue|Mang","芒果|Mángguǒ|Mang-gwo","망고|Manggo|Mang-go"],
+      ["fruits","Limao","Lemon|Le-mon","Limón|Li-mon","Citron|Si-tron","柠檬|Níngméng|Ning-meng","레몬|Remon|Re-mon"],
+      ["fruits","Nyanya na Kitunguu","Tomato and Onion|To-ma-to end A-nyon","Tomate y Cebolla|To-ma-te i Se-bo-ya","Tomate et Oignon|To-mat e O-nyon","西红柿和洋葱|Xīhóngshì hé Yángcōng|Shi-hong-shi he Yang-tsong","토마토와 양파|Tomatowa Yangpa|To-ma-to-wa Yang-pa"],
+      // A1.09-A1.10 Home & School
+      ["home","Nyumba na Chumba","House and Room|Haus end Rum","Casa y Habitación|Ka-sa i A-bi-ta-syon","Maison et Chambre|Me-zon e Sham-br","房子和房间|Fángzi hé Fángjiān|Fang-dzi he Fang-jyen","집과 방|Jipgwa Bang|Jip-gwa Bang"],
+      ["home","Mlango na Dirisha","Door and Window|Do end Win-do","Puerta y Ventana|Pwer-ta i Ben-ta-na","Porte et Fenêtre|Port e Fe-ne-tr","门和窗户|Mén hé Chuānghu|Men he Chwang-hu","문과 창문|Mungwa Changmun|Mun-gwa Chang-mun"],
+      ["home","Kitanda, Kiti na Meza","Bed, Chair and Table|Bed, Chea end Tei-bo","Cama, Silla y Mesa|Ka-ma, Si-ya i Me-sa","Lit, Chaise et Table|Li, Shez e Ta-bl","床、椅子和桌子|Chuáng, Yǐzi hé Zhuōzi|Chwang, Yi-dzi he Jwo-dzi","침대, 의자, 책상|Chimdae, Uija, Chaeksang|Chim-de, Ui-ja, Chek-sang"],
+      ["school","Kitabu na Kalamu","Book and Pen|Buk end Pen","Libro y Bolígrafo|Li-bro i Bo-li-gra-fo","Livre et Stylo|Li-vre e Sti-lo","书和笔|Shū hé Bǐ|Shu he Bi","책과 펜|Chaekgwa Pen|Chek-gwa Pen"],
+      ["school","Shule, Mwalimu na Mwanafunzi","School, Teacher and Student|Skuul, Ti-cha end Styu-dent","Escuela, Maestro y Estudiante|Es-kwe-la, Ma-es-tro i Es-tu-dyan-te","École, Professeur et Élève|E-kol, Pro-fe-ser e E-lev","学校、老师和学生|Xuéxiào, Lǎoshī hé Xuésheng|Shwe-shyao, Lao-shi he Shwe-sheng","학교, 선생님, 학생|Hakgyo, Seonsaengnim, Haksaeng|Hak-gyo, Son-seng-nim, Hak-seng"],
+      // A1.11-A1.15 Clothes, Colors, Body, Animals, Weather
+      ["clothes","Shati, Suruali na Viatu","Shirt, Trousers and Shoes|Shat, Trau-zaz end Shuz","Camisa, Pantalones y Zapatos|Ka-mi-sa, Pan-ta-lo-nes i Sa-pa-tos","Chemise, Pantalon et Chaussures|She-miz, Pan-ta-lon e Sho-syur","衬衫、裤子和鞋子|Chènshān, Kùzi hé Xiézi|Chen-shan, Ku-dzi he Shye-dzi","셔츠, 바지, 신발|Syeocheu, Baji, Sinbal|Sho-chu, Ba-ji, Shin-bal"],
+      ["colors","Nyekundu, Bluu, Kijani","Red, Blue, Green|Red, Bluu, Griin","Rojo, Azul, Verde|Ro-ho, A-sul, Ber-de","Rouge, Bleu, Vert|Ruzh, Bleu, Ver","红、蓝、绿|Hóng, Lán, Lǜ|Hong, Lan, Lyu","빨간색, 파란색, 초록색|Ppalgansaek, Paransaek, Choroksaek|Pal-gan-sek, Pa-ran-sek, Cho-rok-sek"],
+      ["colors","Nyeusi, Nyeupe, Njano","Black, White, Yellow|Blak, Wait, Ye-lo","Negro, Blanco, Amarillo|Ne-gro, Blan-ko, A-ma-ri-yo","Noir, Blanc, Jaune|Nwar, Blan, Zhon","黑、白、黄|Hēi, Bái, Huáng|Hei, Bai, Hwang","검정, 하양, 노랑|Geomjeong, Hayang, Norang|Gom-jong, Ha-yang, No-rang"],
+      ["body","Kichwa, Jicho na Mkono","Head, Eye and Hand|Hed, Ai end Hand","Cabeza, Ojo y Mano|Ka-be-sa, O-ho i Ma-no","Tête, Œil et Main|Tet, Ey e Man","头、眼睛和手|Tóu, Yǎnjing hé Shǒu|To, Yen-jing he Sho","머리, 눈, 손|Meori, Nun, Son|Mo-ri, Nun, Son"],
+      ["animals","Mbwa, Paka, Simba, Ndege","Dog, Cat, Lion, Bird|Dog, Kat, La-yon, Bad","Perro, Gato, León, Pájaro|Pe-rro, Ga-to, Le-on, Pa-ha-ro","Chien, Chat, Lion, Oiseau|Shyan, Sha, Lyon, Wa-zo","狗、猫、狮子、鸟|Gǒu, Māo, Shīzi, Niǎo|Go, Mao, Shi-dzi, Nyao","개, 고양이, 사자, 새|Gae, Goyangi, Saja, Sae|Ge, Go-yang-i, Sa-ja, Se"],
+      ["weather","Jua, Mvua, Baridi, Joto","Sun, Rain, Cold, Hot|San, Rein, Kold, Hot","Sol, Lluvia, Frío, Calor|Sol, Yu-vya, Fri-o, Ka-lor","Soleil, Pluie, Froid, Chaud|So-lei, Plwi, Frwa, Sho","太阳、雨、冷、热|Tàiyáng, Yǔ, Lěng, Rè|Tai-yang, Yu, Leng, Re","태양, 비, 춥다, 덥다|Taeyang, Bi, Chupda, Deopda|Te-yang, Bi, Chup-da, Dop-da"],
+      // A1.16-A1.28 Travel, Market, Questions, Verbs, Feelings, Directions, Phone
+      ["travel","Gari, Basi, Treni, Ndege","Car, Bus, Train, Airplane|Kaa, Bas, Trein, Ea-plein","Coche, Autobús, Tren, Avión|Ko-che, Au-to-bus, Tren, A-vyon","Voiture, Bus, Train, Avion|Vwa-tyur, Bys, Tran, A-vyon","汽车、公交、火车、飞机|Qìchē, Gōngjiāo, Huǒchē, Fēijī|Chi-che, Gong-jyao, Hwo-che, Fei-ji","차, 버스, 기차, 비행기|Cha, Beoseu, Gicha, Bihaenggi|Cha, Bo-su, Gi-cha, Bi-heng-gi"],
+      ["market","Bei gani hii? / Pesa","How much? / Money|Hau mach? / Ma-ni","¿Cuánto cuesta? / Dinero|Kwan-to kwes-ta? / Di-ne-ro","C'est combien ? / Argent|Se kom-byen? / Ar-zhan","多少钱？/ 钱|Duōshao qián? / Qián|Dwo-shao chyen? / Chyen","얼마예요? / 돈|Eolmayeyo? / Don|Ol-ma-ye-yo? / Don"],
+      ["yesno","Ndiyo / Hapana / Labda","Yes / No / Maybe|Yes / No / Mei-bi","Sí / No / Tal vez|Si / No / Tal bes","Oui / Non / Peut-être|Wi / Non / Peu-te-tr","是 / 不是 / 也许|Shì / Bú shì / Yěxǔ|Shi / Bu shi / Ye-shyu","네 / 아니요 / 아마도|Ne / Aniyo / Amado|Ne / A-ni-yo / A-ma-do"],
+      ["help","Nisaidie! Nimepotea!","Help me! I am lost!|Help mi! Ai em lost!","¡Ayúdame! Estoy perdido|A-yu-da-me! Es-toi per-di-do","Aidez-moi ! Je suis perdu|E-de mwa! Zhe swi per-dyu","帮帮我！我迷路了！|Bāngbang wǒ! Wǒ mílù le!|Bang-bang wo! Wo mi-lu le!","도와주세요! 길을 잃었어요!|Dowajuseyo! Gireul ireosseoyo!|Do-wa-ju-se-yo! Gi-rul i-ro-so-yo!"],
+      ["questions","Nani / Nini / Wapi / Lini?","Who / What / Where / When?|Huu / Wot / Wea / Wen?","¿Quién / Qué / Dónde / Cuándo?|Kyen / Ke / Don-de / Kwan-do?","Qui / Quoi / Où / Quand ?|Ki / Kwa / U / Kan?","谁 / 什么 / 哪里 / 什么时候？|Shéi / Shénme / Nǎlǐ / Shénme shíhou?|Shei / Shen-me / Na-li / Shen-me shi-ho?","누구 / 뭐 / 어디 / 언제?|Nugu / Mwo / Eodi / Eonje?|Nu-gu / Mwo / O-di / On-je?"],
+      ["verbs","Kwenda, Kuja, Kula, Kunywa","Go, Come, Eat, Drink|Go, Kam, Iit, Drink","Ir, Venir, Comer, Beber|Ir, Be-nir, Ko-mer, Be-ber","Aller, Venir, Manger, Boire|A-le, Ve-nir, Man-zhe, Bwar","去、来、吃、喝|Qù, Lái, Chī, Hē|Chyu, Lai, Chi, He","가다, 오다, 먹다, 마시다|Gada, Oda, Meokda, Masida|Ga-da, O-da, Mok-da, Ma-shi-da"],
+      ["feelings","Nina furaha / Nina njaa / Nimechoka","I am happy / hungry / tired|Ai em ha-pi / hang-gri / ta-yad","Estoy feliz / Tengo hambre / cansado|Es-toi fe-lis / Ten-go am-bre","Je suis content / J'ai faim / fatigué|Zhe swi kon-tan / Zhe fam","我很高兴 / 饿了 / 累了|Wǒ hěn gāoxìng / è le / lèi le|Wo hen gao-shing / e le / lei le","행복해요 / 배고파요 / 피곤해요|Haengbokhaeyo / Baegopayo / Pigonhaeyo|Heng-bo-ke-yo / Be-go-pa-yo / Pi-gon-he-yo"],
+      ["dir","Kulia / Kushoto / Moja kwa moja","Right / Left / Straight ahead|Rait / Left / Streight a-hed","Derecha / Izquierda / Todo recto|De-re-cha / Is-kyer-da / To-do rek-to","À droite / À gauche / Tout droit|A drwat / A gosh / Tu drwa","右边 / 左边 / 直走|Yòubiān / Zuǒbiān / Zhízǒu|Yo-byen / Dzwo-byen / Ji-dzo","오른쪽 / 왼쪽 / 직진|Oreunjjok / Oenjjok / Jikjin|O-run-jok / Wen-jok / Jik-jin"],
+      ["phone","Simu yangu / Nitakupigia","My phone / I will call you|Mai fon / Ai wil kol yu","Mi teléfono / Te llamaré|Mi te-le-fo-no / Te ya-ma-re","Mon téléphone / Je t'appelle|Mon te-le-fon / Zhe ta-pel","我的手机 / 我给你打电话|Wǒ de shǒujī / Wǒ gěi nǐ dǎ diànhuà|Wo de sho-ji / Wo gei ni da dyen-hwa","내 휴대폰 / 전화할게요|Nae hyudaepon / Jeonhwahalgeyo|Ne hyu-de-pon / Jon-hwa-hal-ge-yo"],
+      // A2, B1, B2, C1, C2 Core Topics
+      ["A2","Jana nilienda kazini","Yesterday I went to work|Yes-ta-dei ai went tu wak","Ayer fui a trabajar|A-yer fwi a tra-ba-har","Hier je suis allé travailler|I-yer zhe swi za-le tra-va-ye","昨天我去上班了|Zuótiān wǒ qù shàngbān le|Dzwo-tyen wo chyu shang-ban le","어제 일하러 갔어요|Eoje ilhareo gasseoyo|O-je il-ha-ro ga-so-yo"],
+      ["A2","Kesho nitasafiri kwenda mjini","Tomorrow I will travel to the city|Tu-mo-ro ai wil tra-vol tu dha si-ti","Mañana viajaré a la ciudad|Ma-nya-na vya-ha-re a la syu-dad","Demain j'irai en ville|De-man zhi-re an vil","明天我去城里|Míngtiān wǒ qù chénglǐ|Ming-tyen wo chyu cheng-li","내일 도시에 갈 거예요|Naeil dosie gal geoyeyo|Ne-il do-shi-e gal go-ye-yo"],
+      ["A2","Ninaomba chumba hotelini","I would like a hotel room|Ai wud laik a ho-tel rum","Quisiera una habitación de hotel|Ki-sye-ra u-na a-bi-ta-syon","Je voudrais une chambre d'hôtel|Zhe vu-dre yun sham-br do-tel","我想订一个酒店房间|Wǒ xiǎng dìng yígè jiǔdiàn fángjiān|Wo shyang ding yi-ge jyo-dyen fang-jyen","호텔 방 하나 예약하고 싶어요|Hotel bang hana yeyakhago sipeoyo|Ho-tel bang ha-na ye-ya-ka-go shi-po-yo"],
+      ["A2","Daktari, kichwa kinaniuma","Doctor, I have a headache|Dok-ta, ai hav a he-deik","Doctor, me duele la cabeza|Dok-tor, me dwe-le la ka-be-sa","Docteur, j'ai mal à la tête|Dok-ter, zhe mal a la tet","医生，我头疼|Yīshēng, wǒ tóuténg|Yi-sheng, wo to-teng","의사 선생님, 머리가 아파요|Uisa seonsaengnim, meoriga apayo|Ui-sa son-seng-nim, mo-ri-ga a-pa-yo"],
+      ["B1","Unaweza kusema polepole zaidi?","Could you speak more slowly?|Kud yu spiik mo slo-li?","¿Podría hablar más despacio?|Po-dri-a a-blar mas des-pa-syo?","Pourriez-vous parler plus lentement ?|Pu-rye vu par-le plyu lant-man?","请说慢一点可以吗？|Qǐng shuō màn yìdiǎn kěyǐ ma?|Ching shwo man yi-dyen ke-yi ma?","조금 더 천천히 말씀해 주세요|Jogeum deo cheoncheonhi malsseumhae juseyo|Jo-gum do chon-chon-hi mal-sum-he ju-se-yo"],
+      ["B1","Ninafanya kazi ya biashara","I work in commerce and trade|Ai wak in ko-mas end treid","Trabajo en comercio|Tra-ba-ho en ko-mer-syo","Je travaille dans le commerce|Zhe tra-vai dan le ko-mers","我从事商业工作|Wǒ cóngshì shāngyè gōngzuò|Wo tsong-shi shang-ye gong-dzwo","저는 무역업에 종사해요|Jeoneun muyeogeobe jongsahaeyo|Jo-nun mu-yo-go-be jong-sa-he-yo"],
+      ["B1","Licha ya mvua tulifika mapema","Despite the rain we arrived early|Dis-pait dha rein wi a-raivd a-li","A pesar de la lluvia llegamos temprano|A pe-sar de la yu-vya ye-ga-mos tem-pra-no","Malgré la pluie nous sommes arrivés tôt|Mal-gre la plwi nu som za-ri-ve to","尽管下雨，我们还是早到了|Jǐnguǎn xiàyǔ, wǒmen háishì zǎo dào le|Jin-gwan shya-yu, wo-men hai-shi dzao dao le","비가 왔지만 일찍 도착했어요|Biga watjiman iljjik dochakhaesseoyo|Bi-ga wat-ji-man il-jik do-cha-ke-so-yo"],
+      ["B2","Kwa maoni yangu binafsi","In my personal opinion|In mai pa-so-nol o-pi-nyon","En mi opinión personal|En mi o-pi-nyon per-so-nal","À mon avis personnel|A mon a-vi per-so-nel","在我个人看来|Zài wǒ gèrén kànlái|Dzai wo ge-ren kan-lai","제 개인적인 생각으로는|Je gaeinjeogin saenggageuroneun|Je ge-in-jo-gin seng-ga-gu-ro-nun"],
+      ["B2","Tunaweza kujadili masharti ya bei","We can negotiate the pricing terms|Wi ken ni-go-shi-eit dha prai-sing tamz","Podemos negociar las condiciones|Po-de-mos ne-go-syar las kon-di-syo-nes","Nous pouvons négocier les conditions|Nu pu-von ne-go-sye le kon-di-syon","我们可以协商价格条款|Wǒmen kěyǐ xiéshāng jiàgé tiáokuǎn|Wo-men ke-yi shye-shang jya-ge tyao-kwan","가격 조건을 협상할 수 있어요|Gagyeok jogeoneul hyeopsanghal su isseoyo|Ga-gyok jo-go-nul hyop-sang-hal su i-so-yo"],
+      ["C1","Kwa kuzingatia hali ya kiuchumi","Considering the economic climate|Kon-si-da-ring dha i-ko-no-mik klai-met","Considerando la situación económica|Kon-si-de-ran-do la si-twa-syon","Compte tenu de la conjoncture|Kont te-nyu de la kon-zhonk-tyur","考虑到当前的经济形势|Kǎolǜ dào dāngqián de jīngjì xíngshì|Kao-lyu dao dang-chyen de jing-ji shing-shi","현재 경제 상황을 고려하면|Hyeonjae gyeongje sanghwangeul goryeohamyeon|Hyon-je gyong-je sang-hwang-ul go-ryo-ha-myon"],
+      ["C1","Ushirikiano wetu ni wa kimkakati","Our partnership is strategic|A-wa pat-na-ship iz stra-ti-jik","Nuestra alianza es estratégica|Nwes-tra a-lyan-sa es es-tra-te-hi-ka","Notre partenariat est stratégique|No-tr par-te-na-rya e stra-te-zhik","我们的合作具有战略意义|Wǒmen de hézuò jùyǒu zhànlüè yìyì|Wo-men de he-dzwo jyu-yo jan-lywe yi-yi","우리의 협력은 전략적입니다|Urieui hyeomnyeogeun jeollyakjeogimnida|U-ri-e hyom-nyo-gun jol-lyak-jo-gim-ni-da"],
+      ["C2","Kila jambo lina faida na hasara","Every cloud has a silver lining|Ev-ri klaud haz a sil-va lai-ning","No hay mal que por bien no venga|No ai mal ke por byen no ben-ga","À quelque chose malheur est bon|A kel-ke shoz ma-ler e bon","塞翁失马，焉知非福|Sàiwēng shīmǎ, yān zhī fēi fú|Sai-weng shi-ma, yen ji fei fu","전화위복|Jeonhwawibok|Jon-hwa-wi-bok"],
+      ["C2","Safari ndefu huanza na hatua moja","A journey of a thousand miles begins with one step|A ja-ni ov a thau-zand mailz bi-ginz widh wan step","Un largo camino empieza con un paso|Un lar-go ka-mi-no em-pye-sa kon un pa-so","Un long voyage commence par un pas|An lon vwa-yazh ko-mans par an pa","千里之行，始于足下|Qiānlǐ zhī xíng, shǐ yú zú xià|Chyen-li ji shing, shi yu dzu shya","천 리 길도 한 걸음부터|Cheon ri gildo han georeumbuteo|Chon ri gil-do han go-rum-bu-to"]
+    ];
 
-    const LANG_IDX = { en: 3, es: 4, fr: 5, zh: 6, ko: 7 };
+    const A1_SUB_TAG = ["greet","intro","numbers","time","family","drinks","food","fruits","home","school","clothes","colors","body","animals","weather","travel","market","yesno","help","q_who","q_where","verbs","feelings","chores","hobbies","dir","phone","bye"];
 
-    function getLevelPictures(langId, lvlId, subOffset = 0) {
-      const bank = PIC_BANK[lvlId] || PIC_BANK.A1;
-      const col = LANG_IDX[langId];
-      const list = bank.map((row, i) => {
-        const [target, roman, pron] = row[col].split("|");
-        return { key: `p:${langId}:${lvlId}:${i}`, emoji: row[0], bg: row[1], sw: row[2], target, roman: roman || "", pron: pron || "" };
+    function getRowsByTag(langId, tag) {
+      const col = { en:2, es:3, fr:4, zh:5, ko:6 }[langId];
+      return TOPIC_ROWS.filter((r) => {
+        if (tag === "q_who" || tag === "q_where") return r[0] === "questions";
+        if (tag === "chores" || tag === "hobbies") return r[0] === "verbs" || r[0] === "feelings";
+        if (tag === "bye") return r[0] === "greet";
+        return r[0] === tag;
+      }).map((r) => {
+        const pts = r[col].split("|");
+        const isCjk = (langId === "zh" || langId === "ko");
+        return { sw: r[1], target: pts[0], roman: isCjk ? (pts[1] || "") : "", pron: isCjk ? (pts[2] || pts[1]) : (pts[1] || pts[0]), tip: `Mada: ${tag.toUpperCase()}` };
       });
-      const shift = subOffset % list.length;
-      return [...list.slice(shift), ...list.slice(0, shift)];
     }
 
-    // EXACT 0 to 1,000,000 NUMBER ENGINE (ZERO SKIPPED NUMBERS!)
-    function swU1000(n) {
-      const u = ["","moja","mbili","tatu","nne","tano","sita","saba","nane","tisa"];
-      const t = ["","kumi","ishirini","thelathini","arobaini","hamsini","sitini","sabini","themanini","tisini"];
-      const h = Math.floor(n / 100), r = n % 100;
-      let res = h > 0 ? "mia " + u[h] : "";
-      if (r > 0) {
-        const tp = r < 10 ? u[r] : (r % 10 === 0 ? t[Math.floor(r/10)] : `${t[Math.floor(r/10)]} na ${u[r%10]}`);
-        res = res ? `${res} ${r < 10 ? "na " : ""}${tp}` : tp;
-      }
-      return res;
-    }
-    function numSw(n) {
-      if (n === 0) return "Sifuri";
-      if (n === 1000000) return "Milioni moja";
-      const k = Math.floor(n / 1000), r = n % 1000;
-      let res = k > 0 ? "elfu " + swU1000(k) : "";
-      if (r > 0) res = res ? `${res} ${r < 100 ? "na " : ""}${swU1000(r)}` : swU1000(r);
-      return res.charAt(0).toUpperCase() + res.slice(1);
-    }
-    function numEn(n) {
-      if (n === 0) return "Zero"; if (n === 1000000) return "One million";
-      const u = ["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
-      const t = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
-      const u1k = (x) => { const h = Math.floor(x/100), r = x%100; let s = h ? u[h]+" hundred" : ""; if (r) s += (s?" ":"")+(r<20?u[r]:t[Math.floor(r/10)]+(r%10?"-"+u[r%10]:"")); return s; };
-      const k = Math.floor(n/1000), r = n%1000;
-      let out = k ? u1k(k)+" thousand" : ""; if (r) out += (out?" ":"")+u1k(r);
-      return out.charAt(0).toUpperCase()+out.slice(1);
-    }
-    function numEs(n) {
-      if (n === 0) return "Cero"; if (n === 1000000) return "Un millón";
-      const u = ["","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve"];
-      const t = ["","","","treinta","cuarenta","cincuenta","sesenta","setenta","ochenta","noventa"];
-      const hA = ["","ciento","doscientos","trescientos","cuatrocientos","quinientos","seiscientos","setecientos","ochocientos","novecientos"];
-      const u1k = (x) => { if (x===100) return "cien"; const h = Math.floor(x/100), r = x%100; let s = h?hA[h]:""; if (r) s += (s?" ":"")+(r<30?u[r]:t[Math.floor(r/10)]+(r%10?" y "+u[r%10]:"")); return s; };
-      const k = Math.floor(n/1000), r = n%1000;
-      let out = k===1 ? "mil" : (k>1 ? u1k(k).replace(/veintiuno$/,"veintiún").replace(/uno$/,"un")+" mil" : "");
-      if (r) out += (out?" ":"")+u1k(r);
-      return out.charAt(0).toUpperCase()+out.slice(1);
-    }
-    function numFr(n) {
-      if (n === 0) return "Zéro"; if (n === 1000000) return "Un million";
-      const u = ["","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf"];
-      const t = ["","","vingt","trente","quarante","cinquante","soixante"];
-      const u100 = (x) => { if (x<20) return u[x]; if (x<70) { const tn=Math.floor(x/10), un=x%10; return un===0?t[tn]:(un===1?t[tn]+" et un":t[tn]+"-"+u[un]); } if (x<80) return x===71?"soixante et onze":"soixante-"+u[x-60]; return x===80?"quatre-vingts":"quatre-vingt-"+u[x-80]; };
-      const u1k = (x) => { const h=Math.floor(x/100), r=x%100; let s=h===1?"cent":(h>1?u[h]+" cent"+(r===0?"s":""):""); if (r) s+=(s?" ":"")+u100(r); return s; };
-      const k = Math.floor(n/1000), r = n%1000;
-      let out = k===1 ? "mille" : (k>1 ? u1k(k).replace(/quatre-vingts$/,"quatre-vingt").replace(/cents$/,"cent")+" mille" : "");
-      if (r) out += (out?" ":"")+u1k(r);
-      return out.charAt(0).toUpperCase()+out.slice(1);
-    }
-    function numZh(n) {
-      if (n === 0) return { c:"零", r:"Líng", p:"Ling" }; if (n === 1000000) return { c:"一百万", r:"Yībǎi wàn", p:"Yi-bai wan" };
-      const d = [["",""],["一","Yī","Yi"],["二","Èr","Ar"],["三","Sān","San"],["四","Sì","Si"],["五","Wǔ","Wu"],["六","Liù","Lyo"],["七","Qī","Chi"],["八","Bā","Ba"],["九","Jiǔ","Jyo"]];
-      const u100 = (x, lead) => { if (x<10) return {c:d[x][0],r:d[x][1],p:d[x][2]}; const tn=Math.floor(x/10), un=x%10; return { c:(tn===1&&!lead?"十":d[tn][0]+"十")+d[un][0], r:(tn===1&&!lead?"Shí":d[tn][1]+"shí")+(un?d[un][1].toLowerCase():""), p:(tn===1&&!lead?"Shi":d[tn][2]+"-shi")+(un?"-"+d[un][2].toLowerCase():"") }; };
-      const u1k = (x) => { const h=Math.floor(x/100), r=x%100; if (!h) return u100(r,false); let c=d[h][0]+"百", rm=d[h][1]+"bǎi", p=d[h][2]+"-bai"; if (r>0) { if (r<10){c+="零"+d[r][0];rm+=" líng "+d[r][1].toLowerCase();p+=" ling "+d[r][2].toLowerCase();} else{const s=u100(r,true);c+=s.c;rm+=" "+s.r.toLowerCase();p+=" "+s.p.toLowerCase();} } return {c,r:rm,p}; };
-      const u10k = (x) => { const k=Math.floor(x/1000), r=x%1000; if (!k) return u1k(r); let c=(k===2?"两":d[k][0])+"千", rm=(k===2?"Liǎng":d[k][1])+"qiān", p=(k===2?"Lyang":d[k][2])+"-chyen"; if (r>0) { if (r<100){const s=u100(r,true);c+="零"+s.c;rm+=" líng "+s.r.toLowerCase();p+=" ling "+s.p.toLowerCase();} else{const s=u1k(r);c+=s.c;rm+=" "+s.r.toLowerCase();p+=" "+s.p.toLowerCase();} } return {c,r:rm,p}; };
-      const w = Math.floor(n/10000), r = n%10000;
-      if (!w) return u10k(r);
-      const wp = u100(w,false);
-      let c = (w===2?"两":wp.c)+"万", rm = (w===2?"Liǎng":wp.r)+" wàn", p = (w===2?"Lyang":wp.p)+" wan";
-      if (r>0) { const s=u10k(r); if (r<1000){c+="零"+s.c;rm+=" líng "+s.r.toLowerCase();p+=" ling "+s.p.toLowerCase();} else{c+=s.c;rm+=" "+s.r.toLowerCase();p+=" "+s.p.toLowerCase();} }
-      return {c,r:rm,p};
-    }
-    function numKo(n) {
-      if (n === 0) return { c:"영", r:"Yeong", p:"Yong" }; if (n === 1000000) return { c:"백만", r:"Baengman", p:"Beng-man" };
-      const d = [["",""],["일","Il","Il"],["이","I","I"],["삼","Sam","Sam"],["사","Sa","Sa"],["오","O","O"],["육","Yuk","Yuk"],["칠","Chil","Chil"],["팔","Pal","Pal"],["구","Gu","Gu"]];
-      const u10k = (x) => { const th=Math.floor(x/1000), h=Math.floor((x%1000)/100), tn=Math.floor((x%100)/10), un=x%10; let c="", r="", p=""; if (th){c+=(th===1?"":d[th][0])+"천";r+=(th===1?"":d[th][1].toLowerCase())+"cheon";p+=(th===1?"":d[th][2].toLowerCase()+"-")+"chon";} if (h){c+=(h===1?"":d[h][0])+"백";r+=(h===1?"":d[h][1].toLowerCase())+"baek";p+=(p?" ":"")+(h===1?"":d[h][2].toLowerCase()+"-")+"bek";} if (tn){c+=(tn===1?"":d[tn][0])+"십";r+=(tn===1?"":d[tn][1].toLowerCase())+"sip";p+=(p?" ":"")+(tn===1?"":d[tn][2].toLowerCase()+"-")+"ship";} if (un){c+=d[un][0];r+=d[un][1].toLowerCase();p+=(p?"-":"")+d[un][2].toLowerCase();} return {c,r:r.charAt(0).toUpperCase()+r.slice(1),p}; };
-      const w = Math.floor(n/10000), r = n%10000;
-      if (!w) return u10k(r);
-      const ws = u10k(w);
-      let c = (w===1?"":ws.c)+"만", rm = (w===1?"":ws.r)+"man", p = (w===1?"":ws.p+"-")+"man";
-      if (r>0) { const rem=u10k(r); c+=" "+rem.c; rm+=" "+rem.r.toLowerCase(); p+=" "+rem.p; }
-      return {c,r:rm,p};
-    }
-
-    function formatNumberEntry(n, langId) {
-      const sw = `${n.toLocaleString()} — ${numSw(n)}`;
-      if (langId === "en") { const t = numEn(n); return { sw, target: t, roman: "", pron: t, tip: `Namba ${n.toLocaleString()}` }; }
-      if (langId === "es") { const t = numEs(n); return { sw, target: t, roman: "", pron: t, tip: `Namba ${n.toLocaleString()}` }; }
-      if (langId === "fr") { const t = numFr(n); return { sw, target: t, roman: "", pron: t, tip: `Namba ${n.toLocaleString()}` }; }
-      if (langId === "zh") { const z = numZh(n); return { sw, target: z.c, roman: z.r, pron: z.p, tip: `Namba ${n.toLocaleString()}` }; }
-      const k = numKo(n); return { sw, target: k.c, roman: k.r, pron: k.p, tip: `Namba ${n.toLocaleString()}` };
-    }
-
-    const PACKS = {
-      en: {
-        greetings: ["Habari|Hello||He-lo|Salamu.","Habari za asubuhi|Good morning||Gud mo-ning|Asubuhi.","Habari za mchana|Good afternoon||Gud af-ta-nun|Mchana.","Habari za jioni|Good evening||Gud iv-ning|Jioni.","Usiku mwema|Good night||Gud nait|Usiku.","Hali yako?|How are you?||Hau a yu?|Hali.","Mzuri, asante|I am fine, thank you||Ai em fain, thenk yu|Jibu.","Tafadhali|Please||Pliiz|Adabu.","Asante sana|Thank you very much||Thenk yu ve-ri mach|Shukrani.","Karibu|You are welcome||Yu a wel-kam|Jibu.","Samahani|Excuse me / Sorry||Eks-kyuuz mi / So-ri|Radhi.","Kwaheri|Goodbye||Gud-bai|Kuaga."],
-        intro: ["Jina langu ni...|My name is...||Mai neim iz...|Jina.","Jina lako nani?|What is your name?||Wot iz yo neim?|Kuuliza.","Nimefurahi kukutana|Nice to meet you||Nais tu miit yu|Kujuana.","Natoka Tanzania|I am from Tanzania||Ai em from Tanzania|Asili."],
-        A2: ["Bei gani hii?|How much is this?||Hau mach iz dhis?|Bei.","Choo kiko wapi?|Where is the bathroom?||Wea iz dha bath-rum?|Mahali.","Jana nilienda sokoni|Yesterday I went to the market||Yes-ta-dei ai went tu dha ma-ket|Uliopita.","Kesho nitasafiri|Tomorrow I will travel||Tu-mo-ro ai wil tra-vol|Ujao."],
-        B1: ["Sema polepole|Could you speak slowly?||Kud yu spiik slo-li?|Adabu.","Ninafanya biashara|I run a business||Ai ran a biz-nes|Kazi.","Ningeomba kumuona meneja|I would like to see the manager||Ai wud laik tu sii dha me-ne-ja|Rasmi."],
-        B2: ["Kwa maoni yangu|In my personal opinion||In mai pa-so-nol o-pi-nyon|Hoja.","Tunaweza kujadili bei|We can negotiate the price||Wi ken ni-go-shi-eit dha prais|Biashara."],
-        C1: ["Kwa kuzingatia hali ya sasa|Considering the current situation||Kon-si-da-ring dha ka-rent si-chu-ei-shon|Rasmi.","Ni muhimu kuchukua tahadhari|It is imperative to take precautions||It iz im-pe-ra-tiv tu teik pri-ko-shonz|Tahadhari."],
-        C2: ["Usifanye maamuzi haraka|Don't jump to conclusions||Dont jamp tu kon-klu-zhonz|Nahau.","Kila jambo lina faida|Every cloud has a silver lining||Ev-ri klaud haz a sil-va lai-ning|Methali."]
-      },
-      es: {
-        greetings: ["Habari|Hola||O-la|Salamu.","Asubuhi njema|Buenos días||Bwe-nos di-as|Asubuhi.","Mchana mwema|Buenas tardes||Bwe-nas tar-des|Mchana.","Usiku mwema|Buenas noches||Bwe-nas no-ches|Usiku.","Hali yako?|¿Cómo estás?||Ko-mo es-tas?|Hali.","Mzuri, asante|Muy bien, gracias||Mui byen, gra-syas|Jibu.","Tafadhali|Por favor||Por fa-vor|Adabu.","Asante sana|Muchas gracias||Mu-chas gra-syas|Shukrani.","Karibu|De nada||De na-da|Jibu.","Samahani|Perdón||Per-don|Radhi.","Kwaheri|Adiós||A-dyos|Kuaga.","Tutaonana kesho|Hasta mañana||As-ta ma-nya-na|Kuagana."],
-        intro: ["Jina langu ni...|Me llamo...||Me ya-mo...|Jina.","Unaitwa nani?|¿Cómo te llamas?||Ko-mo te ya-mas?|Kuuliza.","Nimefurahi|Mucho gusto||Mu-cho gus-to|Kujuana.","Natoka Tanzania|Soy de Tanzania||Soi de Tanzania|Asili."],
-        A2: ["Bei gani?|¿Cuánto cuesta?||Kwan-to kwes-ta?|Bei.","Choo kiko wapi?|¿Dónde está el baño?||Don-de es-ta el ba-nyo?|Mahali."],
-        B1: ["Sema polepole|Hable más despacio||A-ble mas des-pa-syo|Kasi.","Ninafanya biashara|Trabajo en negocios||Tra-ba-ho en ne-go-syos|Kazi."],
-        B2: ["Kwa maoni yangu|En mi opinión||En mi o-pi-nyon|Hoja.","Tunaweza kujadili|Podemos negociar||Po-de-mos ne-go-syar|Biashara."],
-        C1: ["Tukizingatia hali halisi|Teniendo en cuenta la realidad||Te-nyen-do en kwen-ta la re-a-li-dad|Uchambuzi."],
-        C2: ["Si kila king'aacho ni dhahabu|No es oro todo lo que reluce||No es o-ro to-do lo ke re-lu-se|Methali."]
-      },
-      fr: {
-        greetings: ["Habari|Bonjour||Bon-zhuu|Asubuhi/Mchana.","Jioni njema|Bonsoir||Bon-swaa|Jioni.","Usiku mwema|Bonne nuit||Bon nwi|Usiku.","Hujambo?|Ça va ?||Sa va?|Hali.","Mzuri, asante|Ça va bien, merci||Sa va byen, mer-si|Jibu.","Tafadhali|S'il vous plaît||Sil vu ple|Adabu.","Asante sana|Merci beaucoup||Mer-si bo-ku|Shukrani.","Karibu|De rien||De ryan|Jibu.","Samahani|Excusez-moi||Eks-kyu-ze mwa|Radhi.","Kwaheri|Au revoir||O re-vwa|Kuaga."],
-        intro: ["Jina langu ni...|Je m'appelle...||Zhe ma-pel...|Jina.","Nimefurahi|Enchanté||An-shan-te|Kujuana.","Natoka Tanzania|Je viens de Tanzanie||Zhe vyan de Tanzani|Asili."],
-        A2: ["Bei gani?|Combien ça coûte ?||Kom-byen sa kut?|Bei.","Kituo kiko wapi?|Où est la gare ?||U e la gar?|Mahali."],
-        B1: ["Sema polepole|Parlez lentement||Par-le lant-man|Kasi.","Ninafanya biashara|Je travaille dans le commerce||Zhe tra-vai dan le ko-mers|Kazi."],
-        B2: ["Kwa mtazamo wangu|À mon avis||A mon a-vi|Hoja.","Tunahitaji makubaliano|Nous devons trouver un accord||Nu de-von tru-ve an a-kor|Biashara."],
-        C1: ["Kwa kuzingatia muktadha|Compte tenu du contexte||Kont te-nyu dyu kon-tekst|Rasmi."],
-        C2: ["Kidogo kidogo hujaza kibaba|Petit à petit l'oiseau fait son nid||Pe-ti a pe-ti lwa-zo fe son ni|Methali."]
-      },
-      zh: {
-        greetings: ["Habari|你好|Nǐ hǎo|Ni hao|Msingi.","Asubuhi njema|早上好|Zǎoshang hǎo|Dzao-shang hao|Asubuhi.","Mchana mwema|下午好|Xiàwǔ hǎo|Shya-wu hao|Mchana.","Jioni njema|晚上好|Wǎnshang hǎo|Wan-shang hao|Jioni.","Usiku mwema|晚安|Wǎn'ān|Wan-an|Usiku.","Hali yako?|你好吗？|Nǐ hǎo ma?|Ni hao ma?|Hali.","Mzuri, asante|我很好，谢谢|Wǒ hěn hǎo, xièxie|Wo hen hao, shye-shye|Jibu.","Tafadhali|请|Qǐng|Ching|Adabu.","Asante sana|非常感谢|Fēicháng gǎnxiè|Fei-chang gan-shye|Shukrani.","Karibu|不客气|Bú kèqi|Bu ke-chi|Jibu.","Samahani|对不起|Duìbuqǐ|Dwei-bu-chi|Radhi.","Kwaheri|再见|Zàijiàn|Dzai-jyen|Kuaga."],
-        intro: ["Jina langu ni...|我叫...|Wǒ jiào...|Wo jyao...|Jina.","Nimefurahi|很高兴认识你|Hěn gāoxìng rènshi nǐ|Hen gao-shing ren-shi ni|Kujuana.","Natoka Tanzania|我来自坦桑尼亚|Wǒ láizì Tǎnsāngníyà|Wo lai-dzi Tan-sang-ni-ya|Asili."],
-        A2: ["Bei gani hii?|这个多少钱？|Zhège duōshao qián?|Je-ge dwo-shao chyen?|Bei.","Choo kiko wapi?|洗手间在哪里？|Xǐshǒujiān zài nǎlǐ?|Shi-sho-jyen dzai na-li?|Mahali."],
-        B1: ["Sema polepole|请说慢一点|Qǐng shuō màn yìdiǎn|Ching shwo man yi-dyen|Kasi.","Ninafanya biashara|我做生意|Wǒ zuò shēngyi|Wo dzwo sheng-yi|Kazi."],
-        B2: ["Kwa maoni yangu|在我看来|Zài wǒ kànlái|Dzai wo kan-lai|Hoja.","Punguza bei|可以便宜一点吗？|Kěyǐ piányi yìdiǎn ma?|Ke-yi pyen-yi yi-dyen ma?|Biashara."],
-        C1: ["Kwa kuzingatia hali ya sasa|考虑到目前的情况|Kǎolǜ dào mùqián de qíngkuàng|Kao-lyu dao mu-chyen de ching-kwang|Uchambuzi."],
-        C2: ["Safari ya maili elfu huanza na hatua moja|千里之行始于足下|Qiānlǐ zhī xíng shǐ yú zú xià|Chyen-li ji shing shi yu dzu shya|Methali."]
-      },
-      ko: {
-        greetings: ["Habari|안녕하세요|Annyeonghaseyo|An-nyong-ha-se-yo|Heshima.","Asubuhi njema|좋은 아침이에요|Joeun achimieyo|Jo-un a-chi-mi-e-yo|Asubuhi.","Hali yako?|잘 지냈어요?|Jal jinaesseoyo?|Jal ji-ne-so-yo?|Hali.","Mzuri, asante|잘 지냈어요, 감사합니다|Jal jinaesseoyo, gamsahamnida|Jal ji-ne-so-yo, gam-sa-ham-ni-da|Jibu.","Usiku mwema|잘 자요|Jal jayo|Jal ja-yo|Usiku.","Asante sana|감사합니다|Gamsahamnida|Gam-sa-ham-ni-da|Shukrani.","Karibu|천만에요|Cheonmaneyo|Chon-ma-ne-yo|Jibu.","Tafadhali|부탁해요|Butakhaeyo|Bu-tak-he-yo|Kuomba.","Samahani|죄송합니다|Joesonghamnida|Jwe-song-ham-ni-da|Radhi.","Kwaheri|안녕히 가세요|Annyeonghi gaseyo|An-nyong-hi ga-se-yo|Kuagana."],
-        intro: ["Jina langu ni...|제 이름은 ...입니다|Je ireumeun ...imnida|Je i-ru-mun ...im-ni-da|Jina.","Nimefurahi|만나서 반갑습니다|Mannaseo bangapseumnida|Man-na-so ban-gap-sum-ni-da|Kujuana.","Natoka Tanzania|탄자니아에서 왔어요|Tanjaniaeseo wasseoyo|Tan-ja-ni-a-e-so wa-so-yo|Asili."],
-        A2: ["Bei gani hii?|이거 얼마예요?|Igeo eolmayeyo?|I-go ol-ma-ye-yo?|Bei.","Choo kiko wapi?|화장실 어디예요?|Hwajangsil eodiyeyo?|Hwa-jang-shil o-di-ye-yo?|Mahali."],
-        B1: ["Sema polepole|천천히 말해 주세요|Cheoncheonhi malhae juseyo|Chon-chon-hi mal-he ju-se-yo|Kasi.","Ninafanya biashara|저는 사업해요|Jeoneun saeophaeyo|Jo-nun sa-op-he-yo|Kazi."],
-        B2: ["Kwa maoni yangu|제 생각에는|Je saenggageneun|Je seng-ga-ge-nun|Hoja.","Punguza bei|조금 깎아 주세요|Jogeum kkakka juseyo|Jo-gum ka-ka ju-se-yo|Biashara."],
-        C1: ["Tukizingatia hali ya sasa|현재 상황을 고려하면|Hyeonjae sanghwangeul goryeohamyeon|Hyon-je sang-hwang-ul go-ryo-ha-myon|Uchambuzi."],
-        C2: ["Hata milima ni vumbi ikikusanywa|티끌 모아 태산|Tikkeul moa taesan|Ti-kul mo-a te-san|Methali."]
-      }
-    };
-
-    // Combinatorial Fluency Phrase Generator (expands practical everyday sentences across levels!)
-    function getExpandedPhrases(langId) {
-      const starters = {
-        en: [["Nataka","I want","","Ai wont"],["Nahitaji","I need","","Ai niid"],["Ninapenda","I like","","Ai laik"],["Nina","I have","","Ai hav"],["Ninaweza kupata","Can I get","","Ken ai get"]],
-        es: [["Nataka","Quiero","","Kye-ro"],["Nahitaji","Necesito","","Ne-se-si-to"],["Ninapenda","Me gusta","","Me gus-ta"],["Nina","Tengo","","Ten-go"]],
-        fr: [["Nataka","Je veux","","Zhe veu"],["Nahitaji","J'ai besoin de","","Zhe be-zwan de"],["Ninapenda","J'aime","","Zhem"],["Nina","J'ai","","Zhe"]],
-        zh: [["Nataka","我要","Wǒ yào","Wo yao"],["Nahitaji","我需要","Wǒ xūyào","Wo shyu-yao"],["Ninapenda","我喜欢","Wǒ xǐhuan","Wo shi-hwan"],["Nina","我有","Wǒ yǒu","Wo yo"]],
-        ko: [["Nataka","원해요","Wonhaeyo","Won-he-yo"],["Nahitaji","필요해요","Piryohaeyo","Pi-ryo-he-yo"],["Ninapenda","좋아해요","Joahaeyo","Jo-a-he-yo"],["Nina","있어요","Isseoyo","I-so-yo"]]
-      };
-      const pics = [...getLevelPictures(langId, "A1"), ...getLevelPictures(langId, "A2")];
+    // Diverse Combinatorial Sentences (NO repetition in Games!)
+    function getExpandedSentences(langId) {
+      const subj = {
+        en:[["Mimi","I",""],["Sisi","We",""],["Wao","They",""]],
+        es:[["Mimi","Yo",""],["Sisi","Nosotros",""],["Wao","Ellos",""]],
+        fr:[["Mimi","Je",""],["Sisi","Nous",""],["Wao","Ils",""]],
+        zh:[["Mimi","我","Wǒ","Wo"],["Sisi","我们","Wǒmen","Wo-men"],["Wao","他们","Tāmen","Ta-men"]],
+        ko:[["Mimi","저는","Jeoneun","Jo-nun"],["Sisi","우리는","Urineun","U-ri-nun"],["Wao","그들은","Geudeureun","Gu-du-run"]]
+      }[langId];
+      const verbs = {
+        en:[["nataka","want","wont"],["nahitaji","need","niid"],["ninapenda","like","laik"],["nina","have","hav"]],
+        es:[["nataka","quiero","kye-ro"],["nahitaji","necesito","ne-se-si-to"],["napenda","me gusta","me gus-ta"],["nina","tengo","ten-go"]],
+        fr:[["nataka","veux","veu"],["nahitaji","ai besoin de","e be-zwan de"],["napenda","aime","em"],["nina","ai","e"]],
+        zh:[["nataka","想要","xiǎngyào","shyang-yao"],["nahitaji","需要","xūyào","shyu-yao"],["napenda","喜欢","xǐhuan","shi-hwan"],["nina","有","yǒu","yo"]],
+        ko:[["nataka","원해요","wonhaeyo","won-he-yo"],["nahitaji","필요해요","piryohaeyo","pi-ryo-he-yo"],["napenda","좋아해요","joahaeyo","jo-a-he-yo"],["nina","가지고 있어요","gajigo isseoyo","ga-ji-go i-so-yo"]]
+      }[langId];
+      const objs = [...getLevelPictures(langId, "A1"), ...getLevelPictures(langId, "A2")];
       const out = [];
-      (starters[langId] || []).forEach((st) => {
-        pics.forEach((p) => {
-          if (langId === "ko") {
-            out.push({ sw: `${st[0]} ${p.sw.toLowerCase()}`, target: `${p.target} ${st[1]}`, roman: `${p.roman} ${st[2]}`.trim(), pron: `${p.pron} ${st[3]}`.trim(), tip: "Sentensi ya mazoezi." });
-          } else {
-            out.push({ sw: `${st[0]} ${p.sw.toLowerCase()}`, target: `${st[1]} ${p.target.toLowerCase()}`, roman: `${st[2]} ${p.roman}`.trim(), pron: `${st[3]} ${p.pron}`.trim(), tip: "Sentensi ya mazoezi." });
-          }
+      subj.forEach((su) => {
+        verbs.forEach((vb) => {
+          objs.forEach((ob) => {
+            if (langId === "ko") {
+              out.push({ sw: `${su[0]} ${vb[0]} ${ob.sw.toLowerCase()}`, target: `${su[1]} ${ob.target} ${vb[1]}`, roman: `${su[2]} ${ob.roman} ${vb[2]}`.trim(), pron: `${su[3]} ${ob.pron} ${vb[3]}`.trim(), tip: "Sentensi ya mazoezi." });
+            } else {
+              out.push({ sw: `${su[0]} ${vb[0]} ${ob.sw.toLowerCase()}`, target: `${su[1]} ${vb[1]} ${ob.target.toLowerCase()}`, roman: `${su[2] || ""} ${vb[2] || ""} ${ob.roman}`.trim(), pron: `${su[3] || su[1]} ${vb[3] || vb[2]} ${ob.pron}`.trim(), tip: "Sentensi ya mazoezi." });
+            }
+          });
         });
       });
       return out;
     }
 
-    function parsePack(arr) {
-      return (arr || []).map((s) => {
-        const parts = String(s).split("|");
-        return { sw: parts[0] || "", target: parts[1] || "", roman: parts[2] || "", pron: parts[3] || "", tip: parts[4] || "" };
+    function getLevelPictures(langId, lvlId, subOffset = 0) {
+      const bank = PIC_BANK[lvlId] || PIC_BANK.A1;
+      const col = { en:3, es:4, fr:5, zh:6, ko:7 }[langId];
+      const list = bank.map((row, i) => {
+        const [target, roman, pron] = row[col].split("|");
+        return { key:`p:${langId}:${lvlId}:${i}`, emoji:row[0], bg:row[1], sw:row[2], target, roman:roman||"", pron:pron||"" };
       });
+      const shift = subOffset % list.length;
+      return [...list.slice(shift), ...list.slice(0, shift)];
     }
 
-    const NUMBER_RANGES = {
-      "A1.03": { min: 1, max: 1000 },
-      "A2.07": { min: 1000, max: 10000 },
-      "B1.05": { min: 10000, max: 100000 },
-      "B2.03": { min: 100000, max: 1000000 }
-    };
+    // EXACT 0 to 1,000,000 NUMBER ENGINE
+    function swU1000(n) {
+      const u=["","moja","mbili","tatu","nne","tano","sita","saba","nane","tisa"], t=["","kumi","ishirini","thelathini","arobaini","hamsini","sitini","sabini","themanini","tisini"];
+      const h=Math.floor(n/100), r=n%100; let res=h>0?"mia "+u[h]:"";
+      if(r>0){const tp=r<10?u[r]:(r%10===0?t[Math.floor(r/10)]:`${t[Math.floor(r/10)]} na ${u[r%10]}`); res=res?`${res} ${r<10?"na ":""}${tp}`:tp;}
+      return res;
+    }
+    function numSw(n){if(n===0)return"Sifuri";if(n===1000000)return"Milioni moja";const k=Math.floor(n/1000),r=n%1000;let res=k>0?"elfu "+swU1000(k):"";if(r>0)res=res?`${res} ${r<100?"na ":""}${swU1000(r)}`:swU1000(r);return res.charAt(0).toUpperCase()+res.slice(1);}
+    function numEn(n){if(n===0)return"Zero";if(n===1000000)return"One million";const u=["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],t=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];const u1k=x=>{const h=Math.floor(x/100),r=x%100;let s=h?u[h]+" hundred":"";if(r)s+=(s?" ":"")+(r<20?u[r]:t[Math.floor(r/10)]+(r%10?"-"+u[r%10]:""));return s;};const k=Math.floor(n/1000),r=n%1000;let o=k?u1k(k)+" thousand":"";if(r)o+=(o?" ":"")+u1k(r);return o.charAt(0).toUpperCase()+o.slice(1);}
+    function numEs(n){if(n===0)return"Cero";if(n===1000000)return"Un millón";const u=["","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve"],t=["","","","treinta","cuarenta","cincuenta","sesenta","setenta","ochenta","noventa"],hA=["","ciento","doscientos","trescientos","cuatrocientos","quinientos","seiscientos","setecientos","ochocientos","novecientos"];const u1k=x=>{if(x===100)return"cien";const h=Math.floor(x/100),r=x%100;let s=h?hA[h]:"";if(r)s+=(s?" ":"")+(r<30?u[r]:t[Math.floor(r/10)]+(r%10?" y "+u[r%10]:""));return s;};const k=Math.floor(n/1000),r=n%1000;let o=k===1?"mil":(k>1?u1k(k).replace(/veintiuno$/,"veintiún").replace(/uno$/,"un")+" mil":"");if(r)o+=(o?" ":"")+u1k(r);return o.charAt(0).toUpperCase()+o.slice(1);}
+    function numFr(n){if(n===0)return"Zéro";if(n===1000000)return"Un million";const u=["","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf"],t=["","","vingt","trente","quarante","cinquante","soixante"];const u100=x=>{if(x<20)return u[x];if(x<70){const tn=Math.floor(x/10),un=x%10;return un===0?t[tn]:(un===1?t[tn]+" et un":t[tn]+"-"+u[un]);}if(x<80)return x===71?"soixante et onze":"soixante-"+u[x-60];return x===80?"quatre-vingts":"quatre-vingt-"+u[x-80];};const u1k=x=>{const h=Math.floor(x/100),r=x%100;let s=h===1?"cent":(h>1?u[h]+" cent"+(r===0?"s":""):"");if(r)s+=(s?" ":"")+u100(r);return s;};const k=Math.floor(n/1000),r=n%1000;let o=k===1?"mille":(k>1?u1k(k).replace(/quatre-vingts$/,"quatre-vingt").replace(/cents$/,"cent")+" mille":"");if(r)o+=(o?" ":"")+u1k(r);return o.charAt(0).toUpperCase()+o.slice(1);}
+    function numZh(n){if(n===0)return{c:"零",r:"Líng",p:"Ling"};if(n===1000000)return{c:"一百万",r:"Yībǎi wàn",p:"Yi-bai wan"};const d=[["",""],["一","Yī","Yi"],["二","Èr","Ar"],["三","Sān","San"],["四","Sì","Si"],["五","Wǔ","Wu"],["六","Liù","Lyo"],["七","Qī","Chi"],["八","Bā","Ba"],["九","Jiǔ","Jyo"]];const u100=(x,l)=>{if(x<10)return{c:d[x][0],r:d[x][1],p:d[x][2]};const tn=Math.floor(x/10),un=x%10;return{c:(tn===1&&!l?"十":d[tn][0]+"十")+d[un][0],r:(tn===1&&!l?"Shí":d[tn][1]+"shí")+(un?d[un][1].toLowerCase():""),p:(tn===1&&!l?"Shi":d[tn][2]+"-shi")+(un?"-"+d[un][2].toLowerCase():"")};};const u1k=x=>{const h=Math.floor(x/100),r=x%100;if(!h)return u100(r,false);let c=d[h][0]+"百",rm=d[h][1]+"bǎi",p=d[h][2]+"-bai";if(r>0){if(r<10){c+="零"+d[r][0];rm+=" líng "+d[r][1].toLowerCase();p+=" ling "+d[r][2].toLowerCase();}else{const s=u100(r,true);c+=s.c;rm+=" "+s.r.toLowerCase();p+=" "+s.p.toLowerCase();}}return{c,r:rm,p};};const u10k=x=>{const k=Math.floor(x/1000),r=x%1000;if(!k)return u1k(r);let c=(k===2?"两":d[k][0])+"千",rm=(k===2?"Liǎng":d[k][1])+"qiān",p=(k===2?"Lyang":d[k][2])+"-chyen";if(r>0){if(r<100){const s=u100(r,true);c+="零"+s.c;rm+=" líng "+s.r.toLowerCase();p+=" ling "+s.p.toLowerCase();}else{const s=u1k(r);c+=s.c;rm+=" "+s.r.toLowerCase();p+=" "+s.p.toLowerCase();}}return{c,r:rm,p};};const w=Math.floor(n/10000),r=n%10000;if(!w)return u10k(r);const wp=u100(w,false);let c=(w===2?"两":wp.c)+"万",rm=(w===2?"Liǎng":wp.r)+" wàn",p=(w===2?"Lyang":wp.p)+" wan";if(r>0){const s=u10k(r);if(r<1000){c+="零"+s.c;rm+=" líng "+s.r.toLowerCase();p+=" ling "+s.p.toLowerCase();}else{c+=s.c;rm+=" "+s.r.toLowerCase();p+=" "+s.p.toLowerCase();}}return{c,r:rm,p};}
+    function numKo(n){if(n===0)return{c:"영",r:"Yeong",p:"Yong"};if(n===1000000)return{c:"백만",r:"Baengman",p:"Beng-man"};const d=[["",""],["일","Il","Il"],["이","I","I"],["삼","Sam","Sam"],["사","Sa","Sa"],["오","O","O"],["육","Yuk","Yuk"],["칠","Chil","Chil"],["팔","Pal","Pal"],["구","Gu","Gu"]];const u10k=x=>{const th=Math.floor(x/1000),h=Math.floor((x%1000)/100),tn=Math.floor((x%100)/10),un=x%10;let c="",r="",p="";if(th){c+=(th===1?"":d[th][0])+"천";r+=(th===1?"":d[th][1].toLowerCase())+"cheon";p+=(th===1?"":d[th][2].toLowerCase()+"-")+"chon";}if(h){c+=(h===1?"":d[h][0])+"백";r+=(h===1?"":d[h][1].toLowerCase())+"baek";p+=(p?" ":"")+(h===1?"":d[h][2].toLowerCase()+"-")+"bek";}if(tn){c+=(tn===1?"":d[tn][0])+"십";r+=(tn===1?"":d[tn][1].toLowerCase())+"sip";p+=(p?" ":"")+(tn===1?"":d[tn][2].toLowerCase()+"-")+"ship";}if(un){c+=d[un][0];r+=d[un][1].toLowerCase();p+=(p?"-":"")+d[un][2].toLowerCase();}return{c,r:r.charAt(0).toUpperCase()+r.slice(1),p};};const w=Math.floor(n/10000),r=n%10000;if(!w)return u10k(r);const ws=u10k(w);let c=(w===1?"":ws.c)+"만",rm=(w===1?"":ws.r)+"man",p=(w===1?"":ws.p+"-")+"man";if(r>0){const rem=u10k(r);c+=" "+rem.c;rm+=" "+rem.r.toLowerCase();p+=" "+rem.p;}return{c,r:rm,p};}
+
+    function formatNumberEntry(n, langId) {
+      const sw = `${n.toLocaleString()} — ${numSw(n)}`;
+      if (langId==="en") { const t=numEn(n); return { sw, target:t, roman:"", pron:t, tip:`Namba ${n.toLocaleString()}` }; }
+      if (langId==="es") { const t=numEs(n); return { sw, target:t, roman:"", pron:t, tip:`Namba ${n.toLocaleString()}` }; }
+      if (langId==="fr") { const t=numFr(n); return { sw, target:t, roman:"", pron:t, tip:`Namba ${n.toLocaleString()}` }; }
+      if (langId==="zh") { const z=numZh(n); return { sw, target:z.c, roman:z.r, pron:z.p, tip:`Namba ${n.toLocaleString()}` }; }
+      const k=numKo(n); return { sw, target:k.c, roman:k.r, pron:k.p, tip:`Namba ${n.toLocaleString()}` };
+    }
+
+    const NUMBER_RANGES = { "A1.03":{min:1,max:1000}, "A2.07":{min:1000,max:10000}, "B1.05":{min:10000,max:100000}, "B2.03":{min:100000,max:1000000} };
+
+    // Profile, Themes & Persistent State
+    let profile = JSON.parse(localStorage.getItem("jl_profile") || '{"name":"Mwanafunzi","avatar":"🧑🏾‍🎓","goal":100}');
+    let currentTheme = localStorage.getItem("jl_theme") || "default";
+    function applyTheme(th) {
+      currentTheme = th;
+      if (th === "default") document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", th);
+      localStorage.setItem("jl_theme", th);
+      document.getElementById("topAvatar").textContent = profile.avatar || "📖";
+    }
 
     let currentLang = localStorage.getItem("jl_lang") || "en";
     let currentLevelId = localStorage.getItem("jl_lvl") || "A1";
     let currentNav = "course";
-    let activeSubIdx = null;
-    let subViewMode = "overview";
-    let activeModuleIdx = 0, activeLessonIdx = 0;
-    let numCursor = null;
-
+    let activeSubIdx = null, subViewMode = "overview", activeModuleIdx = 0, activeLessonIdx = 0, numCursor = null;
     let xp = Number(localStorage.getItem("jl_xp") || "0");
     let streak = Number(localStorage.getItem("jl_streak") || "1");
     let blitzBest = Number(localStorage.getItem("jl_blitz_best") || "0");
@@ -433,9 +402,7 @@
     let customDict = JSON.parse(localStorage.getItem("jl_custom_dict") || "{}");
     let reminderOn = JSON.parse(localStorage.getItem("jl_notif_on") ?? "true");
     let reminderHour = Number(localStorage.getItem("jl_notif_hour") || "19");
-    let dictFilter = "all";
-    let gameLevelScope = "current";
-    let cachedVoices = [];
+    let dictFilter = "all", gameLevelScope = "current", cachedVoices = [];
 
     if ("speechSynthesis" in window) {
       cachedVoices = window.speechSynthesis.getVoices();
@@ -451,6 +418,8 @@
     }
     localStorage.setItem("jl_last_day", todayStr);
 
+    // Non-repeating game decks!
+    let usedGameKeys = new Set();
     let gameMode = "dictation";
     let assessQIdx = 0, assessCorrect = 0, assessAnswered = false, assessOpts = [];
     let speakStep = 0, isListening = false, speakTranscript = "";
@@ -459,10 +428,15 @@
     let scramItem = null, scramBank = [], scramPicked = [];
     let blitzRunning = false, blitzTime = 45, blitzScore = 0, blitzTimer = null, blitzQ = null, blitzOpts = [];
 
-    function getNativePlugin() {
-      return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.JifunzeNative ? window.Capacitor.Plugins.JifunzeNative : null;
+    function pickNonRepeating(pool, modeTag) {
+      const avail = pool.filter((item) => !usedGameKeys.has(modeTag + ":" + item.target));
+      const src = avail.length ? avail : (usedGameKeys.clear(), pool);
+      const chosen = src[Math.floor(Math.random() * src.length)];
+      usedGameKeys.add(modeTag + ":" + chosen.target);
+      return chosen;
     }
 
+    function getNativePlugin() { return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.JifunzeNative ? window.Capacitor.Plugins.JifunzeNative : null; }
     function speakText(text, langId, slow = false) {
       const langObj = LANGUAGES.find((l) => l.id === langId) || LANGUAGES[0];
       const rate = slow ? 0.65 : 0.95;
@@ -470,7 +444,6 @@
       if (native && native.speak) native.speak({ text, lang: langObj.tts, rate }).catch(() => browserSpeak(text, langObj.tts, rate));
       else browserSpeak(text, langObj.tts, rate);
     }
-
     function browserSpeak(text, locale, rate) {
       try {
         if (!("speechSynthesis" in window)) return;
@@ -482,96 +455,69 @@
         window.speechSynthesis.speak(u);
       } catch {}
     }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
-    function getExtraItems(langId) {
-      const ext = (window.EXTRA_VOCAB && Array.isArray(window.EXTRA_VOCAB[langId])) ? parsePack(window.EXTRA_VOCAB[langId]) : [];
-      const saved = Array.isArray(customDict[langId]) ? customDict[langId] : [];
-      return [...saved, ...ext];
-    }
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (m) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m])); }
 
     function getAllItemsForLang(langId) {
-      const p = PACKS[langId];
       const all = [];
-      Object.keys(p).forEach((k) => all.push(...parsePack(p[k])));
+      A1_SUB_TAG.forEach((tag) => { if (tag !== "numbers") all.push(...getRowsByTag(langId, tag)); });
+      ["A2","B1","B2","C1","C2"].forEach((lvl) => all.push(...getRowsByTag(langId, lvl)));
       LEVELS.forEach((l) => all.push(...getLevelPictures(langId, l.id)));
-      all.push(...getExpandedPhrases(langId), ...getExtraItems(langId));
+      all.push(...getExpandedSentences(langId));
+      if (Array.isArray(customDict[langId])) all.push(...customDict[langId]);
       return all;
     }
 
     function getPoolByScope(langId, scope) {
-      const p = PACKS[langId];
-      if (scope === "A1") return [...parsePack(p.greetings), ...parsePack(p.intro), ...Array.from({ length: 20 }, (_, i) => formatNumberEntry(i + 1, langId))];
-      if (["A2","B1","B2","C1","C2"].includes(scope)) return [...parsePack(p[scope]), ...getLevelPictures(langId, scope)];
+      if (scope === "A1") return [...getRowsByTag(langId, "greet"), ...getRowsByTag(langId, "time"), ...getRowsByTag(langId, "family"), ...getExpandedSentences(langId).slice(0, 30)];
+      if (["A2","B1","B2","C1","C2"].includes(scope)) return [...getRowsByTag(langId, scope), ...getLevelPictures(langId, scope), ...getExpandedSentences(langId)];
       let highest = 0;
       for (let i = 0; i < 180; i++) { if (isSubUnlocked(langId, i)) highest = i; else break; }
       return getSublevelSpec(langId, highest).pool;
     }
 
+    // Topic-Accurate Sublevel Builder!
     function getSublevelSpec(langId, globalIdx) {
-      const lvlIdx = Math.floor(globalIdx / 30);
-      const subNum = (globalIdx % 30) + 1;
-      const level = LEVELS[lvlIdx];
-      const code = `${level.id}.${String(subNum).padStart(2, "0")}`;
-      const theme = LEVEL_THEMES[level.id][subNum - 1];
-      const p = PACKS[langId];
-      const numRange = NUMBER_RANGES[code] || null;
+      const lvlIdx = Math.floor(globalIdx / 30), subNum = (globalIdx % 30) + 1;
+      const level = LEVELS[lvlIdx], code = `${level.id}.${String(subNum).padStart(2,"0")}`;
+      const theme = LEVEL_THEMES[level.id][subNum - 1], numRange = NUMBER_RANGES[code] || null;
 
       let pool = [];
       if (numRange) {
         const span = numRange.max - numRange.min;
-        for (let k = 0; k < 12; k++) {
-          const n = k < 6 ? numRange.min + k : numRange.min + Math.floor((span * k) / 11);
-          pool.push(formatNumberEntry(n, langId));
-        }
-      } else if (level.id === "A1" && subNum === 1) {
-        pool = parsePack(p.greetings);
-      } else if (level.id === "A1" && subNum === 2) {
-        pool = parsePack(p.intro);
+        for (let k = 0; k < 12; k++) pool.push(formatNumberEntry(k < 6 ? numRange.min + k : numRange.min + Math.floor((span * k) / 11), langId));
+      } else if (level.id === "A1" && subNum <= 28) {
+        pool = getRowsByTag(langId, A1_SUB_TAG[subNum - 1]);
+      } else if (level.id === "A1") {
+        pool = [...getRowsByTag(langId, "greet"), ...getRowsByTag(langId, "time"), ...getRowsByTag(langId, "family")].slice(0, 10);
       } else {
-        const base = level.id === "A1"
-          ? [...parsePack(p.greetings), ...parsePack(p.intro), ...getLevelPictures(langId, "A1", subNum), ...getExpandedPhrases(langId)]
-          : [...parsePack(p[level.id]), ...getLevelPictures(langId, level.id, subNum), ...getExpandedPhrases(langId)];
-        const off = (subNum * 4) % base.length;
-        pool = [...base.slice(off), ...base.slice(0, off)].slice(0, 10);
+        const base = [...getRowsByTag(langId, level.id), ...getLevelPictures(langId, level.id, subNum), ...getExpandedSentences(langId).slice(0, 20)];
+        const off = (subNum * 2) % base.length;
+        pool = [...base.slice(off), ...base.slice(0, off)].slice(0, 8);
       }
 
       const modules = [];
       if (numRange) {
         const mid = Math.floor((numRange.min + numRange.max) / 2);
-        modules.push({ id: "M1", name: `Sehemu ya 1 (${numRange.min.toLocaleString()}–${mid.toLocaleString()})`, lessons: [{ id: "M1L1", title: `Namba zote ${numRange.min.toLocaleString()} → ${mid.toLocaleString()}`, numStart: numRange.min, numEnd: mid, items: pool.slice(0, 4) }] });
-        modules.push({ id: "M2", name: `Sehemu ya 2 (${(mid + 1).toLocaleString()}–${numRange.max.toLocaleString()})`, lessons: [{ id: "M2L1", title: `Namba zote ${(mid + 1).toLocaleString()} → ${numRange.max.toLocaleString()}`, numStart: mid + 1, numEnd: numRange.max, items: pool.slice(4, 8) }] });
+        modules.push({ id:"M1", name:`Sehemu ya 1 (${numRange.min.toLocaleString()}–${mid.toLocaleString()})`, lessons:[{ id:"M1L1", title:`Namba zote ${numRange.min.toLocaleString()} → ${mid.toLocaleString()}`, numStart:numRange.min, numEnd:mid, items:pool.slice(0,4) }] });
+        modules.push({ id:"M2", name:`Sehemu ya 2 (${(mid+1).toLocaleString()}–${numRange.max.toLocaleString()})`, lessons:[{ id:"M2L1", title:`Namba zote ${(mid+1).toLocaleString()} → ${numRange.max.toLocaleString()}`, numStart:mid+1, numEnd:numRange.max, items:pool.slice(4,8) }] });
       } else {
-        const modCount = pool.length >= 12 ? 3 : 2;
-        const chunk = Math.ceil(pool.length / modCount);
+        const modCount = pool.length >= 10 ? 3 : 2, chunk = Math.ceil(pool.length / modCount);
         for (let m = 0; m < modCount; m++) {
           const slice = pool.slice(m * chunk, (m + 1) * chunk);
           if (!slice.length) continue;
           const lessons = [];
-          for (let i = 0; i < slice.length; i += 3) lessons.push({ id: `M${m+1}L${lessons.length+1}`, title: `Lesson ${lessons.length+1}`, items: slice.slice(i, i + 3) });
-          modules.push({ id: `M${m+1}`, name: `Sehemu ya ${m+1}`, lessons });
+          for (let i = 0; i < slice.length; i += 3) lessons.push({ id:`M${m+1}L${lessons.length+1}`, title:`Lesson ${lessons.length+1}`, items:slice.slice(i, i + 3) });
+          modules.push({ id:`M${m+1}`, name:`Sehemu ya ${m+1}`, lessons });
         }
       }
-      const totalLessons = modules.reduce((a, m) => a + m.lessons.length, 0);
-      return { globalIdx, code, theme, level, subNum, modules, totalLessons, pool, numRange };
+      return { globalIdx, code, theme, level, subNum, modules, totalLessons:modules.reduce((a,m)=>a+m.lessons.length,0), pool, numRange };
     }
 
-    function getSubProgress(langId, globalIdx) {
-      if (!progress[langId]) progress[langId] = {};
-      if (!progress[langId][globalIdx]) progress[langId][globalIdx] = { lessons: [], assess: false, speak: false };
-      return progress[langId][globalIdx];
-    }
+    function getSubProgress(langId, globalIdx) { if (!progress[langId]) progress[langId] = {}; if (!progress[langId][globalIdx]) progress[langId][globalIdx] = { lessons:[], assess:false, speak:false }; return progress[langId][globalIdx]; }
     function saveProgress() { localStorage.setItem("jl_course_prog", JSON.stringify(progress)); }
-    function isSubPassed(langId, globalIdx) {
-      const spec = getSublevelSpec(langId, globalIdx);
-      const p = getSubProgress(langId, globalIdx);
-      return p.lessons.length >= spec.totalLessons && p.assess === true && p.speak === true;
-    }
+    function isSubPassed(langId, globalIdx) { const s=getSublevelSpec(langId, globalIdx), p=getSubProgress(langId, globalIdx); return p.lessons.length>=s.totalLessons && p.assess && p.speak; }
     function isSubUnlocked(langId, globalIdx) { return globalIdx === 0 || isSubPassed(langId, globalIdx - 1); }
-    function getCompletedCount(langId) { let c = 0; for (let i = 0; i < 180; i++) if (isSubPassed(langId, i)) c++; return c; }
+    function getCompletedCount(langId) { let c=0; for(let i=0;i<180;i++) if(isSubPassed(langId,i)) c++; return c; }
     function addXP(pts) { xp += pts; localStorage.setItem("jl_xp", String(xp)); updateTopStats(); }
 
     function updateTopStats() {
@@ -581,85 +527,60 @@
     }
 
     function renderLangStrip() {
-      const strip = document.getElementById("langStrip");
-      strip.innerHTML = "";
+      const strip = document.getElementById("langStrip"); strip.innerHTML = "";
       LANGUAGES.forEach((l) => {
-        const btn = document.createElement("button");
-        btn.className = "lang-pill" + (l.id === currentLang ? " active" : "");
-        btn.innerHTML = `<span>${l.flag}</span><span>${l.name}</span>`;
-        btn.addEventListener("click", () => {
-          stopBlitz(); currentLang = l.id; localStorage.setItem("jl_lang", currentLang);
-          activeSubIdx = null; subViewMode = "overview"; dictItem = null; matchPairs = []; scramItem = null;
-          renderLangStrip(); renderMain();
-        });
-        strip.appendChild(btn);
+        const b = document.createElement("button"); b.className = "lang-pill" + (l.id === currentLang ? " active" : "");
+        b.innerHTML = `<span>${l.flag}</span><span>${l.name}</span>`;
+        b.addEventListener("click", () => { stopBlitz(); currentLang = l.id; localStorage.setItem("jl_lang", currentLang); activeSubIdx = null; subViewMode = "overview"; dictItem = null; matchPairs = []; scramItem = null; renderLangStrip(); renderMain(); });
+        strip.appendChild(b);
       });
     }
 
     function renderMain() {
-      const main = document.getElementById("mainScroll");
-      main.innerHTML = "";
-      updateTopStats();
-      if (currentNav === "course") {
-        if (activeSubIdx !== null) renderSublevelRouter(main);
-        else renderCourseMap(main);
-      } else if (currentNav === "pics") renderPictures(main);
+      const main = document.getElementById("mainScroll"); main.innerHTML = ""; updateTopStats();
+      if (currentNav === "course") { if (activeSubIdx !== null) renderSublevelRouter(main); else renderCourseMap(main); }
+      else if (currentNav === "pics") renderPictures(main);
       else if (currentNav === "games") renderGamesHub(main);
       else if (currentNav === "dict") renderDictionary(main);
       else if (currentNav === "settings") renderSettings(main);
     }
 
     function renderCourseMap(main) {
-      const langObj = LANGUAGES.find((l) => l.id === currentLang);
-      const doneTotal = getCompletedCount(currentLang);
-      const pct = Math.round((doneTotal / 180) * 100);
-
-      const banner = document.createElement("div");
-      banner.className = "cefr-banner";
+      const langObj = LANGUAGES.find((l) => l.id === currentLang), doneTotal = getCompletedCount(currentLang), pct = Math.round((doneTotal / 180) * 100);
+      const banner = document.createElement("div"); banner.className = "cefr-banner";
       banner.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-weight:800;font-size:0.95rem;">${langObj.flag} ${langObj.course}</span>
-          <span style="font-size:0.78rem;color:#6ee7b7;font-weight:800;">${doneTotal}/180 (${pct}%)</span>
+          <span style="font-weight:800;font-size:0.95rem;">${profile.avatar} Karibu, ${escapeHtml(profile.name)}! • ${langObj.flag}</span>
+          <span style="font-size:0.78rem;color:var(--acc);font-weight:800;">${doneTotal}/180</span>
         </div>
-        <div style="font-size:0.76rem;color:var(--mut);margin-top:4px;">Kila ngazi ina mada 30 tofauti + Namba kamili 1 hadi 1,000,000.</div>
+        <div style="font-size:0.75rem;color:var(--mut);margin-top:4px;">${langObj.course} • Lengo la siku: ${xp}/${profile.goal} XP</div>
         <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
       `;
       main.appendChild(banner);
 
-      const don = document.createElement("div");
-      don.className = "donate-panel";
-      don.innerHTML = `<div><div style="font-size:0.84rem;font-weight:800;color:#fcd34d;">❤️ Changia kwa Hiari (No Ads)</div><div style="font-size:0.72rem;color:var(--mut);">Bure kabisa! Changia kuendeleza masomo.</div></div><button class="donate-cta">Changia</button>`;
-      don.addEventListener("click", openDonateModal);
-      main.appendChild(don);
+      const don = document.createElement("div"); don.className = "donate-panel";
+      don.innerHTML = `<div><div style="font-size:0.84rem;font-weight:800;color:var(--acc2);">❤️ Changia kwa Hiari (No Ads)</div><div style="font-size:0.72rem;color:var(--mut);">Bure kabisa! Changia kuendeleza masomo.</div></div><button class="donate-cta">Changia</button>`;
+      don.addEventListener("click", openDonateModal); main.appendChild(don);
 
-      const lvlStrip = document.createElement("div");
-      lvlStrip.className = "level-strip";
+      const lvlStrip = document.createElement("div"); lvlStrip.className = "level-strip";
       LEVELS.forEach((l) => {
-        const b = document.createElement("button");
-        b.className = "lvl-chip" + (l.id === currentLevelId ? " active" : "");
-        b.textContent = l.id;
+        const b = document.createElement("button"); b.className = "lvl-chip" + (l.id === currentLevelId ? " active" : ""); b.textContent = l.id;
         b.addEventListener("click", () => { currentLevelId = l.id; picLvlSel = l.id; localStorage.setItem("jl_lvl", currentLevelId); renderMain(); });
         lvlStrip.appendChild(b);
       });
       main.appendChild(lvlStrip);
 
-      const lvlIdx = LEVELS.findIndex((l) => l.id === currentLevelId);
-      const lvlObj = LEVELS[lvlIdx];
+      const lvlIdx = LEVELS.findIndex((l) => l.id === currentLevelId), lvlObj = LEVELS[lvlIdx];
       const lvlHead = document.createElement("div");
       lvlHead.innerHTML = `<div style="font-weight:800;font-size:0.95rem;">${lvlObj.name}</div><div style="font-size:0.76rem;color:var(--mut);">${lvlObj.desc}</div>`;
       main.appendChild(lvlHead);
 
-      const grid = document.createElement("div");
-      grid.className = "sublevels-grid";
+      const grid = document.createElement("div"); grid.className = "sublevels-grid";
       const start = lvlIdx * 30;
       for (let i = 0; i < 30; i++) {
-        const gIdx = start + i;
-        const spec = getSublevelSpec(currentLang, gIdx);
-        const passed = isSubPassed(currentLang, gIdx);
-        const unlocked = isSubUnlocked(currentLang, gIdx);
-        const tile = document.createElement("div");
-        tile.className = "sub-tile " + (passed ? "completed" : unlocked ? "current" : "locked");
-        tile.innerHTML = `<div class="sub-code">${spec.code}</div><div class="sub-name">${escapeHtml(spec.theme)}</div><div style="font-size:0.74rem;margin-top:2px;">${passed ? "✅" : unlocked ? "🔓" : "🔒"}</div>`;
+        const gIdx = start + i, spec = getSublevelSpec(currentLang, gIdx), passed = isSubPassed(currentLang, gIdx), unlocked = isSubUnlocked(currentLang, gIdx);
+        const tile = document.createElement("div"); tile.className = "sub-tile " + (passed ? "completed" : unlocked ? "current" : "locked");
+        tile.innerHTML = `<div class="sub-code">${spec.code}</div><div class="sub-name">${escapeHtml(spec.theme)}</div><div style="font-size:0.74rem;margin-top:2px;">${passed?"✅":unlocked?"🔓":"🔒"}</div>`;
         tile.addEventListener("click", () => {
           if (!unlocked) { alert(`Funga bado! Kamilisha ${getSublevelSpec(currentLang, gIdx - 1).code} kwanza.`); return; }
           activeSubIdx = gIdx; subViewMode = "overview"; renderMain();
@@ -679,173 +600,114 @@
     }
 
     function renderSubOverview(main, spec) {
-      const p = getSubProgress(currentLang, spec.globalIdx);
-      const lessonsOk = p.lessons.length >= spec.totalLessons;
-      const allPassed = lessonsOk && p.assess && p.speak;
-
-      const top = document.createElement("div");
-      top.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
+      const p = getSubProgress(currentLang, spec.globalIdx), lessonsOk = p.lessons.length >= spec.totalLessons, allPassed = lessonsOk && p.assess && p.speak;
+      const top = document.createElement("div"); top.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
       top.innerHTML = `<button class="btn-sm" id="backMapBtn">← Ramani</button><span style="font-weight:800;font-size:0.9rem;">${spec.code} • ${escapeHtml(spec.theme)}</span>`;
       top.querySelector("#backMapBtn").addEventListener("click", () => { activeSubIdx = null; renderMain(); });
       main.appendChild(top);
 
-      const gate = document.createElement("div");
-      gate.className = "gate-card";
+      const gate = document.createElement("div"); gate.className = "gate-card";
       gate.innerHTML = `
         <div style="font-weight:800;font-size:0.86rem;color:var(--acc3);">🎯 Hatua za Kukamilisha ${spec.code}</div>
-        <div class="gate-row ${lessonsOk ? "pass" : ""}"><span>Masomo (Lessons)</span><b>${p.lessons.length}/${spec.totalLessons} ${lessonsOk ? "✅" : ""}</b></div>
-        <div class="gate-row ${p.assess ? "pass" : ""}"><span>Mtihani wa Kuandika</span><b>${p.assess ? "Umefaulu ✅" : "Bado"}</b></div>
-        <div class="gate-row ${p.speak ? "pass" : ""}"><span>Mtihani wa Kutamka</span><b>${p.speak ? "Umefaulu ✅" : "Bado"}</b></div>
-        ${allPassed ? `<div style="color:#6ee7b7;font-size:0.82rem;font-weight:800;text-align:center;padding-top:4px;">🎉 Ngazi inayofuata imefunguliwa!</div>` : ""}
+        <div class="gate-row ${lessonsOk?"pass":""}"><span>Masomo (Lessons)</span><b>${p.lessons.length}/${spec.totalLessons} ${lessonsOk?"✅":""}</b></div>
+        <div class="gate-row ${p.assess?"pass":""}"><span>Mtihani wa Kuandika</span><b>${p.assess?"Umefaulu ✅":"Bado"}</b></div>
+        <div class="gate-row ${p.speak?"pass":""}"><span>Mtihani wa Kutamka</span><b>${p.speak?"Umefaulu ✅":"Bado"}</b></div>
+        ${allPassed?`<div style="color:var(--acc);font-size:0.82rem;font-weight:800;text-align:center;">🎉 Ngazi inayofuata imefunguliwa!</div>`:""}
       `;
       main.appendChild(gate);
 
       spec.modules.forEach((m, mIdx) => {
-        const mb = document.createElement("div");
-        mb.className = "module-box";
+        const mb = document.createElement("div"); mb.className = "module-box";
         mb.innerHTML = `<div class="module-head"><span>${m.name}</span><span>${m.lessons.length} Masomo</span></div>`;
         m.lessons.forEach((l, lIdx) => {
           const isDone = p.lessons.includes(l.id);
-          const lb = document.createElement("button");
-          lb.className = "lesson-btn" + (isDone ? " done" : "");
-          lb.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>${l.title}</b></span><span>${isDone ? "✅" : "▶"}</span>`;
-          lb.addEventListener("click", () => {
-            activeModuleIdx = mIdx; activeLessonIdx = lIdx;
-            numCursor = l.numStart || null;
-            subViewMode = "lesson"; renderMain();
-          });
+          const lb = document.createElement("button"); lb.className = "lesson-btn" + (isDone ? " done" : "");
+          lb.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>${escapeHtml(l.title)}</b></span><span>${isDone?"✅":"▶"}</span>`;
+          lb.addEventListener("click", () => { activeModuleIdx = mIdx; activeLessonIdx = lIdx; numCursor = l.numStart || null; subViewMode = "lesson"; renderMain(); });
           mb.appendChild(lb);
         });
         main.appendChild(mb);
       });
 
-      const acts = document.createElement("div");
-      acts.className = "action-row-grid";
-      acts.innerHTML = `
-        <button class="stage-btn highlight" id="goPractice">🎧 Mazoezi</button>
-        <button class="stage-btn ${p.assess ? "pass" : ""}" id="goAssess">📝 Mtihani ${p.assess ? "✅" : ""}</button>
-        <button class="stage-btn ${p.speak ? "pass" : ""}" id="goSpeak">🎙️ Tamka ${p.speak ? "✅" : ""}</button>
-      `;
+      const acts = document.createElement("div"); acts.className = "action-row-grid";
+      acts.innerHTML = `<button class="stage-btn highlight" id="goPractice">🎧 Mazoezi</button><button class="stage-btn ${p.assess?"pass":""}" id="goAssess">📝 Mtihani ${p.assess?"✅":""}</button><button class="stage-btn ${p.speak?"pass":""}" id="goSpeak">🎙️ Tamka ${p.speak?"✅":""}</button>`;
       acts.querySelector("#goPractice").addEventListener("click", () => { dictItem = null; subViewMode = "practice"; renderMain(); });
-      acts.querySelector("#goAssess").addEventListener("click", () => { assessQIdx = 0; assessCorrect = 0; assessAnswered = false; assessOpts = []; subViewMode = "assessment"; renderMain(); });
-      acts.querySelector("#goSpeak").addEventListener("click", () => { speakStep = 0; speakTranscript = ""; subViewMode = "speaking"; renderMain(); });
+      acts.querySelector("#goAssess").addEventListener("click", () => { assessQIdx=0; assessCorrect=0; assessAnswered=false; assessOpts=[]; subViewMode="assessment"; renderMain(); });
+      acts.querySelector("#goSpeak").addEventListener("click", () => { speakStep=0; speakTranscript=""; subViewMode="speaking"; renderMain(); });
       main.appendChild(acts);
     }
 
     function renderLessonView(main, spec) {
-      const mod = spec.modules[activeModuleIdx];
-      const les = mod.lessons[activeLessonIdx];
-      const p = getSubProgress(currentLang, spec.globalIdx);
-      const isDone = p.lessons.includes(les.id);
-
-      const top = document.createElement("div");
-      top.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
-      top.innerHTML = `<button class="btn-sm" id="backSubBtn">← ${spec.code}</button><span style="font-weight:800;font-size:0.86rem;">${escapeHtml(les.title)}</span>`;
+      const mod = spec.modules[activeModuleIdx], les = mod.lessons[activeLessonIdx], p = getSubProgress(currentLang, spec.globalIdx), isDone = p.lessons.includes(les.id);
+      const top = document.createElement("div"); top.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
+      top.innerHTML = `<button class="btn-sm" id="backSubBtn">← ${spec.code}</button><span style="font-weight:800;font-size:0.84rem;">${escapeHtml(les.title)}</span>`;
       top.querySelector("#backSubBtn").addEventListener("click", () => { subViewMode = "overview"; renderMain(); });
       main.appendChild(top);
 
-      // If this is an EXACT Number Range Lesson (1..1000, 1000..10000, 10000..100000, 100000..1000000)
       if (les.numStart !== undefined) {
         if (numCursor === null || numCursor < les.numStart || numCursor > les.numEnd) numCursor = les.numStart;
-        const pageSize = 25;
-        const pageEnd = Math.min(les.numEnd, numCursor + pageSize - 1);
-
-        const pager = document.createElement("div");
-        pager.className = "num-pager";
+        const pageSize = 25, pageEnd = Math.min(les.numEnd, numCursor + pageSize - 1);
+        const pager = document.createElement("div"); pager.className = "num-pager";
         pager.innerHTML = `
           <button class="btn-sm" id="numPrevBtn">← ${pageSize} Nyuma</button>
-          <span style="font-size:0.82rem;font-weight:800;color:#6ee7b7;">${numCursor.toLocaleString()} – ${pageEnd.toLocaleString()}</span>
+          <span style="font-size:0.82rem;font-weight:800;color:var(--acc);">${numCursor.toLocaleString()} – ${pageEnd.toLocaleString()}</span>
           <button class="btn-sm primary" id="numNextBtn">${pageSize} Mbele →</button>
           <div style="width:100%;display:flex;gap:6px;margin-top:4px;">
-            <input type="number" class="text-input" id="numJumpInp" style="margin:0;padding:7px 10px;font-size:0.85rem;" placeholder="Ruka kwenda namba (${les.numStart}–${les.numEnd})..." />
+            <input type="number" class="text-input" id="numJumpInp" style="margin:0;padding:7px 10px;font-size:0.84rem;" placeholder="Ruka kwenda namba (${les.numStart}–${les.numEnd})..." />
             <button class="btn-sm primary" id="numJumpBtn">Nenda</button>
           </div>
         `;
         pager.querySelector("#numPrevBtn").addEventListener("click", () => { numCursor = Math.max(les.numStart, numCursor - pageSize); renderMain(); });
         pager.querySelector("#numNextBtn").addEventListener("click", () => { numCursor = Math.min(Math.max(les.numStart, les.numEnd - pageSize + 1), numCursor + pageSize); renderMain(); });
-        pager.querySelector("#numJumpBtn").addEventListener("click", () => {
-          const val = parseInt(pager.querySelector("#numJumpInp").value, 10);
-          if (!isNaN(val)) { numCursor = Math.max(les.numStart, Math.min(les.numEnd, val)); renderMain(); }
-        });
+        pager.querySelector("#numJumpBtn").addEventListener("click", () => { const v = parseInt(pager.querySelector("#numJumpInp").value, 10); if (!isNaN(v)) { numCursor = Math.max(les.numStart, Math.min(les.numEnd, v)); renderMain(); } });
         main.appendChild(pager);
 
         for (let n = numCursor; n <= pageEnd; n++) {
-          const w = formatNumberEntry(n, currentLang);
-          const card = document.createElement("div");
-          card.className = "word-card";
-          card.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <div>
-                <div class="word-target">${escapeHtml(w.target)}</div>
-                ${w.roman ? `<div class="word-roman">${escapeHtml(w.roman)}</div>` : ""}
-                <div class="word-pron">Tamka: "${escapeHtml(w.pron)}"</div>
-                <div style="font-size:0.84rem;color:#6ee7b7;font-weight:700;margin-top:2px;">${escapeHtml(w.sw)}</div>
-              </div>
-              <button class="btn-sm primary">🔊</button>
-            </div>
-          `;
-          card.querySelector("button").addEventListener("click", () => speakText(w.target, currentLang, false));
-          main.appendChild(card);
+          const w = formatNumberEntry(n, currentLang), c = document.createElement("div"); c.className = "word-card";
+          c.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><div class="word-target">${escapeHtml(w.target)}</div>${w.roman?`<div class="word-roman">${escapeHtml(w.roman)}</div>`:""}<div class="word-pron">Tamka: "${escapeHtml(w.pron)}"</div><div style="font-size:0.84rem;color:var(--acc);font-weight:700;margin-top:2px;">${escapeHtml(w.sw)}</div></div><button class="btn-sm primary">🔊</button></div>`;
+          c.querySelector("button").addEventListener("click", () => speakText(w.target, currentLang, false));
+          main.appendChild(c);
         }
       } else {
         les.items.forEach((w) => {
-          const card = document.createElement("div");
-          card.className = "word-card";
-          card.innerHTML = `
-            <div class="word-target">${escapeHtml(w.target)}</div>
-            ${w.roman ? `<div class="word-roman">${escapeHtml(w.roman)}</div>` : ""}
-            <div class="word-pron">Tamka: "${escapeHtml(w.pron)}"</div>
-            <div class="word-sw">${escapeHtml(w.sw)}</div>
-            <div class="grammar-tip">💡 ${escapeHtml(w.tip)}</div>
-            <div style="display:flex;gap:8px;margin-top:4px;">
-              <button class="btn-sm primary" data-s="0">🔊 Sikiliza</button>
-              <button class="btn-sm" data-s="1">🐢 Polepole</button>
-            </div>
-          `;
+          const card = document.createElement("div"); card.className = "word-card";
+          card.innerHTML = `<div class="word-target">${escapeHtml(w.target)}</div>${w.roman?`<div class="word-roman">${escapeHtml(w.roman)}</div>`:""}<div class="word-pron">Tamka: "${escapeHtml(w.pron)}"</div><div class="word-sw">${escapeHtml(w.sw)}</div><div class="grammar-tip">💡 ${escapeHtml(w.tip)}</div><div style="display:flex;gap:8px;margin-top:4px;"><button class="btn-sm primary" data-s="0">🔊 Sikiliza</button><button class="btn-sm" data-s="1">🐢 Polepole</button></div>`;
           card.querySelector('[data-s="0"]').addEventListener("click", () => speakText(w.target, currentLang, false));
           card.querySelector('[data-s="1"]').addEventListener("click", () => speakText(w.target, currentLang, true));
           main.appendChild(card);
         });
       }
 
-      const doneBtn = document.createElement("button");
-      doneBtn.className = "cta-full";
+      const doneBtn = document.createElement("button"); doneBtn.className = "cta-full";
       doneBtn.textContent = isDone ? "✅ Imekamilika (Rudi)" : "✅ Kamilisha Somo (+10 XP)";
-      doneBtn.addEventListener("click", () => {
-        if (!isDone) { p.lessons.push(les.id); saveProgress(); addXP(10); }
-        subViewMode = "overview"; renderMain();
-      });
+      doneBtn.addEventListener("click", () => { if (!isDone) { p.lessons.push(les.id); saveProgress(); addXP(10); } subViewMode = "overview"; renderMain(); });
       main.appendChild(doneBtn);
     }
 
     function renderSubPractice(main, spec) {
-      const top = document.createElement("div");
-      top.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
-      top.innerHTML = `<button class="btn-sm" id="backSubBtn">← ${spec.code}</button><span style="font-weight:800;">🎧 Mazoezi ya ${spec.code}</span>`;
+      const top = document.createElement("div"); top.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
+      top.innerHTML = `<button class="btn-sm" id="backSubBtn">← ${spec.code}</button><span style="font-weight:800;">🎧 Mazoezi (${spec.code})</span>`;
       top.querySelector("#backSubBtn").addEventListener("click", () => { subViewMode = "overview"; renderMain(); });
       main.appendChild(top);
       renderDictationCard(main, spec.pool);
     }
 
-    function normalizeAnswer(s) {
-      return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\u4e00-\u9fff\uac00-\ud7af]/g, "");
-    }
+    function normalizeAnswer(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\u4e00-\u9fff\uac00-\ud7af]/g, ""); }
 
     function renderDictationCard(main, customPool = null) {
       const pool = customPool || getPoolByScope(currentLang, gameLevelScope);
       if (!dictItem || dictItem.langCheck !== currentLang + ":" + gameLevelScope + (customPool ? ":sub" : "")) {
-        dictItem = { ...pool[Math.floor(Math.random() * pool.length)], langCheck: currentLang + ":" + gameLevelScope + (customPool ? ":sub" : "") };
+        dictItem = { ...pickNonRepeating(pool, "dict"), langCheck: currentLang + ":" + gameLevelScope + (customPool ? ":sub" : "") };
         dictRevealed = false; dictFeedback = "";
       }
       const langObj = LANGUAGES.find((l) => l.id === currentLang);
-      const card = document.createElement("div");
-      card.className = "card";
+      const card = document.createElement("div"); card.className = "card";
       card.innerHTML = `
-        <div style="font-size:0.76rem;color:var(--acc3);font-weight:800;margin-bottom:4px;">🎧 SIKILIZA NENO LILILOFICHWA KISHA ULIANDIKE (${langObj.flag})</div>
-        <div style="font-size:0.84rem;color:#6ee7b7;margin-bottom:8px;">Maana: "${escapeHtml(dictItem.sw)}"</div>
-        <div class="hidden-word-box ${dictRevealed ? "revealed" : ""}" id="dictListenBox">
-          <div style="font-size:1.5rem;">${dictRevealed ? escapeHtml(dictItem.target) : "🔒 ? ? ? ?"}</div>
-          ${dictRevealed && dictItem.roman ? `<div style="color:#93c5fd;font-size:0.84rem;margin-top:4px;">${escapeHtml(dictItem.roman)}</div>` : ""}
+        <div style="font-size:0.76rem;color:var(--acc3);font-weight:800;margin-bottom:4px;">🎧 SIKILIZA NENO LILILOFICHWA (${langObj.flag})</div>
+        <div style="font-size:0.84rem;color:var(--acc);margin-bottom:8px;">Maana: "${escapeHtml(dictItem.sw)}"</div>
+        <div class="hidden-word-box ${dictRevealed?"revealed":""}" id="dictListenBox">
+          <div style="font-size:1.5rem;">${dictRevealed?escapeHtml(dictItem.target):"🔒 ? ? ? ?"}</div>
+          ${dictRevealed&&dictItem.roman?`<div style="color:var(--acc3);font-size:0.84rem;margin-top:4px;">${escapeHtml(dictItem.roman)}</div>`:""}
           <div style="font-size:0.78rem;color:var(--mut);margin-top:6px;">Bonyeza hapa kusikiliza sauti 🔊</div>
         </div>
         <div style="display:flex;gap:8px;justify-content:center;margin-bottom:10px;">
@@ -853,26 +715,23 @@
           <button class="btn-sm" id="dictSlowBtn">🐢 Polepole</button>
           <button class="btn-sm" id="dictHintBtn">💡 Dokezo</button>
         </div>
-        <input type="text" class="text-input" id="dictInput" placeholder="${(currentLang === "zh" || currentLang === "ko") ? "Andika matamshi..." : "Andika neno ulilosikia..."}" />
-        <div id="dictFb" style="font-size:0.85rem;font-weight:700;margin-bottom:6px;">${dictFeedback}</div>
+        <input type="text" class="text-input" id="dictInput" placeholder="${(currentLang==="zh"||currentLang==="ko")?"Andika matamshi...":"Andika neno ulilosikia..."}" />
+        <div id="dictFb" style="font-size:0.85rem;font-weight:700;margin:6px 0;">${dictFeedback}</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <button class="cta-full" id="dictCheckBtn">✅ Hakiki</button>
-          <button class="cta-full" id="dictNextBtn" style="background:var(--soft);color:#fff;border:1px solid var(--brd);">Neno Lingine →</button>
+          <button class="cta-full" id="dictNextBtn" style="background:var(--soft);color:var(--txt);border:1px solid var(--brd);">Neno Lingine →</button>
         </div>
       `;
       const inp = card.querySelector("#dictInput");
       card.querySelector("#dictListenBox").addEventListener("click", () => speakText(dictItem.target, currentLang, false));
       card.querySelector("#dictFastBtn").addEventListener("click", () => speakText(dictItem.target, currentLang, false));
       card.querySelector("#dictSlowBtn").addEventListener("click", () => speakText(dictItem.target, currentLang, true));
-      card.querySelector("#dictHintBtn").addEventListener("click", () => {
-        const exp = (dictItem.roman || dictItem.target).trim();
-        inp.value = exp.slice(0, Math.max(2, Math.ceil(exp.length / 3))); inp.focus();
-      });
+      card.querySelector("#dictHintBtn").addEventListener("click", () => { const exp = (dictItem.roman || dictItem.target).trim(); inp.value = exp.slice(0, Math.max(2, Math.ceil(exp.length / 3))); inp.focus(); });
       card.querySelector("#dictCheckBtn").addEventListener("click", () => {
         const ua = normalizeAnswer(inp.value), v1 = normalizeAnswer(dictItem.target), v2 = normalizeAnswer(dictItem.roman);
         dictRevealed = true;
-        if (ua && (ua === v1 || (v2 && ua === v2))) { dictFeedback = `<span style="color:#6ee7b7;">🎉 Sahihi! (+20 XP)</span>`; addXP(20); }
-        else dictFeedback = `<span style="color:#fca5a5;">❌ Sahihi: <b>${escapeHtml(dictItem.target)}</b></span>`;
+        if (ua && (ua === v1 || (v2 && ua === v2))) { dictFeedback = `<span style="color:var(--acc);">🎉 Sahihi! (+20 XP)</span>`; addXP(20); }
+        else dictFeedback = `<span style="color:var(--red);">❌ Sahihi: <b>${escapeHtml(dictItem.target)}</b></span>`;
         renderMain();
       });
       card.querySelector("#dictNextBtn").addEventListener("click", () => { dictItem = null; renderMain(); });
@@ -881,8 +740,7 @@
 
     function renderWrittenAssessment(main, spec) {
       const items = spec.pool, qCount = Math.min(5, items.length);
-      const top = document.createElement("div");
-      top.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
+      const top = document.createElement("div"); top.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
       top.innerHTML = `<button class="btn-sm" id="backSubBtn">← ${spec.code}</button><span style="font-weight:800;">📝 Mtihani (${Math.min(assessQIdx+1,qCount)}/${qCount})</span>`;
       top.querySelector("#backSubBtn").addEventListener("click", () => { subViewMode = "overview"; renderMain(); });
       main.appendChild(top);
@@ -906,8 +764,8 @@
         b.innerHTML = `<div>${escapeHtml(opt.target)}</div>${opt.roman?`<div style="font-size:0.74rem;color:var(--mut);">${escapeHtml(opt.roman)}</div>`:""}`;
         b.addEventListener("click", () => {
           if (assessAnswered) return; assessAnswered = true; speakText(targetItem.target, currentLang, false);
-          if (opt.target === targetItem.target) { b.classList.add("correct"); assessCorrect++; aFb.style.color="#6ee7b7"; aFb.textContent="✅ Sahihi!"; }
-          else { b.classList.add("wrong"); aFb.style.color="#fca5a5"; aFb.textContent=`❌ Sahihi: ${targetItem.target}`; }
+          if (opt.target === targetItem.target) { b.classList.add("correct"); assessCorrect++; aFb.style.color="var(--acc)"; aFb.textContent="✅ Sahihi!"; }
+          else { b.classList.add("wrong"); aFb.style.color="var(--red)"; aFb.textContent=`❌ Sahihi: ${targetItem.target}`; }
           aNext.style.display = "block";
         });
         aOpts.appendChild(b);
@@ -928,7 +786,7 @@
         if (!p.speak) { p.speak = true; saveProgress(); addXP(30); }
         const nextSpec = isSubPassed(currentLang, spec.globalIdx) && spec.globalIdx < 179 ? getSublevelSpec(currentLang, spec.globalIdx + 1) : null;
         const done = document.createElement("div"); done.className = "card"; done.style.textAlign = "center";
-        done.innerHTML = `<div style="font-size:2.5rem;">🎉</div><div style="font-weight:800;font-size:1.15rem;margin:8px 0;">Speaking Imefaulu!</div>${nextSpec?`<p style="color:#6ee7b7;font-weight:700;">🔓 ${nextSpec.code} IMEFUNGULIWA!</p>`:""}<button class="cta-full" id="spkDoneBtn">Rudi kwenye ${spec.code}</button>`;
+        done.innerHTML = `<div style="font-size:2.5rem;">🎉</div><div style="font-weight:800;font-size:1.15rem;margin:8px 0;">Speaking Imefaulu!</div>${nextSpec?`<p style="color:var(--acc);font-weight:700;">🔓 ${nextSpec.code} IMEFUNGULIWA!</p>`:""}<button class="cta-full" id="spkDoneBtn">Rudi kwenye ${spec.code}</button>`;
         done.querySelector("#spkDoneBtn").addEventListener("click", () => { subViewMode = "overview"; renderMain(); });
         main.appendChild(done); return;
       }
@@ -938,13 +796,13 @@
       card.innerHTML = `
         <div style="font-size:0.76rem;color:var(--acc3);font-weight:800;">TAMKA KWA SAUTI (${langObj.flag})</div>
         <div style="font-size:1.3rem;font-weight:800;margin:10px 0 4px;">${escapeHtml(item.target)}</div>
-        ${item.roman?`<div style="color:#93c5fd;font-size:0.86rem;">${escapeHtml(item.roman)}</div>`:""}
-        <div style="color:#fcd34d;font-size:0.82rem;margin-top:4px;">Tamka: "${escapeHtml(item.pron)}"</div>
-        <div style="color:#6ee7b7;font-size:0.86rem;margin-top:6px;">(${escapeHtml(item.sw)})</div>
+        ${item.roman?`<div style="color:var(--acc3);font-size:0.86rem;">${escapeHtml(item.roman)}</div>`:""}
+        <div style="color:var(--acc2);font-size:0.82rem;margin-top:4px;">Tamka: "${escapeHtml(item.pron)}"</div>
+        <div style="color:var(--acc);font-size:0.86rem;margin-top:6px;">(${escapeHtml(item.sw)})</div>
         <div style="margin-top:10px;"><button class="btn-sm primary" id="spkListenBtn">🔊 Sikiliza Kwanza</button></div>
         <button class="mic-btn ${isListening?"listening":""}" id="spkMicBtn">🎙️</button>
         <div style="font-size:0.8rem;color:var(--mut);">${speakTranscript?escapeHtml(speakTranscript):"Bonyeza kipaza sauti uongee"}</div>
-        <button class="cta-full" id="spkPassManual" style="background:var(--soft);color:#fff;border:1px solid var(--brd);margin-top:14px;">✅ Nimetamka Sahihi (Endelea)</button>
+        <button class="cta-full" id="spkPassManual" style="background:var(--soft);color:var(--txt);border:1px solid var(--brd);margin-top:14px;">✅ Nimetamka Sahihi (Endelea)</button>
       `;
       card.querySelector("#spkListenBtn").addEventListener("click", () => speakText(item.target, currentLang, false));
       card.querySelector("#spkPassManual").addEventListener("click", () => { speakStep++; speakTranscript = ""; renderMain(); });
@@ -961,60 +819,32 @@
       main.appendChild(card);
     }
 
-    // --- Level & Sub-level Synced Pictures ---
     function renderPictures(main) {
       const langObj = LANGUAGES.find((l) => l.id === currentLang);
       const pics = getLevelPictures(currentLang, picLvlSel, picSubShift);
       const doneCount = pics.filter((x) => seenPics.has(x.key)).length;
 
-      const lvlStrip = document.createElement("div");
-      lvlStrip.className = "level-strip";
+      const lvlStrip = document.createElement("div"); lvlStrip.className = "level-strip";
       LEVELS.forEach((l) => {
-        const b = document.createElement("button");
-        b.className = "lvl-chip" + (l.id === picLvlSel ? " active" : "");
-        b.textContent = `Picha ${l.id}`;
+        const b = document.createElement("button"); b.className = "lvl-chip" + (l.id === picLvlSel ? " active" : ""); b.textContent = `Picha ${l.id}`;
         b.addEventListener("click", () => { picLvlSel = l.id; localStorage.setItem("jl_pic_lvl", picLvlSel); renderMain(); });
         lvlStrip.appendChild(b);
       });
       main.appendChild(lvlStrip);
 
-      const head = document.createElement("div");
-      head.className = "card";
-      head.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <div style="font-weight:800;font-size:0.94rem;">🖼️ Picha za Kiwango ${picLvlSel} (${langObj.flag})</div>
-            <div style="font-size:0.75rem;color:var(--mut);">Umesikiliza ${doneCount}/${pics.length} • Zikikamilika zinabadilika</div>
-          </div>
-          <button class="btn-sm primary" id="nextPicBatchBtn">Badili Picha →</button>
-        </div>
-      `;
+      const head = document.createElement("div"); head.className = "card";
+      head.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-weight:800;font-size:0.94rem;">🖼️ Picha za Kiwango ${picLvlSel} (${langObj.flag})</div><div style="font-size:0.75rem;color:var(--mut);">Umesikiliza ${doneCount}/${pics.length} • Zikikamilika zinabadilika</div></div><button class="btn-sm primary" id="nextPicBatchBtn">Badili Picha →</button></div>`;
       head.querySelector("#nextPicBatchBtn").addEventListener("click", advancePicLevel);
       main.appendChild(head);
 
-      const grid = document.createElement("div");
-      grid.className = "pic-grid";
+      const grid = document.createElement("div"); grid.className = "pic-grid";
       pics.forEach((p) => {
-        const isSeen = seenPics.has(p.key);
-        const card = document.createElement("div");
-        card.className = "pic-card" + (isSeen ? " seen" : "");
-        card.innerHTML = `
-          <div class="pic-stage" style="background:linear-gradient(135deg,${p.bg})">
-            ${isSeen ? `<span class="pic-check">✅</span>` : ""}
-            <span>${p.emoji}</span>
-          </div>
-          <div class="pic-body">
-            <div style="font-weight:800;font-size:0.94rem;">${escapeHtml(p.target)}</div>
-            ${p.roman ? `<div style="font-size:0.72rem;color:#93c5fd;">${escapeHtml(p.roman)}</div>` : ""}
-            <div style="font-size:0.71rem;color:#fcd34d;">"${escapeHtml(p.pron)}"</div>
-            <div style="font-size:0.78rem;color:#6ee7b7;font-weight:700;margin-top:2px;">${escapeHtml(p.sw)}</div>
-          </div>
-        `;
+        const isSeen = seenPics.has(p.key), card = document.createElement("div"); card.className = "pic-card" + (isSeen ? " seen" : "");
+        card.innerHTML = `<div class="pic-stage" style="background:linear-gradient(135deg,${p.bg})">${isSeen?`<span class="pic-check">✅</span>`:""}<span>${p.emoji}</span></div><div class="pic-body"><div style="font-weight:800;font-size:0.94rem;">${escapeHtml(p.target)}</div>${p.roman?`<div style="font-size:0.72rem;color:var(--acc3);">${escapeHtml(p.roman)}</div>`:""}<div style="font-size:0.71rem;color:var(--acc2);">"${escapeHtml(p.pron)}"</div><div style="font-size:0.78rem;color:var(--acc);font-weight:700;margin-top:2px;">${escapeHtml(p.sw)}</div></div>`;
         card.addEventListener("click", () => {
           speakText(p.target, currentLang, false);
           if (!seenPics.has(p.key)) { seenPics.add(p.key); localStorage.setItem("jl_seen_pics", JSON.stringify([...seenPics])); addXP(3); }
-          if (pics.every((x) => seenPics.has(x.key))) setTimeout(advancePicLevel, 800);
-          else renderMain();
+          if (pics.every((x) => seenPics.has(x.key))) setTimeout(advancePicLevel, 750); else renderMain();
         });
         grid.appendChild(card);
       });
@@ -1023,29 +853,15 @@
 
     function advancePicLevel() {
       const idx = LEVELS.findIndex((l) => l.id === picLvlSel);
-      picLvlSel = LEVELS[(idx + 1) % LEVELS.length].id;
-      picSubShift++;
-      localStorage.setItem("jl_pic_lvl", picLvlSel);
-      localStorage.setItem("jl_pic_shift", String(picSubShift));
+      picLvlSel = LEVELS[(idx + 1) % LEVELS.length].id; picSubShift++;
+      localStorage.setItem("jl_pic_lvl", picLvlSel); localStorage.setItem("jl_pic_shift", String(picSubShift));
       renderMain();
     }
 
-    // --- Level-Synced Games ---
     function renderGamesHub(main) {
-      const scopeStrip = document.createElement("div");
-      scopeStrip.className = "card"; scopeStrip.style.padding = "10px 12px";
-      scopeStrip.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <span style="font-size:0.78rem;font-weight:800;color:var(--mut);">Kiwango cha Michezo:</span>
-          <select id="gameScopeSel" style="background:var(--soft);color:#fff;border:1px solid var(--brd);padding:5px 10px;border-radius:8px;font-size:0.8rem;font-weight:700;">
-            <option value="current" ${gameLevelScope==="current"?"selected":""}>Kiwango Changu (Sasa)</option>
-            ${LEVELS.map((l) => `<option value="${l.id}" ${gameLevelScope===l.id?"selected":""}>${l.id}</option>`).join("")}
-          </select>
-        </div>
-      `;
-      scopeStrip.querySelector("#gameScopeSel").addEventListener("change", (e) => {
-        stopBlitz(); gameLevelScope = e.target.value; dictItem = null; matchPairs = []; scramItem = null; renderMain();
-      });
+      const scopeStrip = document.createElement("div"); scopeStrip.className = "card"; scopeStrip.style.padding = "10px 12px";
+      scopeStrip.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="font-size:0.78rem;font-weight:800;color:var(--mut);">Kiwango cha Michezo:</span><select id="gameScopeSel" style="background:var(--soft);color:var(--txt);border:1px solid var(--brd);padding:5px 10px;border-radius:8px;font-size:0.8rem;font-weight:700;"><option value="current" ${gameLevelScope==="current"?"selected":""}>Kiwango Changu (Sasa)</option>${LEVELS.map((l)=>`<option value="${l.id}" ${gameLevelScope===l.id?"selected":""}>${l.id}</option>`).join("")}</select></div>`;
+      scopeStrip.querySelector("#gameScopeSel").addEventListener("change", (e) => { stopBlitz(); gameLevelScope = e.target.value; dictItem = null; matchPairs = []; scramItem = null; renderMain(); });
       main.appendChild(scopeStrip);
 
       const strip = document.createElement("div"); strip.className = "level-strip";
@@ -1063,23 +879,20 @@
     }
 
     function renderMatchGame(main) {
-      const langObj = LANGUAGES.find((l) => l.id === currentLang);
-      const pool = getPoolByScope(currentLang, gameLevelScope);
+      const langObj = LANGUAGES.find((l) => l.id === currentLang), pool = getPoolByScope(currentLang, gameLevelScope);
       if (!matchPairs.length || matchPairs[0].langCheck !== currentLang + ":" + gameLevelScope) {
-        matchPairs = [...pool].sort(() => Math.random() - 0.5).slice(0, 5).map((p, i) => ({ key: p.target + i, sw: p.sw, target: p.target, rom: p.roman, langCheck: currentLang + ":" + gameLevelScope }));
+        const chosen = [];
+        for (let i = 0; i < 5 && i < pool.length; i++) chosen.push(pickNonRepeating(pool, "match"));
+        matchPairs = chosen.map((p, i) => ({ key: p.target + i, sw: p.sw, target: p.target, rom: p.roman, langCheck: currentLang + ":" + gameLevelScope }));
         matchDone = new Set(); matchLeftSel = null;
       }
       const card = document.createElement("div"); card.className = "card";
       card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><span style="font-weight:800;font-size:0.86rem;">🔗 Oanisha (${langObj.flag})</span><button class="btn-sm" id="resetMatchBtn">↻ Mpya</button></div><div class="match-grid"><div class="match-col" id="mLeft"></div><div class="match-col" id="mRight"></div></div>`;
-      const lCol = card.querySelector("#mLeft"), rCol = card.querySelector("#mRight");
-      const rightOrder = [...matchPairs].sort((a, b) => a.target.localeCompare(b.target));
-      matchPairs.forEach((p) => {
-        const el = document.createElement("div"); el.className = "match-tile" + (matchDone.has(p.key) ? " matched" : "") + (matchLeftSel === p.key ? " selected" : "");
-        el.textContent = p.sw; el.addEventListener("click", () => { matchLeftSel = p.key; renderMain(); }); lCol.appendChild(el);
-      });
+      const lCol = card.querySelector("#mLeft"), rCol = card.querySelector("#mRight"), rightOrder = [...matchPairs].sort((a, b) => a.target.localeCompare(b.target));
+      matchPairs.forEach((p) => { const el = document.createElement("div"); el.className = "match-tile" + (matchDone.has(p.key)?" matched":"") + (matchLeftSel===p.key?" selected":""); el.textContent = p.sw; el.addEventListener("click", () => { matchLeftSel = p.key; renderMain(); }); lCol.appendChild(el); });
       rightOrder.forEach((p) => {
-        const el = document.createElement("div"); el.className = "match-tile" + (matchDone.has(p.key) ? " matched" : "");
-        el.innerHTML = `<div><div>${escapeHtml(p.target)}</div>${p.rom?`<div style="font-size:0.7rem;color:#93c5fd;">${escapeHtml(p.rom)}</div>`:""}</div>`;
+        const el = document.createElement("div"); el.className = "match-tile" + (matchDone.has(p.key)?" matched":"");
+        el.innerHTML = `<div><div>${escapeHtml(p.target)}</div>${p.rom?`<div style="font-size:0.7rem;color:var(--acc3);">${escapeHtml(p.rom)}</div>`:""}</div>`;
         el.addEventListener("click", () => {
           if (!matchLeftSel) return;
           if (matchLeftSel === p.key) { matchDone.add(p.key); speakText(p.target, currentLang, false); matchLeftSel = null; addXP(10); if (matchDone.size === matchPairs.length) setTimeout(() => { matchPairs = []; renderMain(); }, 600); else renderMain(); }
@@ -1093,29 +906,28 @@
 
     function stopBlitz() { if (blitzTimer) { clearInterval(blitzTimer); blitzTimer = null; } blitzRunning = false; }
     function nextBlitzQ() {
-      const pool = getPoolByScope(currentLang, gameLevelScope);
-      blitzQ = pool[Math.floor(Math.random() * pool.length)];
-      const others = getAllItemsForLang(currentLang).filter((x) => x.target !== blitzQ.target).sort(() => Math.random() - 0.5).slice(0, 3);
-      blitzOpts = [blitzQ, ...others].sort(() => Math.random() - 0.5);
+      const pool = [...getPoolByScope(currentLang, gameLevelScope), ...getExpandedSentences(currentLang)];
+      blitzQ = pickNonRepeating(pool, "blitz");
+      const others = getAllItemsForLang(currentLang).filter((x) => x.target !== blitzQ.target).sort(() => Math.random()-0.5).slice(0,3);
+      blitzOpts = [blitzQ, ...others].sort(() => Math.random()-0.5);
     }
     function renderBlitzGame(main) {
       const card = document.createElement("div"); card.className = "card";
       if (!blitzRunning) {
         card.style.textAlign = "center";
-        card.innerHTML = `<div style="font-size:2.6rem;">⚡</div><div style="font-weight:800;font-size:1.2rem;margin:6px 0;">Mbio za Sekunde 45!</div><p style="font-size:0.84rem;color:var(--mut);margin-bottom:10px;">Rekodi yako: <b style="color:#fcd34d;">${blitzBest} pts</b></p>${blitzScore>0?`<div style="color:#6ee7b7;font-weight:800;margin-bottom:8px;">Mchezo uliopita: ${blitzScore} pts!</div>`:""}<button class="cta-full" id="startBlitzBtn">🚀 Anza Mbio Sasa!</button>`;
+        card.innerHTML = `<div style="font-size:2.6rem;">⚡</div><div style="font-weight:800;font-size:1.2rem;margin:6px 0;">Mbio za Sekunde 45!</div><p style="font-size:0.84rem;color:var(--mut);margin-bottom:10px;">Rekodi yako: <b style="color:var(--acc2);">${blitzBest} pts</b></p>${blitzScore>0?`<div style="color:var(--acc);font-weight:800;margin-bottom:8px;">Mchezo uliopita: ${blitzScore} pts!</div>`:""}<button class="cta-full" id="startBlitzBtn">🚀 Anza Mbio Sasa!</button>`;
         card.querySelector("#startBlitzBtn").addEventListener("click", () => {
           blitzRunning = true; blitzTime = 45; blitzScore = 0; nextBlitzQ();
           blitzTimer = setInterval(() => {
             blitzTime--;
             if (blitzTime <= 0) { stopBlitz(); if (blitzScore > blitzBest) { blitzBest = blitzScore; localStorage.setItem("jl_blitz_best", String(blitzBest)); } addXP(blitzScore); }
-            const tEl = document.getElementById("blitzTimeEl");
-            if (tEl && blitzRunning) tEl.textContent = `⏱️ ${blitzTime}s`; else renderMain();
+            const tEl = document.getElementById("blitzTimeEl"); if (tEl && blitzRunning) tEl.textContent = `⏱️ ${blitzTime}s`; else renderMain();
           }, 1000);
           renderMain();
         });
         main.appendChild(card); return;
       }
-      card.innerHTML = `<div class="blitz-hud"><span id="blitzTimeEl" style="color:var(--acc2);">⏱️ ${blitzTime}s</span><span style="color:#6ee7b7;">Alama: ${blitzScore}</span></div><div style="font-size:1.2rem;font-weight:800;margin-bottom:12px;">"${escapeHtml(blitzQ.sw)}"</div><div id="bOpts"></div>`;
+      card.innerHTML = `<div class="blitz-hud"><span id="blitzTimeEl" style="color:var(--acc2);">⏱️ ${blitzTime}s</span><span style="color:var(--acc);">Alama: ${blitzScore}</span></div><div style="font-size:1.2rem;font-weight:800;margin-bottom:12px;">"${escapeHtml(blitzQ.sw)}"</div><div id="bOpts"></div>`;
       const bOpts = card.querySelector("#bOpts");
       blitzOpts.forEach((opt) => {
         const b = document.createElement("button"); b.className = "quiz-option"; b.textContent = opt.target + (opt.roman ? ` (${opt.roman})` : "");
@@ -1126,110 +938,76 @@
     }
 
     function renderScrambleGame(main) {
-      const pool = getPoolByScope(currentLang, gameLevelScope).filter((w) => w.target.split(" ").length >= 2);
-      const src = pool.length ? pool : getAllItemsForLang(currentLang).filter((w) => w.target.split(" ").length >= 2);
+      const pool = [...getPoolByScope(currentLang, gameLevelScope), ...getExpandedSentences(currentLang)].filter((w) => w.target.split(" ").length >= 2);
       if (!scramItem || scramItem.langCheck !== currentLang + ":" + gameLevelScope) {
-        const pick = src[Math.floor(Math.random() * src.length)];
+        const pick = pickNonRepeating(pool, "scram");
         scramItem = { ...pick, langCheck: currentLang + ":" + gameLevelScope };
-        scramBank = pick.target.split(" ").map((txt, i) => ({ id: i, txt })).sort(() => Math.random() - 0.5);
+        scramBank = pick.target.split(" ").map((txt, i) => ({ id: i, txt })).sort(() => Math.random()-0.5);
         scramPicked = [];
       }
       const card = document.createElement("div"); card.className = "card";
       card.innerHTML = `<div style="font-size:0.76rem;color:var(--acc3);font-weight:800;margin-bottom:6px;">🧩 PANGA SENTENSI</div><div style="font-size:1.1rem;font-weight:800;margin-bottom:12px;">"${escapeHtml(scramItem.sw)}"</div><div class="scramble-answer" id="sAns"></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;" id="sBank"></div><div id="sFb" style="font-size:0.86rem;font-weight:700;margin-bottom:6px;"></div><button class="cta-full" id="sCheck">Hakiki Sentensi</button>`;
       const ansEl = card.querySelector("#sAns"), bankEl = card.querySelector("#sBank"), fbEl = card.querySelector("#sFb");
-      scramPicked.forEach((tok, idx) => { const c = document.createElement("button"); c.className = "word-chip"; c.style.background = "var(--acc)"; c.style.color = "#041d15"; c.textContent = tok.txt; c.addEventListener("click", () => { scramPicked.splice(idx,1); scramBank.push(tok); renderMain(); }); ansEl.appendChild(c); });
+      scramPicked.forEach((tok, idx) => { const c = document.createElement("button"); c.className = "word-chip"; c.style.background = "var(--acc)"; c.style.color = "#fff"; c.textContent = tok.txt; c.addEventListener("click", () => { scramPicked.splice(idx,1); scramBank.push(tok); renderMain(); }); ansEl.appendChild(c); });
       scramBank.forEach((tok, idx) => { const c = document.createElement("button"); c.className = "word-chip"; c.textContent = tok.txt; c.addEventListener("click", () => { scramBank.splice(idx,1); scramPicked.push(tok); renderMain(); }); bankEl.appendChild(c); });
       card.querySelector("#sCheck").addEventListener("click", () => {
         const att = scramPicked.map((t) => t.txt).join(" ").trim(); speakText(scramItem.target, currentLang, false);
-        if (att === scramItem.target) { fbEl.style.color = "#6ee7b7"; fbEl.textContent = "✅ Hongera! (+20 XP)"; addXP(20); setTimeout(() => { scramItem = null; renderMain(); }, 950); }
-        else { fbEl.style.color = "#fca5a5"; fbEl.textContent = `❌ Sahihi: "${scramItem.target}"`; }
+        if (att === scramItem.target) { fbEl.style.color = "var(--acc)"; fbEl.textContent = "✅ Hongera! (+20 XP)"; addXP(20); setTimeout(() => { scramItem = null; renderMain(); }, 950); }
+        else { fbEl.style.color = "var(--red)"; fbEl.textContent = `❌ Sahihi: "${scramItem.target}"`; }
       });
       main.appendChild(card);
     }
 
-    // --- FIXED KAMUSI (Always shows entries + 0-1,000,000 numbers + Online Translate & Save!) ---
     function renderDictionary(main) {
       const langObj = LANGUAGES.find((l) => l.id === currentLang);
-      const phrases = [];
-      const packObj = PACKS[currentLang] || {};
-      for (const k in packObj) phrases.push(...parsePack(packObj[k]));
-      const expanded = getExpandedPhrases(currentLang);
-      const extra = getExtraItems(currentLang);
-      const pics = [];
-      LEVELS.forEach((l) => pics.push(...getLevelPictures(currentLang, l.id)));
+      const allPhrases = getAllItemsForLang(currentLang);
       const sampleNums = Array.from({ length: 100 }, (_, i) => formatNumberEntry(i + 1, currentLang));
 
       const info = document.createElement("div");
       info.style.cssText = "font-size:0.78rem;color:var(--mut);display:flex;justify-content:space-between;";
-      info.innerHTML = `<span>📖 Kamusi ya ${langObj.name}</span><span>${phrases.length + expanded.length + pics.length + extra.length} maneno + Namba 0–1,000,000</span>`;
+      info.innerHTML = `<span>📖 Kamusi (${langObj.flag} ${langObj.name})</span><span>${allPhrases.length}+ maneno + Namba 0–1M</span>`;
       main.appendChild(info);
 
-      const box = document.createElement("input");
-      box.className = "search-box";
-      box.placeholder = "Andika neno (mfano: habari, maji, 54320)...";
-      box.value = window._dictQ || "";
-      main.appendChild(box);
+      const box = document.createElement("input"); box.className = "search-box";
+      box.placeholder = "Andika neno au namba yoyote (mfano: maji, 45800)...";
+      box.value = window._dictQ || ""; main.appendChild(box);
 
       const fStrip = document.createElement("div"); fStrip.className = "level-strip";
-      [["all","Zote"],["phrases","Maneno & Sentensi"],["numbers","Namba (1–1M)"],["pics","Picha"]].forEach(([id, lbl]) => {
+      [["all","Zote"],["phrases","Maneno & Sentensi"],["numbers","Namba (0–1M)"],["pics","Picha"]].forEach(([id, lbl]) => {
         const b = document.createElement("button"); b.className = "lvl-chip" + (dictFilter === id ? " active" : ""); b.textContent = lbl;
-        b.addEventListener("click", () => { dictFilter = id; renderMain(); });
-        fStrip.appendChild(b);
+        b.addEventListener("click", () => { dictFilter = id; renderMain(); }); fStrip.appendChild(b);
       });
       main.appendChild(fStrip);
 
-      const listWrap = document.createElement("div");
-      listWrap.style.cssText = "display:flex;flex-direction:column;gap:10px;";
-      main.appendChild(listWrap);
+      const listWrap = document.createElement("div"); listWrap.style.cssText = "display:flex;flex-direction:column;gap:10px;"; main.appendChild(listWrap);
 
       function draw() {
-        const rawQ = box.value.trim();
-        const q = rawQ.toLowerCase();
-        window._dictQ = box.value;
-        listWrap.innerHTML = "";
-
+        const rawQ = box.value.trim(), q = rawQ.toLowerCase(); window._dictQ = box.value; listWrap.innerHTML = "";
         let results = [];
-        // Instant exact lookup for ANY number 0 to 1,000,000!
-        if (/^\d+$/.test(q)) {
-          const numVal = parseInt(q, 10);
-          if (numVal >= 0 && numVal <= 1000000) results.push(formatNumberEntry(numVal, currentLang));
+        if (/^\d+$/.test(q)) { const numVal = parseInt(q, 10); if (numVal >= 0 && numVal <= 1000000) results.push(formatNumberEntry(numVal, currentLang)); }
+        let src = dictFilter === "numbers" ? sampleNums : dictFilter === "pics" ? getLevelPictures(currentLang, picLvlSel) : (dictFilter === "phrases" ? allPhrases : [...allPhrases, ...sampleNums]);
+        for (let i = 0; i < src.length; i++) {
+          const w = src[i];
+          if (!q || w.sw.toLowerCase().includes(q) || w.target.toLowerCase().includes(q) || (w.roman || "").toLowerCase().includes(q)) results.push(w);
         }
-
-        let source = [];
-        if (dictFilter === "phrases") source = [...phrases, ...expanded, ...extra];
-        else if (dictFilter === "numbers") source = sampleNums;
-        else if (dictFilter === "pics") source = pics;
-        else source = [...phrases, ...pics, ...expanded, ...extra, ...sampleNums];
-
-        source.forEach((w) => {
-          if (!q || w.sw.toLowerCase().includes(q) || w.target.toLowerCase().includes(q) || (w.roman || "").toLowerCase().includes(q)) {
-            results.push(w);
-          }
-        });
-
         if (rawQ && results.length < 3) {
           const trCard = document.createElement("div"); trCard.className = "card";
-          trCard.innerHTML = `<div style="font-size:0.84rem;margin-bottom:8px;">Unatafuta <b>"${escapeHtml(rawQ)}"</b>? Tafsiri moja kwa moja online na uhifadhi offline:</div><button class="btn-sm primary" id="onlineTrBtn">🌐 Tafsiri kwenda ${langObj.name}</button><div id="onlineTrRes" style="margin-top:8px;font-size:0.85rem;"></div>`;
+          trCard.innerHTML = `<div style="font-size:0.84rem;margin-bottom:8px;">Tafsiri <b>"${escapeHtml(rawQ)}"</b> online & uhifadhi offline:</div><button class="btn-sm primary" id="onlineTrBtn">🌐 Tafsiri kwenda ${langObj.name}</button><div id="onlineTrRes" style="margin-top:8px;font-size:0.85rem;"></div>`;
           trCard.querySelector("#onlineTrBtn").addEventListener("click", async () => {
-            const outEl = trCard.querySelector("#onlineTrRes");
-            outEl.textContent = "Inatafsiri...";
+            const outEl = trCard.querySelector("#onlineTrRes"); outEl.textContent = "Inatafsiri...";
             try {
               const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(rawQ)}&langpair=sw|${langObj.tl}`);
-              const data = await r.json();
-              const tr = data?.responseData?.translatedText;
+              const data = await r.json(); const tr = data?.responseData?.translatedText;
               if (tr) {
-                const entry = { sw: rawQ, target: tr, roman: "", pron: tr, tip: "Imehifadhiwa kutoka Kamusi Online." };
                 if (!customDict[currentLang]) customDict[currentLang] = [];
-                customDict[currentLang].unshift(entry);
+                customDict[currentLang].unshift({ sw:rawQ, target:tr, roman:"", pron:tr, tip:"Kamusi Online." });
                 localStorage.setItem("jl_custom_dict", JSON.stringify(customDict));
-                speakText(tr, currentLang, false);
-                draw();
-              } else outEl.textContent = "Haikupatikana. Jaribu neno rahisi.";
-            } catch { outEl.textContent = "Hakuna intaneti kwa sasa."; }
+                speakText(tr, currentLang, false); draw();
+              } else outEl.textContent = "Haikupatikana.";
+            } catch { outEl.textContent = "Hakuna intaneti."; }
           });
           listWrap.appendChild(trCard);
         }
-
         results.slice(0, 80).forEach((w) => {
           const c = document.createElement("div"); c.className = "word-card";
           c.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start;"><div><div class="word-target">${escapeHtml(w.target)}</div>${w.roman?`<div class="word-roman">${escapeHtml(w.roman)}</div>`:""}<div class="word-pron">Tamka: "${escapeHtml(w.pron)}"</div></div><button class="btn-sm primary">🔊</button></div><div class="word-sw">${escapeHtml(w.sw)}</div>`;
@@ -1237,28 +1015,74 @@
           listWrap.appendChild(c);
         });
       }
-      box.addEventListener("input", draw);
-      draw();
+      box.addEventListener("input", draw); draw();
     }
 
+    // --- Settings: User Profile + 5 Themes + 24-Hour Reminder Picker ---
     function renderSettings(main) {
       const native = getNativePlugin();
+
+      // 1. User Profile Card
+      const profCard = document.createElement("div"); profCard.className = "card";
+      const avatars = ["🧑🏾‍🎓","👩🏾‍🎓","🦁","🌍","🚀","📚"];
+      profCard.innerHTML = `
+        <div style="font-weight:800;margin-bottom:10px;">👤 Wasifu Wako (User Profile)</div>
+        <label style="font-size:0.78rem;color:var(--mut);">Jina Lako:</label>
+        <input type="text" class="text-input" id="profNameInp" value="${escapeHtml(profile.name)}" style="margin-top:4px;" />
+        <label style="font-size:0.78rem;color:var(--mut);">Chagua Avatar:</label>
+        <div class="avatar-row" id="avRow">${avatars.map((a)=>`<button class="av-btn ${profile.avatar===a?"active":""}" data-av="${a}">${a}</button>`).join("")}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:0.86rem;font-weight:600;">Lengo la XP kwa siku:</span>
+          <select id="profGoalSel" style="background:var(--soft);color:var(--txt);border:1px solid var(--brd);padding:6px 10px;border-radius:8px;">
+            <option value="50" ${profile.goal===50?"selected":""}>50 XP (Rahisi)</option>
+            <option value="100" ${profile.goal===100?"selected":""}>100 XP (Kawaida)</option>
+            <option value="200" ${profile.goal===200?"selected":""}>200 XP (Kasi)</option>
+          </select>
+        </div>
+        <button class="cta-full" id="saveProfBtn">💾 Hifadhi Wasifu</button>
+      `;
+      profCard.querySelector("#avRow").addEventListener("click", (e) => {
+        const b = e.target.closest(".av-btn"); if (!b) return;
+        profile.avatar = b.dataset.av; localStorage.setItem("jl_profile", JSON.stringify(profile));
+        applyTheme(currentTheme); renderMain();
+      });
+      profCard.querySelector("#saveProfBtn").addEventListener("click", () => {
+        profile.name = profCard.querySelector("#profNameInp").value.trim() || "Mwanafunzi";
+        profile.goal = Number(profCard.querySelector("#profGoalSel").value);
+        localStorage.setItem("jl_profile", JSON.stringify(profile));
+        applyTheme(currentTheme);
+        alert("✅ Wasifu umehifadhiwa!");
+      });
+      main.appendChild(profCard);
+
+      // 2. App Themes Card
+      const themeCard = document.createElement("div"); themeCard.className = "card";
+      const themes = [["default","🌿 Zumaridi (Dark)"],["ocean","🌊 Bahari (Blue)"],["sunset","🌅 Jua la Jioni"],["royal","👑 Zambarau"],["light","☀️ Mwangaza (Light)"]];
+      themeCard.innerHTML = `<div style="font-weight:800;margin-bottom:6px;">🎨 Mandhari (Themes)</div><div class="theme-grid">${themes.map(([id,lbl])=>`<button class="theme-btn ${currentTheme===id?"active":""}" data-th="${id}">${lbl}</button>`).join("")}</div>`;
+      themeCard.querySelector(".theme-grid").addEventListener("click", (e) => {
+        const b = e.target.closest(".theme-btn"); if (!b) return;
+        applyTheme(b.dataset.th); renderMain();
+      });
+      main.appendChild(themeCard);
+
+      // 3. 24-Hour Reminders & Offline TTS Voices
       const card = document.createElement("div"); card.className = "card";
+      const hoursOpts = Array.from({ length: 24 }, (_, h) => {
+        const hh = String(h).padStart(2, "0") + ":00";
+        const lbl = h < 5 ? "Usiku" : h < 12 ? "Asubuhi" : h < 16 ? "Mchana" : h < 20 ? "Jioni" : "Usiku";
+        return `<option value="${h}" ${reminderHour===h?"selected":""}>${hh} (${lbl})</option>`;
+      }).join("");
+
       card.innerHTML = `
-        <div style="font-weight:800;margin-bottom:10px;">🔊 Sauti ya Matamshi & Ukumbusho</div>
-        ${native ? `<button class="cta-full" id="installVoicesBtn" style="margin-bottom:12px;">📥 Pakua Sauti za Simu (Offline Voices)</button>` : ""}
+        <div style="font-weight:800;margin-bottom:10px;">🔔 Ukumbusho (Masaa 24) & Sauti</div>
+        ${native?`<button class="cta-full" id="installVoicesBtn" style="margin-bottom:12px;">📥 Pakua Sauti za Simu (Offline Voices)</button>`:""}
         <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--brd);">
-          <div><div style="font-weight:700;font-size:0.88rem;">Ukumbusho wa kila siku</div><div style="font-size:0.74rem;color:var(--mut);">Motisha ya kujifunza</div></div>
-          <button class="btn-sm ${reminderOn ? "primary" : ""}" id="toggleNotifBtn">${reminderOn ? "Imewashwa" : "Imezimwa"}</button>
+          <div><div style="font-weight:700;font-size:0.88rem;">Ukumbusho wa kila siku</div><div style="font-size:0.74rem;color:var(--mut);">Chagua saa yoyote kati ya 24</div></div>
+          <button class="btn-sm ${reminderOn?"primary":""}" id="toggleNotifBtn">${reminderOn?"Imewashwa":"Imezimwa"}</button>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;">
           <span style="font-size:0.88rem;font-weight:600;">Saa ya ukumbusho:</span>
-          <select id="notifHourSel" style="background:var(--soft);color:#fff;border:1px solid var(--brd);padding:6px 10px;border-radius:8px;">
-            <option value="8" ${reminderHour===8?"selected":""}>08:00 Asubuhi</option>
-            <option value="13" ${reminderHour===13?"selected":""}>13:00 Mchana</option>
-            <option value="19" ${reminderHour===19?"selected":""}>19:00 Usiku</option>
-            <option value="21" ${reminderHour===21?"selected":""}>21:00 Usiku</option>
-          </select>
+          <select id="notifHourSel" style="background:var(--soft);color:var(--txt);border:1px solid var(--brd);padding:6px 10px;border-radius:8px;">${hoursOpts}</select>
         </div>
       `;
       const instBtn = card.querySelector("#installVoicesBtn");
@@ -1275,9 +1099,8 @@
       main.appendChild(card);
 
       const don = document.createElement("div"); don.className = "donate-panel";
-      don.innerHTML = `<div><div style="font-size:0.84rem;font-weight:800;color:#fcd34d;">❤️ Changia / Support (Hiari)</div><div style="font-size:0.72rem;color:var(--mut);">No Ads! Changia kuendeleza app hii.</div></div><button class="donate-cta">Fungua</button>`;
-      don.addEventListener("click", openDonateModal);
-      main.appendChild(don);
+      don.innerHTML = `<div><div style="font-size:0.84rem;font-weight:800;color:var(--acc2);">❤️ Changia / Support (Hiari)</div><div style="font-size:0.72rem;color:var(--mut);">No Ads! Changia kuendeleza app hii.</div></div><button class="donate-cta">Fungua</button>`;
+      don.addEventListener("click", openDonateModal); main.appendChild(don);
     }
 
     const donateModal = document.getElementById("donateModal");
@@ -1297,23 +1120,18 @@
     document.getElementById("callDonateBtn").addEventListener("click", () => { window.location.href = "tel:" + DONATE_CONFIG.number.replace(/\s+/g, ""); });
 
     document.getElementById("bottomNav").addEventListener("click", (e) => {
-      const btn = e.target.closest(".nav-btn");
-      if (!btn) return;
-      stopBlitz();
-      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentNav = btn.dataset.nav;
-      activeSubIdx = null;
-      renderMain();
+      const btn = e.target.closest(".nav-btn"); if (!btn) return;
+      stopBlitz(); document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active"); currentNav = btn.dataset.nav; activeSubIdx = null; renderMain();
     });
 
     if ("serviceWorker" in navigator && !getNativePlugin() && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
+    applyTheme(currentTheme);
     renderLangStrip();
     renderMain();
   </script>
-  <script src="./vocab-extra.js" onerror="this.remove()"></script>
 </body>
 </html>
