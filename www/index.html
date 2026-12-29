@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <!--
-  JIFUNZE LUGHA v3.0 — 180 SUB-LEVELS (6 CEFR Levels × 30 Sub-Levels)
-  - Hierarkia kamili: Course -> Level (A1..C2) -> Sub-level (01..30) -> Modules -> Variable Lessons -> Practice -> Assessment + Speaking Assessment.
-  - Mfumo wa kufungua: Lessons zote + Assessment Passed + Speaking Assessment Passed => Inafungua Sub-level inayofuata (mf. A1.01 -> A1.02 ... A1.30 -> A2.01).
+  JIFUNZE LUGHA v4.0 — RICH CURRICULUM + HIDDEN WORD LISTENING + ARCADE GAMES!
+  - Imeondoa maandishi ya muundo wa mti (tree box) usiohitajika kwenye app.
+  - A1.01 (Salamu & Adabu) sasa ina salamu zote 12 kamili (Asubuhi, Mchana, Jioni, Usiku, Hali, Shukrani, Tafadhali, Samahani, Karibu, Kwaheri) pamoja na mada halisi kwa sub-levels zinazofuata!
+  - Michezo 4 yenye ushindani (Arcade):
+    1. Sikiliza & Andika (Neno linafichwa -> Unasikiliza -> Unaandika ulichosikia!)
+    2. Oanisha Picha & Maneno (Matching Pairs + Combo)
+    3. Mbio za Sekunde 45 (Speed Blitz + Rekodi ya Juu!)
+    4. Panga Sentensi (Sentence Builder)
 
   HATUA YA 1 (www/index.html):
   1. Bonyeza Copy chini ya meseji hii -> fungua www/index.html kule GitHub -> Edit -> Select All & Paste.
   2. Weka namba yako ya M-Pesa kwenye DONATE_CONFIG (tafuta "07XX XXX XXX").
   3. Futa mstari wa kwanza (```html) na mstari wa mwisho (```) kisha Commit changes!
-  4. Kisha niambie "Step 2" nikutumie YAML mpya yenye Sauti Lugha zote 5 + Mic Speaking Assessment + Icon ya Mtu Anasoma Kitabu!
 -->
 <html lang="sw">
 <head>
@@ -20,7 +24,7 @@
   <meta name="theme-color" content="#0d1117" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
-  <title>JIFUNZE LUGHA • 180 Sub-Levels</title>
+  <title>JIFUNZE LUGHA</title>
   <style>
     :root {
       --bg-main: #0b0f17; --bg-card: #151b28; --bg-soft: #1e2738;
@@ -38,7 +42,7 @@
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1rem; }
     .brand-icon { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, var(--accent), #059669); display: grid; place-items: center; font-size: 0.95rem; }
     .stats-pills { display: flex; align-items: center; gap: 5px; }
-    .stat-pill { background: var(--bg-soft); border: 1px solid var(--border); padding: 4px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .stat-pill { background: var(--bg-soft); border: 1px solid var(--border); padding: 4px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
 
     .lang-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
     .lang-strip::-webkit-scrollbar { display: none; }
@@ -69,10 +73,9 @@
     .gate-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; padding: 7px 10px; border-radius: 10px; background: var(--bg-card); }
     .gate-row.pass { color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
 
-    .tree-box { background: #0d131d; border: 1px solid var(--border); border-radius: 14px; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.74rem; color: #93c5fd; line-height: 1.5; white-space: pre-wrap; }
     .module-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
     .module-head { font-weight: 800; font-size: 0.9rem; color: var(--accent-3); display: flex; justify-content: space-between; }
-    .lesson-btn { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; font-size: 0.86rem; }
+    .lesson-btn { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; font-size: 0.84rem; gap: 8px; }
     .lesson-btn.done { border-color: rgba(16, 185, 129, 0.55); }
 
     .action-row-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -85,7 +88,19 @@
     .word-roman { font-size: 0.82rem; color: #93c5fd; }
     .word-pron { font-size: 0.78rem; color: #fcd34d; }
     .word-sw { font-size: 0.92rem; font-weight: 600; color: #6ee7b7; padding-top: 6px; border-top: 1px solid var(--border); }
-    .grammar-tip { background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent-3); padding: 10px 12px; border-radius: 10px; font-size: 0.8rem; color: #bae6fd; line-height: 1.45; }
+    .grammar-tip { background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent-3); padding: 9px 11px; border-radius: 10px; font-size: 0.79rem; color: #bae6fd; line-height: 1.4; }
+
+    /* Hidden Word Dictation Box */
+    .hidden-word-box {
+      background: linear-gradient(135deg, #1b2234, #111622); border: 2px dashed #3b4b6b;
+      border-radius: 16px; padding: 20px 14px; text-align: center; margin: 10px 0; cursor: pointer;
+    }
+    .hidden-word-box.revealed { border-style: solid; border-color: var(--accent); }
+    .text-input { width: 100%; background: #0d131d; color: var(--text-main); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; font-size: 0.96rem; outline: none; margin-bottom: 10px; }
+    .text-input:focus { border-color: var(--accent); }
+
+    /* Blitz Speed Game */
+    .blitz-hud { display: flex; justify-content: space-between; align-items: center; background: #101622; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border); font-weight: 800; margin-bottom: 10px; }
 
     .mic-btn { width: 80px; height: 80px; border-radius: 50%; background: var(--accent); color: #041d15; border: none; font-size: 2rem; display: grid; place-items: center; margin: 12px auto; cursor: pointer; box-shadow: 0 0 24px var(--accent-glow); }
     .mic-btn.listening { background: var(--danger); color: #fff; animation: pulseMic 0.9s infinite alternate; }
@@ -112,6 +127,9 @@
     .match-tile { background: var(--bg-soft); border: 1.5px solid var(--border); color: var(--text-main); padding: 10px 8px; border-radius: 12px; font-size: 0.84rem; font-weight: 600; text-align: center; cursor: pointer; min-height: 52px; display: grid; place-items: center; }
     .match-tile.selected { border-color: var(--accent-2); background: rgba(245, 158, 11, 0.18); }
     .match-tile.matched { border-color: var(--accent); background: rgba(16, 185, 129, 0.15); color: #6ee7b7; opacity: 0.5; pointer-events: none; }
+
+    .scramble-answer { min-height: 50px; background: #0d131d; border: 1.5px dashed #334155; border-radius: 14px; padding: 10px; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .word-chip { background: var(--bg-soft); border: 1px solid var(--border); color: #fff; padding: 7px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
 
     .search-box { width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; color: var(--text-main); font-size: 0.92rem; outline: none; }
     .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 700px; background: rgba(15, 20, 30, 0.96); backdrop-filter: blur(14px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px calc(8px + var(--safe-bottom)); z-index: 30; }
@@ -147,9 +165,9 @@
     <main class="main-scroll" id="mainScroll"></main>
 
     <nav class="bottom-nav" id="bottomNav">
-      <button class="nav-btn active" data-nav="course"><span class="ico">🎓</span><span>Kozi (180)</span></button>
-      <button class="nav-btn" data-nav="pics"><span class="ico">🖼️</span><span>Kwa Picha</span></button>
-      <button class="nav-btn" data-nav="games"><span class="ico">🔗</span><span>Oanisha</span></button>
+      <button class="nav-btn active" data-nav="course"><span class="ico">🎓</span><span>Kozi</span></button>
+      <button class="nav-btn" data-nav="pics"><span class="ico">🖼️</span><span>Picha</span></button>
+      <button class="nav-btn" data-nav="games"><span class="ico">🎮</span><span>Michezo</span></button>
       <button class="nav-btn" data-nav="dict"><span class="ico">📖</span><span>Kamusi</span></button>
       <button class="nav-btn" data-nav="settings"><span class="ico">⚙️</span><span>Mipangilio</span></button>
     </nav>
@@ -198,9 +216,9 @@
     ];
 
     const TOPIC_NAMES = [
-      "Salamu & Adabu","Utambulisho","Namba & Muda","Familia & Watu","Chakula & Vinywaji",
-      "Safari & Mitaani","Ununuzi & Bei","Nyumbani & Kazi","Afya & Hisia","Hali ya Hewa",
-      "Maulizo Muhimu","Wakati Uliopita","Wakati Ujao","Mazungumzo ya Simu","Maelekezo",
+      "Salamu & Adabu","Utambulisho","Namba 1–100","Siku & Muda","Familia & Watu",
+      "Chakula & Vinywaji","Safari & Mitaani","Sokoni & Bei","Nyumbani & Kazi","Afya & Hisia",
+      "Hali ya Hewa","Maulizo Muhimu","Wakati Uliopita","Wakati Ujao","Mazungumzo ya Simu",
       "Hoteli & Mgahawa","Biashara & Ofisi","Ulinganisho","Kutoa Maoni","Kukubali & Kukataa",
       "Sababu & Hoja","Hadithi Fupi","Mahojiano","Utamaduni","Teknolojia",
       "Mijadala","Uandishi Rasmi","Nahau & Misemo","Ufasaha wa Kasi","Tathmini ya Kiwango"
@@ -229,62 +247,258 @@
       ko: [["물","Mul","Mul"],["빵","Ppang","Pang"],["커피","Keopi","Ko-pi"],["사과","Sagwa","Sa-gwa"],["집","Jip","Jip"],["자동차","Jadongcha","Ja-dong-cha"],["비행기","Bihaenggi","Bi-heng-gi"],["핸드폰","Haendeupon","Hen-du-pon"],["책","Chaek","Chek"],["돈","Don","Don"],["태양","Taeyang","Te-yang"],["시간","Sigan","Si-gan"]]
     };
 
-    // [Swahili, Target, Roman, Matamshi, Tip]
-    const BANK = {
+    // Thematic Deep Packs: "Sw|Target|Roman|Pron|Tip"
+    // A1.01 (greetings) has ALL 12 essential greetings & politeness expressions!
+    const PACKS = {
       en: {
-        A1: [["Habari za asubuhi","Good morning","","Gud mo-ning","Hutumika asubuhi."],["Jina langu ni...","My name is...","","Mai neim iz...","Kujitambulisha."],["Asante sana","Thank you very much","","Thenk yu ve-ri mach","Shukrani."],["Tafadhali nisaidie","Please help me","","Pliiz help mi","Ombi la adabu."],["Ndiyo / Hapana","Yes / No","","Yes / No","Jibu fupi."],["Samahani, sijui","Sorry, I don't know","","So-ri, ai dont nou","Kukiri hujui."],["Ninaenda nyumbani","I am going home","","Ai em go-ing hom","Kitendo cha sasa."],["Chakula ni kitamu","The food is delicious","","Dha fuud iz di-li-shas","Sifa ya chakula."]],
-        A2: [["Bei gani hii?","How much does this cost?","","Hau mach daz dhis kost?","Kuuliza bei."],["Jana nilienda sokoni","Yesterday I went to the market","","Yes-ta-dei ai went tu dha ma-ket","Wakati uliopita."],["Kesho nitasafiri","Tomorrow I will travel","","Tu-mo-ro ai wil tra-vol","Wakati ujao."],["Choo kiko wapi?","Where is the bathroom?","","Wea iz dha bath-rum?","Kuuliza mahali."],["Nina njaa sana","I am very hungry","","Ai em ve-ri hang-gri","Hali ya mwili."],["Unaweza kunisaidia?","Can you help me?","","Ken yu help mi?","Kuomba msaada."]],
-        B1: [["Unaweza kusema polepole?","Could you speak slowly?","","Kud yu spiik slo-li?","Adabu katika mazungumzo."],["Nimefurahi kukutana nawe","It is nice to meet you","","It iz nais tu miit yu","Kusalimiana mara ya kwanza."],["Ninafanya kazi ya biashara","I work in business","","Ai wak in biz-nes","Kueleza kazi."],["Ningeomba kukutana na meneja","I would like to meet the manager","","Ai wud laik tu miit dha me-ne-ja","Ombi rasmi."],["Licha ya mvua tulifika","Despite the rain we arrived","","Dis-pait dha rein wi a-raivd","Kiunganishi."],["Sijisikii vizuri leo","I am not feeling well today","","Ai em not fi-ling wel tu-dei","Afya."]],
-        B2: [["Kwa maoni yangu binafsi","In my personal opinion","","In mai pa-so-nol o-pi-nyon","Kuanza hoja."],["Tunaweza kujadili bei","We can negotiate the price","","Wi ken ni-go-shi-eit dha prais","Majadiliano."],["Inategemea hali ya soko","It depends on the market","","It di-pendz on dha ma-ket","Ufafanuzi."],["Hata hivyo tutajaribu","Nevertheless we will try","","Ne-va-dha-les wi wil trai","Kujenga hoja."]],
-        C1: [["Kwa kuzingatia hali ya sasa","Considering the current situation","","Kon-si-da-ring dha ka-rent si-chu-ei-shon","Lugha rasmi."],["Ni muhimu kuchukua tahadhari","It is crucial to take precautions","","It iz kru-shol tu teik pri-ko-shonz","Tahadhari."],["Ushirikiano wetu ni wa thamani","Our partnership is invaluable","","A-wa pat-na-ship iz in-va-lyu-a-bol","Diplomasia."]],
-        C2: [["Usifanye maamuzi kwa haraka","Don't jump to conclusions","","Dont jamp tu kon-klu-zhonz","Nahau ya ufasaha."],["Kila jambo lina faida","Every cloud has a silver lining","","Ev-ri klaud haz a sil-va lai-ning","Methali."],["Kuzungumza kwa ufasaha mkubwa","To articulate with eloquence","","Tu a-ti-kyu-leit widh e-lo-kwens","Kiwango cha juu."]]
+        greetings: [
+          "Habari / Hujambo|Hello||He-lo|Salamu ya kawaida wakati wowote.",
+          "Mambo (kirafiki)|Hi, how is it going?||Hai, hau iz it go-ing?|Salamu ya kirafiki kwa marafiki.",
+          "Habari za asubuhi|Good morning||Gud mo-ning|Hutumika asubuhi hadi saa 6 mchana.",
+          "Habari za mchana|Good afternoon||Gud af-ta-nun|Hutumika kuanzia saa 6 mchana hadi saa 11 jioni.",
+          "Habari za jioni|Good evening||Gud iv-ning|Hutumika jioni unapomsalimia mtu.",
+          "Usiku mwema|Good night||Gud nait|Hutumika kuagana usiku unapoenda kulala.",
+          "Hali yako? / Habari gani?|How are you?||Hau a yu?|Swali kuu la kujulia hali.",
+          "Mzuri sana, asante|I am fine, thank you||Ai em fain, thenk yu|Jibu la kawaida la adabu.",
+          "Tafadhali|Please||Pliiz|Neno la adabu unapoomba chochote.",
+          "Asante sana|Thank you very much||Thenk yu ve-ri mach|Shukrani kamili.",
+          "Karibu (baada ya asante)|You are welcome||Yu a wel-kam|Jibu la adabu mtu akisema Thank you.",
+          "Samahani / Pole|Excuse me / I am sorry||Eks-kyuuz mi / Ai em so-ri|'Excuse me' kupita/kuuliza; 'Sorry' kuomba radhi.",
+          "Kwaheri, tutaonana kesho|Goodbye, see you tomorrow||Gud-bai, sii yu tu-mo-ro|Kuagana kwa heshima.",
+          "Uwe na siku njema|Have a nice day||Hav a nais dei|Matakwa mema unapoondoka."
+        ],
+        intro: [
+          "Jina langu ni...|My name is...||Mai neim iz...|Kujitambulisha jina lako.",
+          "Jina lako ni nani?|What is your name?||Wot iz yo neim?|Kuuliza jina la mtu.",
+          "Nimefurahi kukutana nawe|Nice to meet you||Nais tu miit yu|Unapokutana na mtu mara ya kwanza.",
+          "Natoka Tanzania|I am from Tanzania||Ai em from Tanzania|Kueleza nchi yako.",
+          "Unatoka wapi?|Where are you from?||Wea a yu from?|Kuuliza asili ya mtu.",
+          "Ninajifunza Kiingereza|I am learning English||Ai em la-ning Ing-lish|Kueleza unachofanya.",
+          "Ninaelewa kidogo|I understand a little||Ai an-da-stand a li-to|Kujieleza uwezo wako.",
+          "Unaweza kurudia tafadhali?|Can you repeat that please?||Ken yu ri-piit dhat pliiz?|Kuomba mtu arudie."
+        ],
+        numbers: [
+          "Moja, mbili, tatu|One, two, three||Wan, tuu, thrii|Namba 1 hadi 3.",
+          "Nne, tano, sita|Four, five, six||Fo, faiv, siks|Namba 4 hadi 6.",
+          "Saba, nane, tisa, kumi|Seven, eight, nine, ten||Se-ven, eit, nain, ten|Namba 7 hadi 10.",
+          "Ishirini / Thelathini|Twenty / Thirty||Twen-ti / Tha-ti|Makumi.",
+          "Mia moja / Elfu moja|One hundred / One thousand||Wan han-dred / Wan thau-zand|Namba kubwa za fedha."
+        ],
+        time: [
+          "Jumatatu, Jumanne, Jumatano|Monday, Tuesday, Wednesday||Man-dei, Tyuz-dei, Wenz-dei|Siku za mwanzo wa wiki.",
+          "Alhamisi, Ijumaa|Thursday, Friday||Thaz-dei, Frai-dei|Siku za kati na mwisho wa kazi.",
+          "Jumamosi, Jumapili|Saturday, Sunday||Sa-ta-dei, San-dei|Wikendi (Weekend).",
+          "Saa ngapi sasa?|What time is it now?||Wot taim iz it nau?|Kuuliza saa.",
+          "Leo, kesho, jana|Today, tomorrow, yesterday||Tu-dei, tu-mo-ro, yes-ta-dei|Nyakati kuu."
+        ],
+        A2: [
+          "Bei gani hii?|How much does this cost?||Hau mach daz dhis kost?|Kuuliza bei dukani.",
+          "Choo kiko wapi?|Where is the bathroom?||Wea iz dha bath-rum?|Kuuliza mahali.",
+          "Nina njaa / kiu|I am hungry / thirsty||Ai em hang-gri / thas-ti|Hutumika 'I am'.",
+          "Jana nilienda sokoni|Yesterday I went to the market||Yes-ta-dei ai went tu dha ma-ket|Wakati uliopita.",
+          "Kesho nitasafiri|Tomorrow I will travel||Tu-mo-ro ai wil tra-vol|Wakati ujao.",
+          "Ninataka kununua hii|I want to buy this one||Ai wont tu bai dhis wan|Kuchagua bidhaa."
+        ],
+        B1: [
+          "Unaweza kusema polepole?|Could you speak slowly?||Kud yu spiik slo-li?|Adabu mazungumzoni.",
+          "Ninafanya kazi ya biashara|I work in business||Ai wak in biz-nes|Kazi.",
+          "Ningeomba kukutana na meneja|I would like to meet the manager||Ai wud laik tu miit dha me-ne-ja|Ombi rasmi.",
+          "Licha ya mvua tulifika|Despite the rain we arrived||Dis-pait dha rein wi a-raivd|Kiunganishi."
+        ],
+        B2: [
+          "Kwa maoni yangu binafsi|In my personal opinion||In mai pa-so-nol o-pi-nyon|Hoja.",
+          "Tunaweza kujadili bei|We can negotiate the price||Wi ken ni-go-shi-eit dha prais|Majadiliano.",
+          "Inategemea hali ya soko|It depends on the market||It di-pendz on dha ma-ket|Ufafanuzi."
+        ],
+        C1: [
+          "Kwa kuzingatia hali ya sasa|Considering the current situation||Kon-si-da-ring dha ka-rent si-chu-ei-shon|Rasmi.",
+          "Ni muhimu kuchukua tahadhari|It is crucial to take precautions||It iz kru-shol tu teik pri-ko-shonz|Ushauri wa kina."
+        ],
+        C2: [
+          "Usifanye maamuzi kwa haraka|Don't jump to conclusions||Dont jamp tu kon-klu-zhonz|Nahau.",
+          "Kila jambo lina faida|Every cloud has a silver lining||Ev-ri klaud haz a sil-va lai-ning|Methali ya C2."
+        ]
       },
       es: {
-        A1: [["Habari / Hujambo","Hola","","O-la","Salamu ya kila wakati."],["Habari za asubuhi","Buenos días","","Bwe-nos di-as","Asubuhi."],["Asante sana","Muchas gracias","","Mu-chas gra-syas","Shukrani."],["Jina langu ni...","Me llamo...","","Me ya-mo...","Jina."],["Samahani","Perdón","","Per-don","Kuomba radhi."],["Ndiyo / Hapana","Sí / No","","Si / No","Jibu."],["Maji tafadhali","Agua por favor","","A-gwa por fa-vor","Ombi."],["Kwaheri","Adiós","","A-dyos","Kuaga."]],
-        A2: [["Bei gani hii?","¿Cuánto cuesta esto?","","Kwan-to kwes-ta es-to?","Bei."],["Choo kiko wapi?","¿Dónde está el baño?","","Don-de es-ta el ba-nyo?","Mahali."],["Nina njaa","Tengo hambre","","Ten-go am-bre","Hutumika 'tengo'."],["Ninaenda nyumbani","Voy a casa","","Boi a ka-sa","Mwendo."],["Jana nilifanya kazi","Ayer trabajé","","A-yer tra-ba-he","Wakati uliopita."],["Kesho nitasafiri","Mañana viajaré","","Ma-nya-na vya-ha-re","Wakati ujao."]],
-        B1: [["Unaweza kusema polepole?","¿Puede hablar más despacio?","","Pwe-de a-blar mas des-pa-syo?","Kasi."],["Nimefurahi kukutana nawe","Mucho gusto en conocerte","","Mu-cho gus-to en ko-no-ser-te","Utambulisho."],["Ninafanya biashara","Trabajo en negocios","","Tra-ba-ho en ne-go-syos","Kazi."],["Nahitaji msaada wako","Necesito tu ayuda","","Ne-se-si-to tu a-yu-da","Msaada."]],
-        B2: [["Kwa maoni yangu","En mi opinión","","En mi o-pi-nyon","Hoja."],["Tunaweza kujadili","Podemos negociar","","Po-de-mos ne-go-syar","Biashara."],["Ingawa ni ngumu nitaweza","Aunque es difícil lo lograré","","Aun-ke es di-fi-sil lo lo-gra-re","Kihisishi."]],
-        C1: [["Tukizingatia hali halisi","Teniendo en cuenta la realidad","","Te-nyen-do en kwen-ta la re-a-li-dad","Uchambuzi."],["Ni jambo la msingi sana","Es un asunto fundamental","","Es un a-sun-to fun-da-men-tal","Hoja kuu."]],
-        C2: [["Si kila king'aacho ni dhahabu","No es oro todo lo que reluce","","No es o-ro to-do lo ke re-lu-se","Methali."],["Kuzungumza kwa ufasaha","Expresarse con total elocuencia","","Eks-pre-sar-se kon to-tal e-lo-kwen-sya","Ufasaha C2."]]
+        greetings: [
+          "Habari / Hujambo|Hola||O-la|Salamu ya kila wakati.",
+          "Habari za asubuhi|Buenos días||Bwe-nos di-as|Asubuhi.",
+          "Habari za mchana|Buenas tardes||Bwe-nas tar-des|Mchana hadi jioni.",
+          "Habari za usiku|Buenas noches||Bwe-nas no-ches|Jioni na usiku.",
+          "Hali yako?|¿Cómo estás?||Ko-mo es-tas?|Kirafiki.",
+          "Mzuri sana, asante|Muy bien, gracias||Mui byen, gra-syas|Jibu zuri.",
+          "Tafadhali|Por favor||Por fa-vor|Kuomba kwa adabu.",
+          "Asante sana|Muchas gracias||Mu-chas gra-syas|Shukrani.",
+          "Karibu (hakuna shida)|De nada||De na-da|Jibu la gracias.",
+          "Samahani / Radhi|Perdón / Disculpa||Per-don / Dis-kul-pa|Kuomba radhi.",
+          "Kwaheri|Adiós||A-dyos|Kuaga.",
+          "Tutaonana kesho|Hasta mañana||As-ta ma-nya-na|Kuagana."
+        ],
+        intro: [
+          "Jina langu ni...|Me llamo...||Me ya-mo...|Jina lako.",
+          "Unaitwa nani?|¿Cómo te llamas?||Ko-mo te ya-mas?|Kuuliza jina.",
+          "Nimefurahi kukutana nawe|Mucho gusto||Mu-cho gus-to|Salamu ya kujuana.",
+          "Natoka Tanzania|Soy de Tanzania||Soi de Tanzania|Asili yako.",
+          "Ninajifunza Kihispania|Estoy aprendiendo español||Es-toi a-pren-dyen-do es-pa-nyol|Somo.",
+          "Unaweza kurudia?|¿Puede repetir?||Pwe-de re-pe-tir?|Kurudia."
+        ],
+        numbers: [
+          "Moja, mbili, tatu|Uno, dos, tres||U-no, dos, tres|1–3.",
+          "Nne, tano, sita|Cuatro, cinco, seis||Kwa-tro, sin-ko, seis|4–6.",
+          "Saba, nane, tisa, kumi|Siete, ocho, nueve, diez||Sye-te, o-cho, nwe-ve, dyes|7–10.",
+          "Ishirini / Mia moja|Veinte / Cien||Bein-te / Syen|Namba kubwa."
+        ],
+        time: [
+          "Jumatatu, Jumanne, Jumatano|Lunes, Martes, Miércoles||Lu-nes, Mar-tes, Myer-ko-les|Siku za wiki.",
+          "Alhamisi, Ijumaa, Jumamosi, Jumapili|Jueves, Viernes, Sábado, Domingo||Hwe-ves, Byer-nes, Sa-ba-do, Do-min-go|Wiki.",
+          "Saa ngapi?|¿Qué hora es?||Ke o-ra es?|Saa.",
+          "Leo, kesho, jana|Hoy, mañana, ayer||Oi, ma-nya-na, a-yer|Nyakati."
+        ],
+        A2: ["Bei gani?|¿Cuánto cuesta?||Kwan-to kwes-ta?|Bei.","Choo kiko wapi?|¿Dónde está el baño?||Don-de es-ta el ba-nyo?|Mahali.","Nina njaa|Tengo hambre||Ten-go am-bre|Hali.","Jana nilifanya kazi|Ayer trabajé||A-yer tra-ba-he|Uliopita.","Kesho nitasafiri|Mañana viajaré||Ma-nya-na vya-ha-re|Ujao."],
+        B1: ["Sema polepole|Hable más despacio||A-ble mas des-pa-syo|Kasi.","Ninafanya biashara|Trabajo en negocios||Tra-ba-ho en ne-go-syos|Kazi.","Nahitaji msaada|Necesito ayuda||Ne-se-si-to a-yu-da|Msaada."],
+        B2: ["Kwa maoni yangu|En mi opinión||En mi o-pi-nyon|Hoja.","Tunaweza kujadili|Podemos negociar||Po-de-mos ne-go-syar|Biashara."],
+        C1: ["Tukizingatia hali halisi|Teniendo en cuenta la realidad||Te-nyen-do en kwen-ta la re-a-li-dad|Uchambuzi."],
+        C2: ["Si kila king'aacho ni dhahabu|No es oro todo lo que reluce||No es o-ro to-do lo ke re-lu-se|Methali."]
       },
       fr: {
-        A1: [["Habari / Hujambo","Bonjour","","Bon-zhuu","Salamu."],["Asante sana","Merci beaucoup","","Mer-si bo-ku","Shukrani."],["Tafadhali","S'il vous plaît","","Sil vu ple","Adabu."],["Jina langu ni...","Je m'appelle...","","Zhe ma-pel...","Jina."],["Samahani","Excusez-moi","","Eks-kyu-ze mwa","Radhi."],["Ndiyo / Hapana","Oui / Non","","Wi / Non","Jibu."],["Maji tafadhali","De l'eau s'il vous plaît","","De lo sil vu ple","Ombi."],["Kwaheri","Au revoir","","O re-vwa","Kuaga."]],
-        A2: [["Bei gani hii?","Combien ça coûte ?","","Kom-byen sa kut?","Bei."],["Kituo kiko wapi?","Où est la gare ?","","U e la gar?","Mahali."],["Nina njaa","J'ai faim","","Zhe fam","Hali."],["Ninaenda sokoni","Je vais au marché","","Zhe ve o mar-she","Mwendo."],["Jana nilikuja","Je suis venu hier","","Zhe swi ve-nyu i-yer","Uliopita."],["Kesho nitaondoka","Je partirai demain","","Zhe par-ti-re de-man","Ujao."]],
-        B1: [["Unaweza kusema polepole?","Pouvez-vous parler lentement ?","","Pu-ve vu par-le lant-man?","Kasi."],["Nimefurahi kukufahamu","Enchanté de vous rencontrer","","An-shan-te de vu ran-kon-tre","Kusalimia."],["Ninafanya biashara","Je travaille dans le commerce","","Zhe tra-vai dan le ko-mers","Kazi."],["Sijisikii vizuri","Je ne me sens pas bien","","Zhe ne me san pa byen","Afya."]],
-        B2: [["Kwa mtazamo wangu","À mon avis","","A mon a-vi","Hoja."],["Tunahitaji makubaliano","Nous devons trouver un accord","","Nu de-von tru-ve an a-kor","Biashara."],["Licha ya changamoto","Malgré les difficultés","","Mal-gre le di-fi-kyul-te","Kiunganishi."]],
-        C1: [["Kwa kuzingatia muktadha","Compte tenu du contexte","","Kont te-nyu dyu kon-tekst","Rasmi."],["Kuchambua kwa kina","Analyser en profondeur","","A-na-li-ze an pro-fon-der","Taaluma."]],
-        C2: [["Kidogo kidogo hujaza kibaba","Petit à petit l'oiseau fait son nid","","Pe-ti a pe-ti lwa-zo fe son ni","Methali."],["Kueleza hoja kwa ufasaha","Argumenter avec brio","","Ar-gyu-man-te a-vek bri-o","Ufasaha C2."]]
+        greetings: [
+          "Habari / Mchana mwema|Bonjour||Bon-zhuu|Salamu ya asubuhi na mchana.",
+          "Habari za jioni|Bonsoir||Bon-swaa|Salamu ya jioni.",
+          "Usiku mwema|Bonne nuit||Bon nwi|Kuagana usiku.",
+          "Hujambo? (kirafiki)|Salut, ça va ?||Sa-lyu, sa va?|Kirafiki.",
+          "Mzuri, asante|Ça va bien, merci||Sa va byen, mer-si|Jibu.",
+          "Tafadhali|S'il vous plaît||Sil vu ple|Adabu.",
+          "Asante sana|Merci beaucoup||Mer-si bo-ku|Shukrani.",
+          "Karibu (hakuna shida)|De rien||De ryan|Jibu la merci.",
+          "Samahani|Excusez-moi||Eks-kyu-ze mwa|Kuomba radhi.",
+          "Pole / Samahani sana|Je suis désolé||Zhe swi de-zo-le|Radhi.",
+          "Kwaheri|Au revoir||O re-vwa|Kuaga.",
+          "Tutaonana kesho|À demain||A de-man|Kuagana."
+        ],
+        intro: [
+          "Jina langu ni...|Je m'appelle...||Zhe ma-pel...|Jina.",
+          "Unaitwa nani?|Comment vous appelez-vous ?||Ko-man vu za-ple vu?|Kuuliza jina.",
+          "Nimefurahi kukufahamu|Enchanté||An-shan-te|Kujuana.",
+          "Natoka Tanzania|Je viens de Tanzanie||Zhe vyan de Tanzani|Asili.",
+          "Ninajifunza Kifaransa|J'apprends le français||Zha-pran le fran-se|Somo.",
+          "Unaweza kurudia?|Pouvez-vous répéter ?||Pu-ve vu re-pe-te?|Kurudia."
+        ],
+        numbers: [
+          "Moja, mbili, tatu|Un, deux, trois||An, deu, trwa|1–3.",
+          "Nne, tano, sita|Quatre, cinq, six||Katr, sank, sis|4–6.",
+          "Saba, nane, tisa, kumi|Sept, huit, neuf, dix||Set, wit, nef, dis|7–10.",
+          "Ishirini / Mia moja|Vingt / Cent||Van / San|Namba kubwa."
+        ],
+        time: [
+          "Jumatatu, Jumanne, Jumatano|Lundi, Mardi, Mercredi||Lan-di, Mar-di, Mer-kre-di|Wiki.",
+          "Alhamisi, Ijumaa, Jumamosi, Jumapili|Jeudi, Vendredi, Samedi, Dimanche||Zheu-di, Van-dre-di, Sam-di, Di-mansh|Wiki.",
+          "Saa ngapi?|Quelle heure est-il ?||Kel er e-til?|Muda.",
+          "Leo, kesho, jana|Aujourd'hui, demain, hier||O-zhur-dwi, de-man, i-yer|Nyakati."
+        ],
+        A2: ["Bei gani?|Combien ça coûte ?||Kom-byen sa kut?|Bei.","Kituo kiko wapi?|Où est la gare ?||U e la gar?|Mahali.","Nina njaa|J'ai faim||Zhe fam|Hali.","Jana nilikuja|Je suis venu hier||Zhe swi ve-nyu i-yer|Uliopita.","Kesho nitaondoka|Je partirai demain||Zhe par-ti-re de-man|Ujao."],
+        B1: ["Sema polepole|Parlez plus lentement||Par-le plyu lant-man|Kasi.","Ninafanya biashara|Je travaille dans le commerce||Zhe tra-vai dan le ko-mers|Kazi."],
+        B2: ["Kwa mtazamo wangu|À mon avis||A mon a-vi|Hoja.","Tunahitaji makubaliano|Nous devons trouver un accord||Nu de-von tru-ve an a-kor|Biashara."],
+        C1: ["Kwa kuzingatia muktadha|Compte tenu du contexte||Kont te-nyu dyu kon-tekst|Rasmi."],
+        C2: ["Kidogo kidogo hujaza kibaba|Petit à petit l'oiseau fait son nid||Pe-ti a pe-ti lwa-zo fe son ni|Methali."]
       },
       zh: {
-        A1: [["Habari / Hujambo","你好","Nǐ hǎo","Ni hao","Salamu."],["Asante sana","非常感谢","Fēicháng gǎnxiè","Fei-chang gan-shye","Shukrani."],["Jina langu ni...","我叫...","Wǒ jiào...","Wo jyao...","Jina."],["Samahani","对不起","Duìbuqǐ","Dwei-bu-chi","Radhi."],["Ndiyo / Hapana","是 / 不是","Shì / Bú shì","Shi / Bu shi","Jibu."],["Maji","水","Shuǐ","Shwei","Kinywaji."],["Kwaheri","再见","Zàijiàn","Dzai-jyen","Kuaga."],["Sijui","我不知道","Wǒ bù zhīdào","Wo bu ji-dao","Kutokujua."]],
-        A2: [["Bei gani hii?","这个多少钱？","Zhège duōshao qián?","Je-ge dwo-shao chyen?","Bei."],["Nataka kula","我想吃饭","Wǒ xiǎng chīfàn","Wo shyang chi-fan","Chakula."],["Choo kiko wapi?","洗手间在哪里？","Xǐshǒujiān zài nǎlǐ?","Shi-sho-jyen dzai na-li?","Mahali."],["Ninaenda uwanja wa ndege","我去机场","Wǒ qù jīchǎng","Wo chyu ji-chang","Safari."],["Jana","昨天","Zuótiān","Dzwo-tyen","Muda."],["Kesho","明天","Míngtiān","Ming-tyen","Muda."]],
-        B1: [["Unaweza kusema polepole?","请说慢一点好吗？","Qǐng shuō màn yìdiǎn hǎo ma?","Ching shwo man yi-dyen hao ma?","Kasi."],["Nimefurahi kukufahamu","很高兴认识你","Hěn gāoxìng rènshi nǐ","Hen gao-shing ren-shi ni","Kujuana."],["Ninafanya biashara","我做生意","Wǒ zuò shēngyi","Wo dzwo sheng-yi","Kazi."],["Sijaelewa bado","我还不明白","Wǒ hái bù míngbai","Wo hai bu ming-bai","Maelezo."]],
-        B2: [["Kwa maoni yangu","在我看来","Zài wǒ kànlái","Dzai wo kan-lai","Hoja."],["Punguza bei kidogo","可以便宜一点吗？","Kěyǐ piányi yìdiǎn ma?","Ke-yi pyen-yi yi-dyen ma?","Biashara."],["Ingawa ni ngumu nitajaribu","虽然很难但我会试试","Suīrán hěn nán dàn wǒ huì shìshi","Swei-ran hen nan dan wo hwei shi-shi","Juhudi."]],
-        C1: [["Kwa kuzingatia hali ya sasa","考虑到目前的情况","Kǎolǜ dào mùqián de qíngkuàng","Kao-lyu dao mu-chyen de ching-kwang","Uchambuzi."],["Ushirikiano wetu ni muhimu","我们的合作非常重要","Wǒmen de hézuò fēicháng zhòngyào","Wo-men de he-dzwo fei-chang jong-yao","Ushirika."]],
-        C2: [["Safari ya maili elfu huanza na hatua moja","千里之行始于足下","Qiānlǐ zhī xíng shǐ yú zú xià","Chyen-li ji shing shi yu dzu shya","Methali."],["Mwenye bidii hufanikiwa","世上无难事只怕有心人","Shìshàng wú nánshì zhǐ pà yǒuxīnrén","Shi-shang wu nan-shi ji pa yo-shin-ren","Ufasaha C2."]]
+        greetings: [
+          "Habari / Hujambo|你好|Nǐ hǎo|Ni hao|Salamu ya msingi.",
+          "Habari za asubuhi|早上好|Zǎoshang hǎo|Dzao-shang hao|Asubuhi.",
+          "Habari za mchana|下午好|Xiàwǔ hǎo|Shya-wu hao|Mchana.",
+          "Habari za jioni|晚上好|Wǎnshang hǎo|Wan-shang hao|Jioni.",
+          "Usiku mwema|晚安|Wǎn'ān|Wan-an|Kuagana usiku.",
+          "Hali yako?|你好吗？|Nǐ hǎo ma?|Ni hao ma?|Swali la hali.",
+          "Mzuri sana, asante|我很好，谢谢|Wǒ hěn hǎo, xièxie|Wo hen hao, shye-shye|Jibu.",
+          "Tafadhali|请|Qǐng|Ching|Adabu.",
+          "Asante sana|非常感谢|Fēicháng gǎnxiè|Fei-chang gan-shye|Shukrani.",
+          "Karibu (usijali)|不客气|Bú kèqi|Bu ke-chi|Jibu la xiexie.",
+          "Samahani|对不起|Duìbuqǐ|Dwei-bu-chi|Kuomba radhi.",
+          "Kwaheri|再见|Zàijiàn|Dzai-jyen|Kuagana."
+        ],
+        intro: [
+          "Jina langu ni...|我叫...|Wǒ jiào...|Wo jyao...|Jina.",
+          "Unaitwa nani?|你叫什么名字？|Nǐ jiào shénme míngzi?|Ni jyao shen-me ming-dzi?|Kuuliza jina.",
+          "Nimefurahi kukufahamu|很高兴认识你|Hěn gāoxìng rènshi nǐ|Hen gao-shing ren-shi ni|Kujuana.",
+          "Natoka Tanzania|我来自坦桑尼亚|Wǒ láizì Tǎnsāngníyà|Wo lai-dzi Tan-sang-ni-ya|Asili.",
+          "Ninajifunza Kichina|我在学中文|Wǒ zài xué Zhōngwén|Wo dzai shwe Jong-wen|Somo."
+        ],
+        numbers: [
+          "Moja, mbili, tatu|一，二，三|Yī, Èr, Sān|Yi, Ar, San|1–3.",
+          "Nne, tano, sita|四，五，六|Sì, Wǔ, Liù|Si, Wu, Lyo|4–6.",
+          "Saba, nane, tisa, kumi|七，八，九，十|Qī, Bā, Jiǔ, Shí|Chi, Ba, Jyo, Shi|7–10.",
+          "Mia moja|一百|Yì bǎi|Yi bai|100."
+        ],
+        time: [
+          "Leo, kesho, jana|今天，明天，昨天|Jīntiān, míngtiān, zuótiān|Jin-tyen, ming-tyen, dzwo-tyen|Siku.",
+          "Saa ngapi sasa?|现在几点？|Xiànzài jǐ diǎn?|Syen-dzai ji dyen?|Muda.",
+          "Jumatatu hadi Jumapili|星期一到星期日|Xīngqīyī dào Xīngqīrì|Shing-chi-yi dao Shing-chi-ri|Wiki."
+        ],
+        A2: ["Bei gani hii?|这个多少钱？|Zhège duōshao qián?|Je-ge dwo-shao chyen?|Bei.","Nataka kula|我想吃饭|Wǒ xiǎng chīfàn|Wo shyang chi-fan|Chakula.","Choo kiko wapi?|洗手间在哪里？|Xǐshǒujiān zài nǎlǐ?|Shi-sho-jyen dzai na-li?|Mahali."],
+        B1: ["Sema polepole|请说慢一点|Qǐng shuō màn yìdiǎn|Ching shwo man yi-dyen|Kasi.","Ninafanya biashara|我做生意|Wǒ zuò shēngyi|Wo dzwo sheng-yi|Kazi."],
+        B2: ["Kwa maoni yangu|在我看来|Zài wǒ kànlái|Dzai wo kan-lai|Hoja.","Punguza bei|可以便宜一点吗？|Kěyǐ piányi yìdiǎn ma?|Ke-yi pyen-yi yi-dyen ma?|Biashara."],
+        C1: ["Kwa kuzingatia hali ya sasa|考虑到目前的情况|Kǎolǜ dào mùqián de qíngkuàng|Kao-lyu dao mu-chyen de ching-kwang|Uchambuzi."],
+        C2: ["Safari ya maili elfu huanza na hatua moja|千里之行始于足下|Qiānlǐ zhī xíng shǐ yú zú xià|Chyen-li ji shing shi yu dzu shya|Methali."]
       },
       ko: {
-        A1: [["Habari / Hujambo","안녕하세요","Annyeonghaseyo","An-nyong-ha-se-yo","Salamu."],["Asante sana","감사합니다","Gamsahamnida","Gam-sa-ham-ni-da","Shukrani."],["Jina langu ni...","제 이름은 ...입니다","Je ireumeun ...imnida","Je i-ru-mun ...im-ni-da","Jina."],["Samahani","죄송합니다","Joesonghamnida","Jwe-song-ham-ni-da","Radhi."],["Ndiyo / Hapana","네 / 아니요","Ne / Aniyo","Ne / A-ni-yo","Jibu."],["Maji","물","Mul","Mul","Kinywaji."],["Kwaheri","안녕히 가세요","Annyeonghi gaseyo","An-nyong-hi ga-se-yo","Kuaga."],["Sijui","몰라요","Mollayo","Mol-la-yo","Kutokujua."]],
-        A2: [["Bei gani hii?","이거 얼마예요?","Igeo eolmayeyo?","I-go ol-ma-ye-yo?","Bei."],["Nataka kula","밥 먹고 싶어요","Bap meokgo sipeoyo","Bap mok-go shi-po-yo","Chakula."],["Choo kiko wapi?","화장실이 어디예요?","Hwajangsiri eodiyeyo?","Hwa-jang-shi-ri o-di-ye-yo?","Mahali."],["Ninaenda nyumbani","지금 집에 가요","Jigeum jibe gayo","Ji-gum ji-be ga-yo","Safari."],["Jana","어제","Eoje","O-je","Muda."],["Kesho","내일","Naeil","Ne-il","Muda."]],
-        B1: [["Unaweza kusema polepole?","천천히 말해 주세요","Cheoncheonhi malhae juseyo","Chon-chon-hi mal-he ju-se-yo","Kasi."],["Nimefurahi kukutana nawe","만나서 반갑습니다","Mannaseo bangapseumnida","Man-na-so ban-gap-sum-ni-da","Kujuana."],["Ninafanya biashara","저는 사업해요","Jeoneun saeophaeyo","Jo-nun sa-op-he-yo","Kazi."],["Sawa hakuna shida","괜찮아요","Gwaenchanayo","Gwen-cha-na-yo","Maelezo."]],
-        B2: [["Kwa maoni yangu","제 생각에는","Je saenggageneun","Je seng-ga-ge-nun","Hoja."],["Punguza bei tafadhali","조금 깎아 주세요","Jogeum kkakka juseyo","Jo-gum ka-ka ju-se-yo","Biashara."],["Licha ya ugumu tutaweza","어렵지만 해낼 수 있어요","Eoryeopjiman haenael su isseoyo","O-ryop-ji-man he-nel su i-so-yo","Juhudi."]],
-        C1: [["Tukizingatia hali ya sasa","현재 상황을 고려하면","Hyeonjae sanghwangeul goryeohamyeon","Hyon-je sang-hwang-ul go-ryo-ha-myon","Uchambuzi."],["Ni muhimu kuelewana vyema","서로 깊이 이해하는 것이 중요해요","Seoro gipi ihaehaneun geosi jungyohaeyo","So-ro gi-pi i-he-ha-nun go-shi jung-yo-he-yo","Ushirika."]],
-        C2: [["Hata milima ni vumbi ikikusanywa","티끌 모아 태산","Tikkeul moa taesan","Ti-kul mo-a te-san","Methali."],["Mwanzo mgumu ni nusu ya kazi","시작이 반이다","Sijagi banida","Shi-ja-gi ba-ni-da","Ufasaha C2."]]
+        greetings: [
+          "Habari / Hujambo|안녕하세요|Annyeonghaseyo|An-nyong-ha-se-yo|Salamu ya heshima.",
+          "Habari za asubuhi|좋은 아침이에요|Joeun achimieyo|Jo-un a-chi-mi-e-yo|Asubuhi.",
+          "Hali yako?|잘 지냈어요?|Jal jinaesseoyo?|Jal ji-ne-so-yo?|Swali la hali.",
+          "Mzuri, asante|잘 지냈어요, 감사합니다|Jal jinaesseoyo, gamsahamnida|Jal ji-ne-so-yo, gam-sa-ham-ni-da|Jibu.",
+          "Usiku mwema|잘 자요|Jal jayo|Jal ja-yo|Kuagana usiku.",
+          "Asante sana|감사합니다|Gamsahamnida|Gam-sa-ham-ni-da|Shukrani.",
+          "Karibu (hakuna shida)|천만에요|Cheonmaneyo|Chon-ma-ne-yo|Jibu la shukrani.",
+          "Tafadhali|제발 / 부탁해요|Jebal / Butakhaeyo|Je-bal / Bu-tak-he-yo|Kuomba.",
+          "Samahani|죄송합니다|Joesonghamnida|Jwe-song-ham-ni-da|Kuomba radhi.",
+          "Samahani (kupita/kuuliza)|실례합니다|Sillyehamnida|Shil-ye-ham-ni-da|Kuvutia usikivu.",
+          "Karibu dukani/nyumbani|어서 오세요|Eoseo oseyo|O-so o-se-yo|Ukaribisho.",
+          "Kwaheri|안녕히 가세요|Annyeonghi gaseyo|An-nyong-hi ga-se-yo|Kuagana."
+        ],
+        intro: [
+          "Jina langu ni...|제 이름은 ...입니다|Je ireumeun ...imnida|Je i-ru-mun ...im-ni-da|Jina.",
+          "Unaitwa nani?|이름이 뭐예요?|Ireumi mwoyeyo?|I-ru-mi mwo-ye-yo?|Kuuliza jina.",
+          "Nimefurahi kukutana nawe|만나서 반갑습니다|Mannaseo bangapseumnida|Man-na-so ban-gap-sum-ni-da|Kujuana.",
+          "Natoka Tanzania|탄자니아에서 왔어요|Tanjaniaeseo wasseoyo|Tan-ja-ni-a-e-so wa-so-yo|Asili.",
+          "Ninajifunza Kikorea|한국어를 배우고 있어요|Hangugeoreul baeugo isseoyo|Han-gu-go-rul be-u-go i-so-yo|Somo."
+        ],
+        numbers: [
+          "Moja, mbili, tatu|하나, 둘, 셋|Hana, Dul, Set|Ha-na, Dul, Set|1–3.",
+          "Nne, tano, sita|넷, 다섯, 여섯|Net, Daseot, Yeoseot|Net, Da-sot, Yo-sot|4–6.",
+          "Saba, nane, tisa, kumi|일곱, 여덟, 아홉, 열|Ilgop, Yeodeol, Ahop, Yeol|Il-gop, Yo-dol, A-hop, Yol|7–10.",
+          "Mia moja|백|Baek|Bek|100."
+        ],
+        time: [
+          "Leo, kesho, jana|오늘, 내일, 어제|Oneul, Naeil, Eoje|O-nul, Ne-il, O-je|Siku.",
+          "Saa ngapi?|지금 몇 시예요?|Jigeum myeot siyeyo?|Ji-gum myot si-ye-yo?|Muda."
+        ],
+        A2: ["Bei gani hii?|이거 얼마예요?|Igeo eolmayeyo?|I-go ol-ma-ye-yo?|Bei.","Nataka kula|밥 먹고 싶어요|Bap meokgo sipeoyo|Bap mok-go shi-po-yo|Chakula.","Choo kiko wapi?|화장실 어디예요?|Hwajangsil eodiyeyo?|Hwa-jang-shil o-di-ye-yo?|Mahali."],
+        B1: ["Sema polepole|천천히 말해 주세요|Cheoncheonhi malhae juseyo|Chon-chon-hi mal-he ju-se-yo|Kasi.","Ninafanya biashara|저는 사업해요|Jeoneun saeophaeyo|Jo-nun sa-op-he-yo|Kazi."],
+        B2: ["Kwa maoni yangu|제 생각에는|Je saenggageneun|Je seng-ga-ge-nun|Hoja.","Punguza bei|조금 깎아 주세요|Jogeum kkakka juseyo|Jo-gum ka-ka ju-se-yo|Biashara."],
+        C1: ["Tukizingatia hali ya sasa|현재 상황을 고려하면|Hyeonjae sanghwangeul goryeohamyeon|Hyon-je sang-hwang-ul go-ryo-ha-myon|Uchambuzi."],
+        C2: ["Hata milima ni vumbi ikikusanywa|티끌 모아 태산|Tikkeul moa taesan|Ti-kul mo-a te-san|Methali."]
       }
     };
+
+    function parsePack(arr) {
+      return (arr || []).map((s) => {
+        const [sw, target, roman, pron, tip] = s.split("|");
+        return { sw, target, roman: roman || "", pron: pron || "", tip: tip || "" };
+      });
+    }
 
     // --- State ---
     let currentLang = localStorage.getItem("jl_lang") || "en";
     let currentLevelId = localStorage.getItem("jl_lvl") || "A1";
     let currentNav = "course";
-    let activeSubIdx = null; // 0..179
+    let activeSubIdx = null;
     let subViewMode = "overview"; // "overview" | "lesson" | "practice" | "assessment" | "speaking"
-    let activeModuleIdx = 0;
-    let activeLessonIdx = 0;
+    let activeModuleIdx = 0, activeLessonIdx = 0;
 
     let xp = Number(localStorage.getItem("jl_xp") || "0");
     let streak = Number(localStorage.getItem("jl_streak") || "1");
-    let progress = JSON.parse(localStorage.getItem("jl_course_prog") || "{}"); // { langId: { "0": { lessons: [keys], assess: bool, speak: bool } } }
+    let blitzBest = Number(localStorage.getItem("jl_blitz_best") || "0");
+    let progress = JSON.parse(localStorage.getItem("jl_course_prog") || "{}");
     let reminderOn = JSON.parse(localStorage.getItem("jl_notif_on") ?? "true");
     let reminderHour = Number(localStorage.getItem("jl_notif_hour") || "19");
     let cachedVoices = [];
@@ -303,10 +517,14 @@
     }
     localStorage.setItem("jl_last_day", todayStr);
 
-    // Sub-views temporary state
+    // Practice & Games State
+    let gameMode = "dictation"; // "dictation" | "match" | "blitz" | "scramble"
     let assessQIdx = 0, assessCorrect = 0, assessAnswered = false, assessOpts = [];
     let speakStep = 0, isListening = false, speakTranscript = "";
+    let dictItem = null, dictRevealed = false, dictFeedback = "";
     let matchPairs = [], matchLeftSel = null, matchDone = new Set();
+    let scramItem = null, scramBank = [], scramPicked = [];
+    let blitzRunning = false, blitzTime = 45, blitzScore = 0, blitzTimer = null, blitzQ = null, blitzOpts = [];
 
     function getNativePlugin() {
       return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.JifunzeNative ? window.Capacitor.Plugins.JifunzeNative : null;
@@ -339,44 +557,66 @@
       return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
-    // --- 180 Sub-level Hierarchy Generator (Variable Lessons!) ---
+    function getAllItemsForLang(langId) {
+      const p = PACKS[langId];
+      const all = [];
+      Object.values(p).forEach((arr) => all.push(...parsePack(arr)));
+      PIC_BASE.forEach((pic, i) => {
+        const t = PIC_TRANS[langId][i];
+        all.push({ sw: pic[3], target: t[0], roman: t[1], pron: t[2], tip: "Msamiati wa picha." });
+      });
+      return all;
+    }
+
+    // Thematic Sublevel Builder (A1.01 has ALL greetings & politeness!)
     function getSublevelSpec(langId, globalIdx) {
       const lvlIdx = Math.floor(globalIdx / 30);
-      const subNum = (globalIdx % 30) + 1; // 1..30
+      const subNum = (globalIdx % 30) + 1;
       const level = LEVELS[lvlIdx];
       const code = `${level.id}.${String(subNum).padStart(2, "0")}`;
       const theme = TOPIC_NAMES[subNum - 1];
+      const p = PACKS[langId];
 
-      // Variable modules & lesson counts (NOT fixed: easier = fewer lessons, harder/milestones = more!)
-      const modCount = (lvlIdx >= 2 || subNum % 10 === 0) ? 3 : 2;
-      const bankPool = BANK[langId][level.id] || BANK[langId].A1;
-      const picPool = PIC_BASE.map((p, i) => [p[3], PIC_TRANS[langId][i][0], PIC_TRANS[langId][i][1], PIC_TRANS[langId][i][2], "Msamiati wa msingi wa picha."]);
-      const fullPool = [...bankPool, ...picPool];
-
-      const modules = [];
-      let totalLessons = 0;
-      let cursor = (globalIdx * 3) % fullPool.length;
-
-      for (let m = 0; m < modCount; m++) {
-        // Variable lessons per module: 2 to 4 lessons depending on level & sub-level
-        const lCount = Math.min(4, 2 + ((lvlIdx + m + (subNum % 3)) % 3));
-        const lessons = [];
-        for (let l = 0; l < lCount; l++) {
-          const item1 = fullPool[(cursor++) % fullPool.length];
-          const item2 = fullPool[(cursor++) % fullPool.length];
-          lessons.push({
-            id: `M${m + 1}L${l + 1}`,
-            title: `Lesson ${l + 1}`,
-            items: [
-              { sw: item1[0], target: item1[1], roman: item1[2], pron: item1[3], tip: item1[4] },
-              { sw: item2[0], target: item2[1], roman: item2[2], pron: item2[3], tip: item2[4] }
-            ]
-          });
-          totalLessons++;
+      let pool = [];
+      if (level.id === "A1") {
+        if (subNum === 1) pool = parsePack(p.greetings);
+        else if (subNum === 2) pool = parsePack(p.intro);
+        else if (subNum === 3) pool = parsePack(p.numbers);
+        else if (subNum === 4) pool = parsePack(p.time);
+        else {
+          const base = [...parsePack(p.greetings), ...parsePack(p.intro), ...parsePack(p.numbers), ...parsePack(p.time), ...PIC_BASE.map((x, i) => ({ sw: x[3], target: PIC_TRANS[langId][i][0], roman: PIC_TRANS[langId][i][1], pron: PIC_TRANS[langId][i][2], tip: "Msamiati wa " + theme }))];
+          const off = (subNum * 4) % base.length;
+          pool = [...base.slice(off), ...base.slice(0, off)].slice(0, 8);
         }
-        modules.push({ id: `M${m + 1}`, name: `Module ${m + 1}`, lessons });
+      } else {
+        const lvlPool = parsePack(p[level.id]);
+        const extra = parsePack(p.A2 || p.greetings);
+        const combined = [...lvlPool, ...extra];
+        const off = (subNum * 2) % combined.length;
+        pool = [...combined.slice(off), ...combined.slice(0, off)].slice(0, Math.min(10, combined.length));
       }
-      return { globalIdx, code, theme, level, subNum, modules, totalLessons };
+
+      // Build Modules dynamically (variable lessons based on content depth!)
+      const modules = [];
+      const perMod = pool.length >= 9 ? 3 : 2;
+      let idx = 0, mNum = 1;
+      while (idx < pool.length && mNum <= 3) {
+        const slice = pool.slice(idx, idx + (mNum === 3 ? pool.length : Math.ceil(pool.length / (pool.length >= 10 ? 3 : 2))));
+        const lessons = [];
+        for (let i = 0; i < slice.length; i += 2) {
+          lessons.push({
+            id: `M${mNum}L${lessons.length + 1}`,
+            title: `Lesson ${lessons.length + 1}`,
+            items: slice.slice(i, i + 2)
+          });
+        }
+        modules.push({ id: `M${mNum}`, name: `Sehemu ya ${mNum}`, lessons });
+        idx += slice.length;
+        mNum++;
+      }
+
+      const totalLessons = modules.reduce((acc, m) => acc + m.lessons.length, 0);
+      return { globalIdx, code, theme, level, subNum, modules, totalLessons, pool };
     }
 
     function getSubProgress(langId, globalIdx) {
@@ -404,11 +644,7 @@
       return c;
     }
 
-    function addXP(pts) {
-      xp += pts;
-      localStorage.setItem("jl_xp", String(xp));
-      updateTopStats();
-    }
+    function addXP(pts) { xp += pts; localStorage.setItem("jl_xp", String(xp)); updateTopStats(); }
 
     function updateTopStats() {
       document.getElementById("courseProgressPill").textContent = `${getCompletedCount(currentLang)}/180`;
@@ -424,9 +660,9 @@
         btn.className = "lang-pill" + (l.id === currentLang ? " active" : "");
         btn.innerHTML = `<span>${l.flag}</span><span>${l.name}</span>`;
         btn.addEventListener("click", () => {
-          currentLang = l.id;
-          localStorage.setItem("jl_lang", currentLang);
-          activeSubIdx = null; subViewMode = "overview"; matchPairs = [];
+          stopBlitz();
+          currentLang = l.id; localStorage.setItem("jl_lang", currentLang);
+          activeSubIdx = null; subViewMode = "overview"; dictItem = null; matchPairs = []; scramItem = null;
           renderLangStrip(); renderMain();
         });
         strip.appendChild(btn);
@@ -442,7 +678,7 @@
         if (activeSubIdx !== null) renderSublevelRouter(main);
         else renderCourseMap(main);
       } else if (currentNav === "pics") renderPictures(main);
-      else if (currentNav === "games") renderMatchGame(main);
+      else if (currentNav === "games") renderGamesHub(main);
       else if (currentNav === "dict") renderDictionary(main);
       else if (currentNav === "settings") renderSettings(main);
     }
@@ -457,9 +693,9 @@
       banner.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span style="font-weight:800;font-size:0.95rem;">${langObj.flag} ${langObj.course}</span>
-          <span style="font-size:0.78rem;color:#6ee7b7;font-weight:800;">${doneTotal}/180 Sub-Levels (${pct}%)</span>
+          <span style="font-size:0.78rem;color:#6ee7b7;font-weight:800;">${doneTotal}/180 (${pct}%)</span>
         </div>
-        <div style="font-size:0.76rem;color:var(--text-muted);margin-top:4px;">Kamilisha Lessons + Assessment + Speaking kufungua ngazi inayofuata.</div>
+        <div style="font-size:0.76rem;color:var(--text-muted);margin-top:4px;">Kamilisha masomo yote + mitihani miwili kufungua ngazi inayofuata.</div>
         <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
       `;
       main.appendChild(banner);
@@ -495,19 +731,13 @@
         const spec = getSublevelSpec(currentLang, gIdx);
         const passed = isSubPassed(currentLang, gIdx);
         const unlocked = isSubUnlocked(currentLang, gIdx);
-        const isCurrent = unlocked && !passed;
-
         const tile = document.createElement("div");
-        tile.className = "sub-tile " + (passed ? "completed" : isCurrent ? "current" : unlocked ? "unlocked" : "locked");
-        tile.innerHTML = `
-          <div class="sub-code">${spec.code}</div>
-          <div class="sub-name">${escapeHtml(spec.theme)}</div>
-          <div style="font-size:0.74rem;margin-top:2px;">${passed ? "✅" : unlocked ? "🔓" : "🔒"}</div>
-        `;
+        tile.className = "sub-tile " + (passed ? "completed" : unlocked ? "current" : "locked");
+        tile.innerHTML = `<div class="sub-code">${spec.code}</div><div class="sub-name">${escapeHtml(spec.theme)}</div><div style="font-size:0.74rem;margin-top:2px;">${passed ? "✅" : unlocked ? "🔓" : "🔒"}</div>`;
         tile.addEventListener("click", () => {
           if (!unlocked) {
             const prevSpec = getSublevelSpec(currentLang, gIdx - 1);
-            alert(`Funga bado! Kamilisha ${prevSpec.code} (Lessons + Assessment + Speaking) kufungua ${spec.code}.`);
+            alert(`Ngazi imefungwa! Kamilisha ${prevSpec.code} kwanza ili kufungua ${spec.code}.`);
             return;
           }
           activeSubIdx = gIdx; subViewMode = "overview"; renderMain();
@@ -527,65 +757,51 @@
     }
 
     function renderSubOverview(main, spec) {
-      const langObj = LANGUAGES.find((l) => l.id === currentLang);
       const p = getSubProgress(currentLang, spec.globalIdx);
       const lessonsOk = p.lessons.length >= spec.totalLessons;
       const allPassed = lessonsOk && p.assess && p.speak;
 
       const top = document.createElement("div");
       top.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
-      top.innerHTML = `<button class="btn-sm" id="backMapBtn">← Ramani (180)</button><span style="font-weight:800;font-size:0.9rem;">${spec.code} • ${escapeHtml(spec.theme)}</span>`;
+      top.innerHTML = `<button class="btn-sm" id="backMapBtn">← Ramani</button><span style="font-weight:800;font-size:0.9rem;">${spec.code} • ${escapeHtml(spec.theme)}</span>`;
       top.querySelector("#backMapBtn").addEventListener("click", () => { activeSubIdx = null; renderMain(); });
       main.appendChild(top);
 
-      // Gate Status Checklist (Exact match to user's spec!)
+      // Clean Progress Checklist (NO raw monospace tree box!)
       const gate = document.createElement("div");
       gate.className = "gate-card";
       gate.innerHTML = `
-        <div style="font-weight:800;font-size:0.86rem;color:var(--accent-3);">📋 Masharti ya Kufungua Ngazi Inayofuata</div>
-        <div class="gate-row ${lessonsOk ? "pass" : ""}"><span>Lessons completed</span><b>${p.lessons.length}/${spec.totalLessons} ${lessonsOk ? "✅" : ""}</b></div>
-        <div class="gate-row ${p.assess ? "pass" : ""}"><span>Assessment passed</span><b>${p.assess ? "Passed ✅" : "Bado"}</b></div>
-        <div class="gate-row ${p.speak ? "pass" : ""}"><span>Speaking assessment passed</span><b>${p.speak ? "Passed ✅" : "Bado"}</b></div>
-        ${allPassed ? `<div style="color:#6ee7b7;font-size:0.82rem;font-weight:800;text-align:center;padding-top:4px;">🎉 Ngazi inayofuata imeshafunguliwa!</div>` : ""}
+        <div style="font-weight:800;font-size:0.86rem;color:var(--accent-3);">🎯 Hatua za Kukamilisha ${spec.code}</div>
+        <div class="gate-row ${lessonsOk ? "pass" : ""}"><span>Masomo (Lessons)</span><b>${p.lessons.length}/${spec.totalLessons} ${lessonsOk ? "✅" : ""}</b></div>
+        <div class="gate-row ${p.assess ? "pass" : ""}"><span>Mtihani wa Kuandika</span><b>${p.assess ? "Umefaulu ✅" : "Bado"}</b></div>
+        <div class="gate-row ${p.speak ? "pass" : ""}"><span>Mtihani wa Kutamka</span><b>${p.speak ? "Umefaulu ✅" : "Bado"}</b></div>
+        ${allPassed ? `<div style="color:#6ee7b7;font-size:0.82rem;font-weight:800;text-align:center;padding-top:4px;">🎉 Ngazi inayofuata imefunguliwa!</div>` : ""}
       `;
       main.appendChild(gate);
 
-      // Hierarchy Tree Preview
-      const tree = document.createElement("div");
-      tree.className = "tree-box";
-      let tStr = `${langObj.course} > ${spec.level.name} > ${spec.code}\n`;
-      spec.modules.forEach((m) => {
-        tStr += `├── ${m.name} (${m.lessons.length} lessons)\n`;
-      });
-      tStr += `├── Practice\n└── Assessment + Speaking Assessment`;
-      tree.textContent = tStr;
-      main.appendChild(tree);
-
-      // Modules & Variable Lessons
       spec.modules.forEach((m, mIdx) => {
         const mb = document.createElement("div");
         mb.className = "module-box";
-        mb.innerHTML = `<div class="module-head"><span>${m.name}</span><span>${m.lessons.length} Lessons</span></div>`;
+        mb.innerHTML = `<div class="module-head"><span>${m.name}</span><span>${m.lessons.length} Masomo</span></div>`;
         m.lessons.forEach((l, lIdx) => {
           const isDone = p.lessons.includes(l.id);
           const lb = document.createElement("button");
           lb.className = "lesson-btn" + (isDone ? " done" : "");
-          lb.innerHTML = `<span><b>${l.title}:</b> ${escapeHtml(l.items[0].sw)}</span><span>${isDone ? "✅" : "▶"}</span>`;
+          lb.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>${l.title}:</b> ${escapeHtml(l.items.map((x) => x.sw).join(" • "))}</span><span>${isDone ? "✅" : "▶"}</span>`;
           lb.addEventListener("click", () => { activeModuleIdx = mIdx; activeLessonIdx = lIdx; subViewMode = "lesson"; renderMain(); });
           mb.appendChild(lb);
         });
         main.appendChild(mb);
       });
 
-      // Practice, Written Assessment, Speaking Assessment Buttons
       const acts = document.createElement("div");
       acts.className = "action-row-grid";
       acts.innerHTML = `
-        <button class="stage-btn highlight" id="goPractice">🔁 Practice</button>
-        <button class="stage-btn ${p.assess ? "pass" : ""}" id="goAssess">📝 Assessment ${p.assess ? "✅" : ""}</button>
-        <button class="stage-btn ${p.speak ? "pass" : ""}" id="goSpeak">🎙️ Speaking ${p.speak ? "✅" : ""}</button>
+        <button class="stage-btn highlight" id="goPractice">🎧 Mazoezi</button>
+        <button class="stage-btn ${p.assess ? "pass" : ""}" id="goAssess">📝 Mtihani ${p.assess ? "✅" : ""}</button>
+        <button class="stage-btn ${p.speak ? "pass" : ""}" id="goSpeak">🎙️ Tamka ${p.speak ? "✅" : ""}</button>
       `;
-      acts.querySelector("#goPractice").addEventListener("click", () => { subViewMode = "practice"; renderMain(); });
+      acts.querySelector("#goPractice").addEventListener("click", () => { dictItem = null; subViewMode = "practice"; renderMain(); });
       acts.querySelector("#goAssess").addEventListener("click", () => { assessQIdx = 0; assessCorrect = 0; assessAnswered = false; assessOpts = []; subViewMode = "assessment"; renderMain(); });
       acts.querySelector("#goSpeak").addEventListener("click", () => { speakStep = 0; speakTranscript = ""; subViewMode = "speaking"; renderMain(); });
       main.appendChild(acts);
@@ -624,47 +840,94 @@
 
       const doneBtn = document.createElement("button");
       doneBtn.className = "cta-full";
-      doneBtn.textContent = isDone ? "✅ Lesson Imekamilika (Rudi)" : "✅ Kamilisha Lesson (+10 XP)";
+      doneBtn.textContent = isDone ? "✅ Imekamilika (Rudi)" : "✅ Kamilisha Somo (+10 XP)";
       doneBtn.addEventListener("click", () => {
-        if (!isDone) {
-          p.lessons.push(les.id);
-          saveProgress();
-          addXP(10);
-        }
-        subViewMode = "overview";
-        renderMain();
+        if (!isDone) { p.lessons.push(les.id); saveProgress(); addXP(10); }
+        subViewMode = "overview"; renderMain();
       });
       main.appendChild(doneBtn);
     }
 
     function renderSubPractice(main, spec) {
-      const items = spec.modules.flatMap((m) => m.lessons.flatMap((l) => l.items));
       const top = document.createElement("div");
       top.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
-      top.innerHTML = `<button class="btn-sm" id="backSubBtn">← ${spec.code}</button><span style="font-weight:800;">🔁 Practice (${spec.code})</span>`;
+      top.innerHTML = `<button class="btn-sm" id="backSubBtn">← ${spec.code}</button><span style="font-weight:800;">🎧 Mazoezi ya ${spec.code}</span>`;
       top.querySelector("#backSubBtn").addEventListener("click", () => { subViewMode = "overview"; renderMain(); });
       main.appendChild(top);
+      renderDictationCard(main, spec.pool);
+    }
 
-      items.forEach((w) => {
-        const c = document.createElement("div");
-        c.className = "word-card";
-        c.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div><div style="font-weight:800;">${escapeHtml(w.target)}</div><div style="font-size:0.78rem;color:#6ee7b7;">${escapeHtml(w.sw)}</div></div>
-            <button class="btn-sm primary">🔊</button>
-          </div>
-        `;
-        c.querySelector("button").addEventListener("click", () => speakText(w.target, currentLang, false));
-        main.appendChild(c);
+    function normalizeAnswer(s) {
+      return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\u4e00-\u9fff\uac00-\ud7af]/g, "");
+    }
+
+    // --- Hidden Word Listening Dictation ("Sikiliza & Andika") ---
+    function renderDictationCard(main, customPool = null) {
+      const pool = customPool || getAllItemsForLang(currentLang);
+      if (!dictItem || dictItem.langCheck !== currentLang + (customPool ? ":sub" : ":all")) {
+        dictItem = { ...pool[Math.floor(Math.random() * pool.length)], langCheck: currentLang + (customPool ? ":sub" : ":all") };
+        dictRevealed = false;
+        dictFeedback = "";
+      }
+
+      const langObj = LANGUAGES.find((l) => l.id === currentLang);
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div style="font-size:0.76rem;color:var(--accent-3);font-weight:800;margin-bottom:4px;">🎧 SIKILIZA NENO LILILOFICHWA KISHA ULIANDIKE (${langObj.flag})</div>
+        <div style="font-size:0.84rem;color:#6ee7b7;margin-bottom:8px;">Maana: "${escapeHtml(dictItem.sw)}"</div>
+        <div class="hidden-word-box ${dictRevealed ? "revealed" : ""}" id="dictListenBox">
+          <div style="font-size:1.6rem;">${dictRevealed ? escapeHtml(dictItem.target) : "🔒 ? ? ? ?"}</div>
+          ${dictRevealed && dictItem.roman ? `<div style="color:#93c5fd;font-size:0.84rem;margin-top:4px;">${escapeHtml(dictItem.roman)}</div>` : ""}
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;">Bonyeza hapa kusikiliza sauti 🔊</div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-bottom:10px;">
+          <button class="btn-sm primary" id="dictFastBtn">🔊 Sikiliza</button>
+          <button class="btn-sm" id="dictSlowBtn">🐢 Polepole</button>
+          <button class="btn-sm" id="dictHintBtn">💡 Dokezo</button>
+        </div>
+        <input type="text" class="text-input" id="dictInput" placeholder="${(currentLang === "zh" || currentLang === "ko") ? "Andika matamshi (mfano: " + dictItem.roman.split(" ")[0] + ")..." : "Andika neno ulilosikia..."}" />
+        <div id="dictFb" style="font-size:0.85rem;font-weight:700;margin-bottom:6px;">${dictFeedback}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="cta-full" id="dictCheckBtn">✅ Hakiki</button>
+          <button class="cta-full" id="dictNextBtn" style="background:var(--bg-soft);color:#fff;border:1px solid var(--border);">Neno Lingine →</button>
+        </div>
+      `;
+
+      const inp = card.querySelector("#dictInput");
+      card.querySelector("#dictListenBox").addEventListener("click", () => speakText(dictItem.target, currentLang, false));
+      card.querySelector("#dictFastBtn").addEventListener("click", () => speakText(dictItem.target, currentLang, false));
+      card.querySelector("#dictSlowBtn").addEventListener("click", () => speakText(dictItem.target, currentLang, true));
+      card.querySelector("#dictHintBtn").addEventListener("click", () => {
+        const expected = (dictItem.roman || dictItem.target).trim();
+        inp.value = expected.slice(0, Math.max(2, Math.ceil(expected.length / 3)));
+        inp.focus();
       });
+
+      card.querySelector("#dictCheckBtn").addEventListener("click", () => {
+        const userAns = normalizeAnswer(inp.value);
+        const valid1 = normalizeAnswer(dictItem.target);
+        const valid2 = normalizeAnswer(dictItem.roman);
+        dictRevealed = true;
+        if (userAns && (userAns === valid1 || (valid2 && userAns === valid2))) {
+          dictFeedback = `<span style="color:#6ee7b7;">🎉 Hongera! Umeandika sawa kabisa! (+20 XP)</span>`;
+          addXP(20);
+        } else {
+          dictFeedback = `<span style="color:#fca5a5;">❌ Jibu sahihi ni: <b>${escapeHtml(dictItem.target)}</b> ${dictItem.roman ? "(" + escapeHtml(dictItem.roman) + ")" : ""}</span>`;
+        }
+        renderMain();
+      });
+
+      card.querySelector("#dictNextBtn").addEventListener("click", () => { dictItem = null; renderMain(); });
+      main.appendChild(card);
     }
 
     function renderWrittenAssessment(main, spec) {
-      const items = spec.modules.flatMap((m) => m.lessons.flatMap((l) => l.items));
-      const qCount = Math.min(4, items.length);
+      const items = spec.pool;
+      const qCount = Math.min(5, items.length);
       const top = document.createElement("div");
       top.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
-      top.innerHTML = `<button class="btn-sm" id="backSubBtn">← ${spec.code}</button><span style="font-weight:800;">📝 Assessment (${Math.min(assessQIdx + 1, qCount)}/${qCount})</span>`;
+      top.innerHTML = `<button class="btn-sm" id="backSubBtn">← ${spec.code}</button><span style="font-weight:800;">📝 Mtihani (${Math.min(assessQIdx + 1, qCount)}/${qCount})</span>`;
       top.querySelector("#backSubBtn").addEventListener("click", () => { subViewMode = "overview"; renderMain(); });
       main.appendChild(top);
 
@@ -673,12 +936,11 @@
         const p = getSubProgress(currentLang, spec.globalIdx);
         if (passed && !p.assess) { p.assess = true; saveProgress(); addXP(25); }
         const res = document.createElement("div");
-        res.className = "card";
-        res.style.textAlign = "center";
+        res.className = "card"; res.style.textAlign = "center";
         res.innerHTML = `
           <div style="font-size:2.4rem;">${passed ? "🏆" : "🔁"}</div>
-          <div style="font-weight:800;font-size:1.15rem;margin:8px 0;">Umepata ${assessCorrect} / ${qCount}</div>
-          <p style="font-size:0.86rem;color:var(--text-muted);">${passed ? "Hongera! Umefaulu Assessment ya " + spec.code : "Jaribu tena upate angalau " + Math.ceil(qCount * 0.7) + " ili ufaulu."}</p>
+          <div style="font-weight:800;font-size:1.15rem;margin:8px 0;">Alama: ${assessCorrect} / ${qCount}</div>
+          <p style="font-size:0.86rem;color:var(--text-muted);">${passed ? "Umefaulu Mtihani wa " + spec.code + "!" : "Pata angalau " + Math.ceil(qCount * 0.7) + " kufaulu."}</p>
           <button class="cta-full" id="finishAssessBtn">${passed ? "Endelea →" : "Jaribu Tena"}</button>
         `;
         res.querySelector("#finishAssessBtn").addEventListener("click", () => {
@@ -699,8 +961,8 @@
       const card = document.createElement("div");
       card.className = "card";
       card.innerHTML = `
-        <div style="font-size:0.76rem;color:var(--accent-2);font-weight:800;margin-bottom:6px;">TAFSIRI SAHIHI NI IPI?</div>
-        <div style="font-size:1.25rem;font-weight:800;margin-bottom:14px;">"${escapeHtml(targetItem.sw)}"</div>
+        <div style="font-size:0.76rem;color:var(--accent-2);font-weight:800;margin-bottom:6px;">CHAGUA TAFSIRI SAHIHI:</div>
+        <div style="font-size:1.2rem;font-weight:800;margin-bottom:14px;">"${escapeHtml(targetItem.sw)}"</div>
         <div id="aOpts"></div>
         <div id="aFb" style="font-size:0.86rem;font-weight:700;margin-top:6px;"></div>
         <button class="cta-full" id="aNext" style="display:none;">Inayofuata →</button>
@@ -725,7 +987,7 @@
     }
 
     function renderSpeakingAssessment(main, spec) {
-      const items = spec.modules.flatMap((m) => m.lessons.flatMap((l) => l.items));
+      const items = spec.pool;
       const langObj = LANGUAGES.find((l) => l.id === currentLang);
       const count = 2;
 
@@ -738,16 +1000,14 @@
       if (speakStep >= count) {
         const p = getSubProgress(currentLang, spec.globalIdx);
         if (!p.speak) { p.speak = true; saveProgress(); addXP(30); }
-        const justUnlockedNext = isSubPassed(currentLang, spec.globalIdx) && spec.globalIdx < 179;
-        const nextSpec = justUnlockedNext ? getSublevelSpec(currentLang, spec.globalIdx + 1) : null;
+        const nextSpec = isSubPassed(currentLang, spec.globalIdx) && spec.globalIdx < 179 ? getSublevelSpec(currentLang, spec.globalIdx + 1) : null;
 
         const doneCard = document.createElement("div");
-        doneCard.className = "card";
-        doneCard.style.textAlign = "center";
+        doneCard.className = "card"; doneCard.style.textAlign = "center";
         doneCard.innerHTML = `
           <div style="font-size:2.5rem;">🎉</div>
           <div style="font-weight:800;font-size:1.15rem;margin:8px 0;">Speaking Assessment Imefaulu!</div>
-          ${nextSpec ? `<p style="color:#6ee7b7;font-weight:700;font-size:0.9rem;">🔓 ${nextSpec.code} (${nextSpec.theme}) IMEFUNGULIWA!</p>` : `<p style="color:var(--text-muted);font-size:0.84rem;">Kamilisha Lessons & Assessment zilizobaki kufungua ngazi inayofuata.</p>`}
+          ${nextSpec ? `<p style="color:#6ee7b7;font-weight:700;font-size:0.9rem;">🔓 ${nextSpec.code} (${nextSpec.theme}) IMEFUNGULIWA!</p>` : `<p style="color:var(--text-muted);font-size:0.84rem;">Kamilisha masomo & mtihani wa kuandika kufungua ngazi inayofuata.</p>`}
           <button class="cta-full" id="spkDoneBtn">Rudi kwenye ${spec.code}</button>
         `;
         doneCard.querySelector("#spkDoneBtn").addEventListener("click", () => { subViewMode = "overview"; renderMain(); });
@@ -757,17 +1017,16 @@
 
       const item = items[speakStep % items.length];
       const card = document.createElement("div");
-      card.className = "card";
-      card.style.textAlign = "center";
+      card.className = "card"; card.style.textAlign = "center";
       card.innerHTML = `
-        <div style="font-size:0.76rem;color:var(--accent-3);font-weight:800;">TAMKA KWA SAUTI (${langObj.flag} ${langObj.name})</div>
-        <div style="font-size:1.35rem;font-weight:800;margin:10px 0 4px;">${escapeHtml(item.target)}</div>
+        <div style="font-size:0.76rem;color:var(--accent-3);font-weight:800;">TAMKA KWA SAUTI (${langObj.flag})</div>
+        <div style="font-size:1.3rem;font-weight:800;margin:10px 0 4px;">${escapeHtml(item.target)}</div>
         ${item.roman ? `<div style="color:#93c5fd;font-size:0.86rem;">${escapeHtml(item.roman)}</div>` : ""}
         <div style="color:#fcd34d;font-size:0.82rem;margin-top:4px;">Tamka: "${escapeHtml(item.pron)}"</div>
         <div style="color:#6ee7b7;font-size:0.86rem;margin-top:6px;">(${escapeHtml(item.sw)})</div>
         <div style="margin-top:10px;"><button class="btn-sm primary" id="spkListenBtn">🔊 Sikiliza Kwanza</button></div>
         <button class="mic-btn ${isListening ? "listening" : ""}" id="spkMicBtn">🎙️</button>
-        <div style="font-size:0.8rem;color:var(--text-muted);" id="spkStatus">${speakTranscript ? "Umesema: \"" + escapeHtml(speakTranscript) + "\"" : "Bonyeza kipaza sauti uongee"}</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);">${speakTranscript ? "Umesema: \"" + escapeHtml(speakTranscript) + "\"" : "Bonyeza kipaza sauti uongee"}</div>
         <button class="cta-full" id="spkPassManual" style="background:var(--bg-soft);color:#fff;border:1px solid var(--border);margin-top:14px;">✅ Nimetamka Sahihi (Endelea)</button>
       `;
 
@@ -775,37 +1034,23 @@
       card.querySelector("#spkPassManual").addEventListener("click", () => { speakStep++; speakTranscript = ""; renderMain(); });
       card.querySelector("#spkMicBtn").addEventListener("click", () => {
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SR) {
-          speakTranscript = "Kipaza sauti cha browser hakipo—bonyeza 'Nimetamka Sahihi'.";
-          renderMain();
-          return;
-        }
+        if (!SR) { speakTranscript = "Bonyeza Thibitisha hapo chini baada ya kutamka."; renderMain(); return; }
         try {
-          const rec = new SR();
-          rec.lang = langObj.tts;
-          isListening = true;
-          renderMain();
-          rec.onresult = (e) => {
-            isListening = false;
-            speakTranscript = e.results[0][0].transcript || "";
-            speakStep++;
-            renderMain();
-          };
+          const rec = new SR(); rec.lang = langObj.tts; isListening = true; renderMain();
+          rec.onresult = (e) => { isListening = false; speakTranscript = e.results[0][0].transcript || ""; speakStep++; renderMain(); };
           rec.onerror = () => { isListening = false; speakTranscript = "Jaribu tena au bonyeza Thibitisha hapo chini."; renderMain(); };
           rec.start();
-        } catch {
-          isListening = false; renderMain();
-        }
+        } catch { isListening = false; renderMain(); }
       });
       main.appendChild(card);
     }
 
-    // --- Picture Learning & Matching Pairs ---
+    // --- Pictures ---
     function renderPictures(main) {
       const langObj = LANGUAGES.find((l) => l.id === currentLang);
       const trans = PIC_TRANS[currentLang] || PIC_TRANS.en;
       const head = document.createElement("div");
-      head.innerHTML = `<div style="font-weight:800;">🖼️ Jifunze kwa Picha (${langObj.flag} ${langObj.name})</div><div style="font-size:0.78rem;color:var(--text-muted);">Gusa picha usikie sauti!</div>`;
+      head.innerHTML = `<div style="font-weight:800;">🖼️ Jifunze kwa Picha (${langObj.flag} ${langObj.name})</div><div style="font-size:0.78rem;color:var(--text-muted);">Gusa picha yoyote usikie matamshi yake!</div>`;
       main.appendChild(head);
 
       const grid = document.createElement("div");
@@ -827,6 +1072,31 @@
         grid.appendChild(card);
       });
       main.appendChild(grid);
+    }
+
+    // --- Games Hub (4 Fun Addictive Games!) ---
+    function renderGamesHub(main) {
+      const modes = [
+        ["dictation", "🎧 Sikiliza & Andika"],
+        ["match", "🔗 Oanisha"],
+        ["blitz", "⚡ Mbio 45s"],
+        ["scramble", "🧩 Panga Sentensi"]
+      ];
+      const strip = document.createElement("div");
+      strip.className = "level-strip";
+      modes.forEach(([id, label]) => {
+        const b = document.createElement("button");
+        b.className = "lvl-chip" + (gameMode === id ? " active" : "");
+        b.textContent = label;
+        b.addEventListener("click", () => { stopBlitz(); gameMode = id; renderMain(); });
+        strip.appendChild(b);
+      });
+      main.appendChild(strip);
+
+      if (gameMode === "dictation") renderDictationCard(main, null);
+      else if (gameMode === "match") renderMatchGame(main);
+      else if (gameMode === "blitz") renderBlitzGame(main);
+      else renderScrambleGame(main);
     }
 
     function renderMatchGame(main) {
@@ -876,6 +1146,116 @@
       main.appendChild(card);
     }
 
+    function stopBlitz() {
+      if (blitzTimer) { clearInterval(blitzTimer); blitzTimer = null; }
+      blitzRunning = false;
+    }
+
+    function nextBlitzQ() {
+      const all = getAllItemsForLang(currentLang);
+      blitzQ = all[Math.floor(Math.random() * all.length)];
+      const others = all.filter((x) => x.target !== blitzQ.target).sort(() => Math.random() - 0.5).slice(0, 3);
+      blitzOpts = [blitzQ, ...others].sort(() => Math.random() - 0.5);
+    }
+
+    function renderBlitzGame(main) {
+      const card = document.createElement("div");
+      card.className = "card";
+      if (!blitzRunning) {
+        card.style.textAlign = "center";
+        card.innerHTML = `
+          <div style="font-size:2.6rem;">⚡</div>
+          <div style="font-weight:800;font-size:1.2rem;margin:6px 0;">Mbio za Sekunde 45!</div>
+          <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">Jibu maswali mengi uwezavyo kabla muda haujaisha. Rekodi yako ya juu: <b style="color:#fcd34d;">${blitzBest} pts</b></p>
+          ${blitzScore > 0 ? `<div style="color:#6ee7b7;font-weight:800;margin-bottom:8px;">Mchezo uliopita: ${blitzScore} pts!</div>` : ""}
+          <button class="cta-full" id="startBlitzBtn">🚀 Anza Mbio Sasa!</button>
+        `;
+        card.querySelector("#startBlitzBtn").addEventListener("click", () => {
+          blitzRunning = true; blitzTime = 45; blitzScore = 0; nextBlitzQ();
+          blitzTimer = setInterval(() => {
+            blitzTime--;
+            if (blitzTime <= 0) {
+              stopBlitz();
+              if (blitzScore > blitzBest) { blitzBest = blitzScore; localStorage.setItem("jl_blitz_best", String(blitzBest)); }
+              addXP(blitzScore);
+            }
+            const tEl = document.getElementById("blitzTimeEl");
+            if (tEl && blitzRunning) tEl.textContent = `⏱️ ${blitzTime}s`;
+            else renderMain();
+          }, 1000);
+          renderMain();
+        });
+        main.appendChild(card);
+        return;
+      }
+
+      card.innerHTML = `
+        <div class="blitz-hud">
+          <span id="blitzTimeEl" style="color:var(--accent-2);">⏱️ ${blitzTime}s</span>
+          <span style="color:#6ee7b7;">Alama: ${blitzScore}</span>
+        </div>
+        <div style="font-size:1.22rem;font-weight:800;margin-bottom:12px;">"${escapeHtml(blitzQ.sw)}"</div>
+        <div id="bOpts"></div>
+      `;
+      const bOpts = card.querySelector("#bOpts");
+      blitzOpts.forEach((opt) => {
+        const b = document.createElement("button");
+        b.className = "quiz-option";
+        b.textContent = opt.target + (opt.roman ? ` (${opt.roman})` : "");
+        b.addEventListener("click", () => {
+          if (opt.target === blitzQ.target) { blitzScore += 10; speakText(blitzQ.target, currentLang, false); }
+          else blitzScore = Math.max(0, blitzScore - 2);
+          nextBlitzQ();
+          renderMain();
+        });
+        bOpts.appendChild(b);
+      });
+      main.appendChild(card);
+    }
+
+    function renderScrambleGame(main) {
+      const all = getAllItemsForLang(currentLang).filter((w) => w.target.split(" ").length >= 2);
+      if (!scramItem || scramItem.langCheck !== currentLang) {
+        const pick = all[Math.floor(Math.random() * all.length)] || getAllItemsForLang(currentLang)[0];
+        scramItem = { ...pick, langCheck: currentLang };
+        scramBank = pick.target.split(" ").map((txt, i) => ({ id: i, txt })).sort(() => Math.random() - 0.5);
+        scramPicked = [];
+      }
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div style="font-size:0.76rem;color:var(--accent-3);font-weight:800;margin-bottom:6px;">🧩 PANGA SENTENSI KWA USAHIHI</div>
+        <div style="font-size:1.1rem;font-weight:800;margin-bottom:12px;">"${escapeHtml(scramItem.sw)}"</div>
+        <div class="scramble-answer" id="sAns"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;" id="sBank"></div>
+        <div id="sFb" style="font-size:0.86rem;font-weight:700;margin-bottom:6px;"></div>
+        <button class="cta-full" id="sCheck">Hakiki Sentensi</button>
+      `;
+      const ansEl = card.querySelector("#sAns"), bankEl = card.querySelector("#sBank"), fbEl = card.querySelector("#sFb");
+
+      scramPicked.forEach((tok, idx) => {
+        const c = document.createElement("button"); c.className = "word-chip"; c.style.background = "var(--accent)"; c.style.color = "#041d15";
+        c.textContent = tok.txt;
+        c.addEventListener("click", () => { scramPicked.splice(idx, 1); scramBank.push(tok); renderMain(); });
+        ansEl.appendChild(c);
+      });
+      scramBank.forEach((tok, idx) => {
+        const c = document.createElement("button"); c.className = "word-chip"; c.textContent = tok.txt;
+        c.addEventListener("click", () => { scramBank.splice(idx, 1); scramPicked.push(tok); renderMain(); });
+        bankEl.appendChild(c);
+      });
+      card.querySelector("#sCheck").addEventListener("click", () => {
+        const att = scramPicked.map((t) => t.txt).join(" ").trim();
+        speakText(scramItem.target, currentLang, false);
+        if (att === scramItem.target) {
+          fbEl.style.color = "#6ee7b7"; fbEl.textContent = "✅ Hongera! (+20 XP)"; addXP(20);
+          setTimeout(() => { scramItem = null; renderMain(); }, 950);
+        } else { fbEl.style.color = "#fca5a5"; fbEl.textContent = `❌ Sahihi: "${scramItem.target}"`; }
+      });
+      main.appendChild(card);
+    }
+
     function renderDictionary(main) {
       const box = document.createElement("input");
       box.className = "search-box";
@@ -891,9 +1271,7 @@
         const q = box.value.trim().toLowerCase();
         window._dictQ = box.value;
         listWrap.innerHTML = "";
-        const bankItems = Object.values(BANK[currentLang] || {}).flat().map((r) => ({ sw: r[0], target: r[1], roman: r[2], pron: r[3] }));
-        const picItems = PIC_BASE.map((p, i) => ({ sw: p[3], target: PIC_TRANS[currentLang][i][0], roman: PIC_TRANS[currentLang][i][1], pron: PIC_TRANS[currentLang][i][2] }));
-        [...bankItems, ...picItems].filter((w) => !q || w.sw.toLowerCase().includes(q) || w.target.toLowerCase().includes(q) || w.roman.toLowerCase().includes(q))
+        getAllItemsForLang(currentLang).filter((w) => !q || w.sw.toLowerCase().includes(q) || w.target.toLowerCase().includes(q) || (w.roman || "").toLowerCase().includes(q))
           .forEach((w) => {
             const c = document.createElement("div");
             c.className = "word-card";
@@ -975,6 +1353,7 @@
     document.getElementById("bottomNav").addEventListener("click", (e) => {
       const btn = e.target.closest(".nav-btn");
       if (!btn) return;
+      stopBlitz();
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       currentNav = btn.dataset.nav;
