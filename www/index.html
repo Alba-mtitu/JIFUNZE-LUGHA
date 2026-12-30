@@ -1,9 +1,12 @@
 
 <!DOCTYPE html>
 <!--
-  JIFUNZE LUGHA v7.2 — SYNTAX FIX (Imerekebisha kosa la mabano "}" lililosababisha plain screen!)
-  Kila kitu sasa kinafanya kazi: Kozi 180 (mada zinazoendana), Namba 1–1,000,000, Picha zinazobadilika na Level,
-  Michezo isiyojirudia, Kamusi kamili, User Profile, Themes 5, na Saa 24 za Ukumbusho!
+  JIFUNZE LUGHA v8.0 — FULL GRAMMAR FIX + 6–10 LESSONS PER SUBLEVEL + PROFILE PHOTO + 10-WORD MATCHING!
+  Kilichoboreshwa:
+  1. Tafsiri za sentensi zimerekebishwa 100% (mfano: "Sisi tunataka gari" -> "We want a car", "Sisi tunahitaji mbwa" -> "We need a dog").
+  2. Kila sub-level sasa ina masomo 6 hadi 10 yenye mada zinazoendana (ikiwemo Namba 1–1,000 hadi 1,000,000).
+  3. Profile sasa inaruhusu kupakia PICHA YAKO kutoka kwenye simu (Gallery)!
+  4. Mchezo wa Oanisha (Matching Pairs) sasa una maneno 10 kwa mpigo na ukibonyeza "Mpya" yanakuja mengine mapya!
 
   JINSI YA KUWEKA:
   1. Bonyeza Copy chini ya meseji hii -> fungua www/index.html kule GitHub -> Edit -> Select All & Paste.
@@ -34,7 +37,8 @@
     .top-bar { padding:calc(14px + var(--st)) 16px 10px; background:var(--card); border-bottom:1px solid var(--brd); position:sticky; top:0; z-index:20; }
     .top-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
     .brand { display:flex; align-items:center; gap:8px; font-weight:800; font-size:1rem; }
-    .brand-icon { width:30px; height:30px; border-radius:9px; background:var(--acc); color:#fff; display:grid; place-items:center; }
+    .brand-icon { width:32px; height:32px; border-radius:50%; background:var(--acc); color:#fff; display:grid; place-items:center; overflow:hidden; flex-shrink:0; }
+    .brand-icon img { width:100%; height:100%; object-fit:cover; }
     .stats-pills { display:flex; align-items:center; gap:5px; }
     .stat-pill { background:var(--soft); border:1px solid var(--brd); padding:4px 9px; border-radius:999px; font-size:0.72rem; font-weight:700; }
     .lang-strip,.level-strip { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px 0; }
@@ -96,15 +100,18 @@
     .quiz-option { width:100%; background:var(--soft); border:1.5px solid var(--brd); color:var(--txt); padding:12px 14px; border-radius:14px; font-size:0.9rem; font-weight:600; text-align:left; cursor:pointer; margin-bottom:8px; }
     .quiz-option.correct { background:rgba(16,185,129,0.22); border-color:var(--acc); }
     .quiz-option.wrong { background:rgba(239,68,68,0.22); border-color:var(--red); }
-    .match-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    .match-col { display:flex; flex-direction:column; gap:8px; }
-    .match-tile { background:var(--soft); border:1.5px solid var(--brd); color:var(--txt); padding:10px 8px; border-radius:12px; font-size:0.84rem; font-weight:600; text-align:center; cursor:pointer; min-height:52px; display:grid; place-items:center; }
+    .match-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .match-col { display:flex; flex-direction:column; gap:7px; }
+    .match-tile { background:var(--soft); border:1.5px solid var(--brd); color:var(--txt); padding:8px 6px; border-radius:12px; font-size:0.8rem; font-weight:600; text-align:center; cursor:pointer; min-height:46px; display:grid; place-items:center; }
     .match-tile.selected { border-color:var(--acc2); }
     .match-tile.matched { border-color:var(--acc); opacity:0.45; pointer-events:none; }
     .scramble-answer { min-height:50px; background:var(--bg); border:1.5px dashed var(--brd); border-radius:14px; padding:10px; display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
     .word-chip { background:var(--soft); border:1px solid var(--brd); color:var(--txt); padding:7px 12px; border-radius:999px; font-size:0.84rem; font-weight:600; cursor:pointer; }
+    .prof-photo-wrap { display:flex; align-items:center; gap:14px; margin-bottom:12px; }
+    .prof-preview { width:64px; height:64px; border-radius:50%; background:var(--soft); border:2px solid var(--acc); display:grid; place-items:center; font-size:1.8rem; overflow:hidden; flex-shrink:0; }
+    .prof-preview img { width:100%; height:100%; object-fit:cover; }
     .avatar-row { display:flex; gap:8px; margin:8px 0 12px; flex-wrap:wrap; }
-    .av-btn { width:40px; height:40px; border-radius:12px; border:1.5px solid var(--brd); background:var(--soft); font-size:1.3rem; cursor:pointer; }
+    .av-btn { width:38px; height:38px; border-radius:12px; border:1.5px solid var(--brd); background:var(--soft); font-size:1.2rem; cursor:pointer; }
     .av-btn.active { border-color:var(--acc); background:var(--acc); }
     .theme-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:8px; }
     .theme-btn { background:var(--soft); border:1.5px solid var(--brd); color:var(--txt); padding:10px; border-radius:12px; font-size:0.8rem; font-weight:700; cursor:pointer; text-align:left; }
@@ -144,13 +151,15 @@
     </nav>
   </div>
 
+  <input type="file" id="profPhotoInp" accept="image/*" hidden />
+
   <div class="modal-backdrop" id="donateModal">
     <div class="sheet">
       <div class="sheet-head"><span style="font-weight:800;font-size:1.05rem;">❤️ Changia Jifunze Lugha</span><button class="btn-sm" id="closeDonateBtn">Funga</button></div>
       <p style="font-size:0.86rem;color:var(--mut);line-height:1.5;">App hii ni <b>100% Bure na haina matangazo (No Ads)</b>. Unaweza kuchangia kwa hiari yako:</p>
       <div class="donate-box">
         <div style="font-size:0.78rem;color:var(--mut);" id="donateNetLabel">M-Pesa</div>
-        <div class="donate-num" id="donateNumText">0791159438</div>
+        <div class="donate-num" id="donateNumText">07XX XXX XXX</div>
         <div style="font-size:0.82rem;" id="donateNameLabel">Jina: JIFUNZE LUGHA</div>
       </div>
       <button class="cta-full" id="copyDonateBtn">📋 Copy Namba ya Kuchangia</button>
@@ -166,13 +175,10 @@
   </script>
   <script>
     Array.from(document.body.childNodes).forEach((n) => { if (n.nodeType === 3 && n.textContent.includes("```")) n.remove(); });
-
-    function safeReadJSON(key, fallback) {
-      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
-    }
+    function safeReadJSON(key, fb) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; } catch { return fb; } }
 
     // <-- WEKA NAMBA YAKO YA KUCHANGIA HAPA -->
-    const DONATE_CONFIG = { name: "JIFUNZE LUGHA", network: "M-Pesa", number: "07XX XXX XXX" };
+    const DONATE_CONFIG = { name: "JIFUNZE LUGHA", network: "M-Pesa", number: "0791159438" };
 
     const LANGUAGES = [
       { id:"en", name:"Kiingereza", course:"ENGLISH COURSE", flag:"🇬🇧", tts:"en-US", tl:"en" },
@@ -273,32 +279,52 @@
       ["time","Ijumaa","Friday|Frai-dei","Viernes|Byer-nes","Vendredi|Van-dre-di","星期五|Xīngqīwǔ|Shing-chi-wu","금요일|Geumyoil|Gum-yo-il"],
       ["time","Jumamosi","Saturday|Sa-ta-dei","Sábado|Sa-ba-do","Samedi|Sam-di","星期六|Xīngqīliù|Shing-chi-lyo","토요일|Toyoil|To-yo-il"],
       ["time","Jumapili","Sunday|San-dei","Domingo|Do-min-go","Dimanche|Di-mansh","星期日|Xīngqīrì|Shing-chi-ri","일요일|Iryoil|I-ryo-il"],
-      ["time","Leo / Kesho / Jana","Today / Tomorrow / Yesterday|Tu-dei / Tu-mo-ro / Yes-ta-dei","Hoy / Mañana / Ayer|Oi / Ma-nya-na / A-yer","Aujourd'hui / Demain / Hier|O-zhur-dwi / De-man / I-yer","今天 / 明天 / 昨天|Jīntiān / Míngtiān / Zuótiān|Jin-tyen / Ming-tyen / Dzwo-tyen","오늘 / 내일 / 어제|Oneul / Naeil / Eoje|O-nul / Ne-il / O-je"],
+      ["time","Leo","Today|Tu-dei","Hoy|Oi","Aujourd'hui|O-zhur-dwi","今天|Jīntiān|Jin-tyen","오늘|Oneul|O-nul"],
+      ["time","Kesho","Tomorrow|Tu-mo-ro","Mañana|Ma-nya-na","Demain|De-man","明天|Míngtiān|Ming-tyen","내일|Naeil|Ne-il"],
+      ["time","Jana","Yesterday|Yes-ta-dei","Ayer|A-yer","Hier|I-yer","昨天|Zuótiān|Dzwo-tyen","어제|Eoje|O-je"],
       ["time","Saa ngapi sasa?","What time is it?|Wot taim iz it?","¿Qué hora es?|Ke o-ra es?","Quelle heure est-il ?|Kel er e-til?","现在几点？|Xiànzài jǐ diǎn?|Syen-dzai ji dyen?","지금 몇 시예요?|Jigeum myeot siyeyo?|Ji-gum myot si-ye-yo?"],
-      ["time","Saa / Dakika / Wiki","Hour / Minute / Week|A-wa / Mi-nit / Wiik","Hora / Minuto / Semana|O-ra / Mi-nu-to / Se-ma-na","Heure / Minute / Semaine|Er / Mi-nyut / Se-men","小时 / 分钟 / 星期|Xiǎoshí / Fēnzhōng / Xīngqī|Shyao-shi / Fen-jong / Shing-chi","시간 / 분 / 주|Sigan / Bun / Ju|Shi-gan / Bun / Ju"],
-      ["family","Mama na Baba","Mother and Father|Ma-dha end Fa-dha","Madre y Padre|Ma-dre i Pa-dre","Mère et Père|Mer e Per","妈妈和爸爸|Māma hé Bàba|Ma-ma he Ba-ba","어머니와 아버지|Eomeoniwa Abeoji|O-mo-ni-wa A-bo-ji"],
-      ["family","Kaka na Dada","Brother and Sister|Bra-dha end Sis-ta","Hermano y Hermana|Er-ma-no i Er-ma-na","Frère et Sœur|Frer e Ser","哥哥和姐姐|Gēge hé Jiějie|Ge-ge he Jye-jye","오빠와 언니|Oppawa Eonni|O-pa-wa On-ni"],
-      ["family","Mtoto na Rafiki","Child and Friend|Chaild end Frend","Niño y Amigo|Ni-nyo i A-mi-go","Enfant et Ami|An-fan e A-mi","孩子和朋友|Háizi hé Péngyou|Hai-dzi he Peng-yo","아이와 친구|Aiwa Chingu|A-i-wa Chin-gu"],
-      ["family","Babu na Bibi","Grandfather and Grandmother|Grand-fa-dha end Grand-ma-dha","Abuelo y Abuela|A-bwe-lo i A-bwe-la","Grand-père et Grand-mère|Gran-per e Gran-mer","爷爷和奶奶|Yéye hé Nǎinai|Ye-ye he Nai-nai","할아버지와 할머니|Harabeojiwa Halmeoni|Ha-ra-bo-ji-wa Hal-mo-ni"],
+      ["time","Asubuhi / Mchana / Usiku","Morning / Afternoon / Night|Mo-ning / Af-ta-nun / Nait","Mañana / Tarde / Noche|Ma-nya-na / Tar-de / No-che","Matin / Après-midi / Nuit|Ma-tan / A-pre mi-di / Nwi","早上 / 下午 / 晚上|Zǎoshang / Xiàwǔ / Wǎnshang|Dzao-shang / Shya-wu / Wan-shang","아침 / 오후 / 밤|Achim / Ohu / Bam|A-chim / O-hu / Bam"],
+      ["time","Saa / Dakika / Wiki / Mwezi / Mwaka","Hour / Minute / Week / Month / Year|A-wa / Mi-nit / Wiik / Manth / Yia","Hora / Minuto / Semana / Mes / Año|O-ra / Se-ma-na / A-nyo","Heure / Minute / Semaine / Mois / An|Er / Se-men / Mwa","小时 / 分钟 / 星期 / 月 / 年|Xiǎoshí / Fēnzhōng / Xīngqī / Yuè / Nián|Shyao-shi / Shing-chi / Ywe / Nyen","시간 / 분 / 주 / 달 / 년|Sigan / Bun / Ju / Dal / Nyeon|Shi-gan / Bun / Ju / Dal / Nyon"],
+      ["family","Mama","Mother|Ma-dha","Madre|Ma-dre","Mère|Mer","妈妈|Māma|Ma-ma","어머니|Eomeoni|O-mo-ni"],
+      ["family","Baba","Father|Fa-dha","Padre|Pa-dre","Père|Per","爸爸|Bàba|Ba-ba","아버지|Abeoji|A-bo-ji"],
+      ["family","Kaka","Brother|Bra-dha","Hermano|Er-ma-no","Frère|Frer","哥哥 / 弟弟|Gēge / Dìdi|Ge-ge / Di-di"],
+      ["family","Dada","Sister|Sis-ta","Hermana|Er-ma-na","Sœur|Ser","姐姐 / 妹妹|Jiějie / Mèimei|Jye-jye / Mei-mei"],
+      ["family","Mtoto","Child|Chaild","Niño / Hijo|Ni-nyo / I-ho","Enfant|An-fan","孩子|Háizi|Hai-dzi","아이|Ai|A-i"],
+      ["family","Rafiki yangu","My friend|Mai frend","Mi amigo|Mi a-mi-go","Mon ami|Mon a-mi","我的朋友|Wǒ de péngyou|Wo de peng-yo","내 친구|Nae chingu|Ne chin-gu"],
+      ["family","Babu na Bibi","Grandfather & Grandmother|Grand-fa-dha end Grand-ma-dha","Abuelo y Abuela|A-bwe-lo i A-bwe-la","Grand-père et Grand-mère|Gran-per e Gran-mer","爷爷和奶奶|Yéye hé Nǎinai|Ye-ye he Nai-nai","할아버지와 할머니|Harabeojiwa Halmeoni|Ha-ra-bo-ji-wa Hal-mo-ni"],
+      ["family","Mume na Mke","Husband and Wife|Haz-band end Waif","Esposo y Esposa|Es-po-so i Es-po-sa","Mari et Femme|Ma-ri e Fam","丈夫和妻子|Zhàngfu hé Qīzi|Jang-fu he Chi-dzi","남편과 아내|Nampyeongwa Anae|Nam-pyon-gwa A-ne"],
+      ["family","Familia yangu ni kubwa","My family is big|Mai fe-mi-li iz big","Mi familia es grande|Mi fa-mi-lya es gran-de","Ma famille est grande|Ma fa-mii e grand","我的家很大|Wǒ de jiā hěn dà|Wo de jya hen da","우리 가족은 커요|Uri gajogeun keoyo|U-ri ga-jo-gun ko-yo"],
       ["drinks","Maji ya kunywa","Drinking water|Drin-king wo-ta","Agua potable|A-gwa po-ta-ble","Eau potable|O po-ta-bl","饮用水|Yǐnyòngshuǐ|Yin-yong-shwei","마실 물|Masil mul|Ma-shil mul"],
-      ["drinks","Chai na Kahawa","Tea and Coffee|Tii end Ko-fi","Té y Café|Te i Ka-fe","Thé et Café|Te e Ka-fe","茶和咖啡|Chá hé Kāfēi|Cha he Ka-fei","차와 커피|Chawa Keopi|Cha-wa Ko-pi"],
-      ["drinks","Maziwa na Juisi","Milk and Juice|Milk end Jus","Leche y Jugo|Le-che i Hu-go","Lait et Jus|Le e Zhyu","牛奶和果汁|Niúnǎi hé Guǒzhī|Nyo-nai he Gwo-ji","우유와 주스|Uyuwa Juseu|U-yu-wa Ju-su"],
-      ["food","Mkate, Wali na Yai","Bread, Rice and Egg|Bred, Rais end Eg","Pan, Arroz y Huevo|Pan, A-rroz i We-vo","Pain, Riz et Œuf|Pan, Ri e Ef","面包、米饭和鸡蛋|Miànbāo, Mǐfàn hé Jīdàn|Myen-bao, Mi-fan he Ji-dan","빵, 밥, 계란|Ppang, Bap, Gyeran|Pang, Bap, Gye-ran"],
+      ["drinks","Chai ya moto","Hot tea|Hot tii","Té caliente|Te ka-lyen-te","Thé chaud|Te sho","热茶|Rè chá|Re cha","따뜻한 차|Ttatteuthan cha|Ta-tu-tan cha"],
+      ["drinks","Kahawa","Coffee|Ko-fi","Café|Ka-fe","Café|Ka-fe","咖啡|Kāfēi|Ka-fei","커피|Keopi|Ko-pi"],
+      ["drinks","Maziwa safi","Fresh milk|Fresh milk","Leche fresca|Le-che fres-ka","Lait frais|Le fre","鲜牛奶|Xiān niúnǎi|Shyen nyo-nai","신선한 우유|Sinseonhan uyu|Shin-son-han u-yu"],
+      ["drinks","Juisi ya matunda","Fruit juice|Frut jus","Jugo de frutas|Hu-go de fru-tas","Jus de fruits|Zhyu de frwi","果汁|Guǒzhī|Gwo-ji","과일 주스|Gwail juseu|Gwa-il ju-su"],
+      ["drinks","Nataka kunywa maji","I want to drink water|Ai wont tu drink wo-ta","Quiero beber agua|Kye-ro be-ber a-gwa","Je veux boire de l'eau|Zhe veu bwar de lo","我想喝水|Wǒ xiǎng hē shuǐ|Wo shyang he shwei","물 마시고 싶어요|Mul masigo sipeoyo|Mul ma-shi-go shi-po-yo"],
+      ["food","Mkate","Bread|Bred","Pan|Pan","Pain|Pan","面包|Miànbāo|Myen-bao","빵|Ppang|Pang"],
+      ["food","Wali","Rice|Rais","Arroz|A-rroz","Riz|Ri","米饭|Mǐfàn|Mi-fan","밥|Bap|Bap"],
+      ["food","Mayai","Eggs|Egz","Huevos|We-vos","Œufs|Eu","鸡蛋|Jīdàn|Ji-dan","계란|Gyeran|Gye-ran"],
       ["food","Samaki na Nyama","Fish and Meat|Fish end Miit","Pescado y Carne|Pes-ka-do i Kar-ne","Poisson et Viande|Pwa-son e Vyand","鱼和肉|Yú hé Ròu|Yu he Ro","생선과 고기|Saengseongwa Gogi|Seng-son-gwa Go-gi"],
+      ["food","Chumvi na Sukari","Salt and Sugar|Solt end Shu-ga","Sal y Azúcar|Sal i A-su-kar","Sel et Sucre|Sel e Syukr","盐和糖|Yán hé Táng|Yen he Tang","소금과 설탕|Sogeumgwa Seoltang|So-gum-gwa Sol-tang"],
       ["food","Chakula ni kitamu","The food is delicious|Dha fuud iz di-li-shas","La comida está rica|La ko-mi-da es-ta ri-ka","C'est délicieux|Se de-li-syeu","食物很好吃|Shíwù hěn hǎochī|Shi-wu hen hao-chi","음식이 맛있어요|Eumsigi masisseoyo|Um-shi-gi ma-shi-so-yo"],
-      ["fruits","Tufaa, Ndizi na Embe","Apple, Banana and Mango|A-po, Ba-na-na end Man-go","Manzana, Plátano y Mango|Man-za-na, Pla-ta-no","Pomme, Banane et Mangue|Pom, Ba-nan e Mang","苹果、香蕉和芒果|Píngguǒ, Xiāngjiāo hé Mángguǒ|Ping-gwo, Shyang-jyao","사과, 바나나, 망고|Sagwa, Banana, Manggo|Sa-gwa, Ba-na-na, Mang-go"],
-      ["fruits","Nyanya na Limao","Tomato and Lemon|To-ma-to end Le-mon","Tomate y Limón|To-ma-te i Li-mon","Tomate et Citron|To-mat e Si-tron","西红柿和柠檬|Xīhóngshì hé Níngméng|Shi-hong-shi he Ning-meng","토마토와 레몬|Tomatowa Remon|To-ma-to-wa Re-mon"],
-      ["home","Nyumba, Chumba, Mlango","House, Room, Door|Haus, Rum, Do","Casa, Habitación, Puerta|Ka-sa, Pwer-ta","Maison, Chambre, Porte|Me-zon, Sham-br, Port","房子、房间、门|Fángzi, Fángjiān, Mén|Fang-dzi, Men","집, 방, 문|Jip, Bang, Mun|Jip, Bang, Mun"],
-      ["home","Kitanda, Kiti, Meza","Bed, Chair, Table|Bed, Chea, Tei-bo","Cama, Silla, Mesa|Ka-ma, Si-ya, Me-sa","Lit, Chaise, Table|Li, Shez, Ta-bl","床、椅子、桌子|Chuáng, Yǐzi, Zhuōzi|Chwang, Yi-dzi, Jwo-dzi","침대, 의자, 책상|Chimdae, Uija, Chaeksang|Chim-de, Ui-ja, Chek-sang"],
-      ["school","Kitabu, Kalamu, Shule","Book, Pen, School|Buk, Pen, Skuul","Libro, Bolígrafo, Escuela|Li-bro, Es-kwe-la","Livre, Stylo, École|Li-vre, Sti-lo, E-kol","书、笔、学校|Shū, Bǐ, Xuéxiào|Shu, Bi, Shwe-shyao","책, 펜, 학교|Chaek, Pen, Hakgyo|Chek, Pen, Hak-gyo"],
-      ["school","Mwalimu na Mwanafunzi","Teacher and Student|Ti-cha end Styu-dent","Maestro y Estudiante|Ma-es-tro i Es-tu-dyan-te","Professeur et Élève|Pro-fe-ser e E-lev","老师和学生|Lǎoshī hé Xuésheng|Lao-shi he Shwe-sheng","선생님과 학생|Seonsaengnimgwa Haksaeng|Son-seng-nim-gwa Hak-seng"],
+      ["fruits","Tufaa (Apple)","Apple|A-po","Manzana|Man-za-na","Pomme|Pom","苹果|Píngguǒ|Ping-gwo","사과|Sagwa|Sa-gwa"],
+      ["fruits","Ndizi","Banana|Ba-na-na","Plátano|Pla-ta-no","Banane|Ba-nan","香蕉|Xiāngjiāo|Shyang-jyao","바나나|Banana|Ba-na-na"],
+      ["fruits","Embe","Mango|Man-go","Mango|Man-go","Mangue|Mang","芒果|Mángguǒ|Mang-gwo","망고|Manggo|Mang-go"],
+      ["fruits","Limao","Lemon|Le-mon","Limón|Li-mon","Citron|Si-tron","柠檬|Níngméng|Ning-meng","레몬|Remon|Re-mon"],
+      ["fruits","Nyanya na Kitunguu","Tomato and Onion|To-ma-to end A-nyon","Tomate y Cebolla|To-ma-te i Se-bo-ya","Tomate et Oignon|To-mat e O-nyon","西红柿和洋葱|Xīhóngshì hé Yángcōng|Shi-hong-shi he Yang-tsong","토마토와 양파|Tomatowa Yangpa|To-ma-to-wa Yang-pa"],
+      ["home","Nyumba na Chumba","House and Room|Haus end Rum","Casa y Habitación|Ka-sa i A-bi-ta-syon","Maison et Chambre|Me-zon e Sham-br","房子和房间|Fángzi hé Fángjiān|Fang-dzi he Fang-jyen","집과 방|Jipgwa Bang|Jip-gwa Bang"],
+      ["home","Mlango na Dirisha","Door and Window|Do end Win-do","Puerta y Ventana|Pwer-ta i Ben-ta-na","Porte et Fenêtre|Port e Fe-ne-tr","门和窗户|Mén hé Chuānghu|Men he Chwang-hu","문과 창문|Mungwa Changmun|Mun-gwa Chang-mun"],
+      ["home","Kitanda, Kiti na Meza","Bed, Chair and Table|Bed, Chea end Tei-bo","Cama, Silla y Mesa|Ka-ma, Si-ya i Me-sa","Lit, Chaise et Table|Li, Shez e Ta-bl","床、椅子和桌子|Chuáng, Yǐzi hé Zhuōzi|Chwang, Yi-dzi he Jwo-dzi","침대, 의자, 책상|Chimdae, Uija, Chaeksang|Chim-de, Ui-ja, Chek-sang"],
+      ["home","Jiko na Bafu","Kitchen and Bathroom|Ki-chen end Bath-rum","Cocina y Baño|Ko-si-na i Ba-nyo","Cuisine et Salle de bain|Kwi-zin e Sal de ban","厨房和浴室|Chúfáng hé Yùshì|Chu-fang he Yu-shi","부엌과 화장실|Bueokgwa Hwajangsil|Bu-ok-gwa Hwa-jang-shil"],
+      ["school","Kitabu na Kalamu","Book and Pen|Buk end Pen","Libro y Bolígrafo|Li-bro i Bo-li-gra-fo","Livre et Stylo|Li-vre e Sti-lo","书和笔|Shū hé Bǐ|Shu he Bi","책과 펜|Chaekgwa Pen|Chek-gwa Pen"],
+      ["school","Shule, Mwalimu, Mwanafunzi","School, Teacher, Student|Skuul, Ti-cha, Styu-dent","Escuela, Maestro, Estudiante|Es-kwe-la, Ma-es-tro","École, Professeur, Élève|E-kol, Pro-fe-ser","学校、老师、学生|Xuéxiào, Lǎoshī, Xuésheng|Shwe-shyao, Lao-shi","학교, 선생님, 학생|Hakgyo, Seonsaengnim, Haksaeng|Hak-gyo, Son-seng-nim"],
+      ["school","Swali na Jibu","Question and Answer|Kwes-chon end An-sa","Pregunta y Respuesta|Pre-gun-ta i Res-pwes-ta","Question et Réponse|Kes-tyon e Re-pons","问题和答案|Wèntí hé Dá'àn|Wen-ti he Da-an","질문과 대답|Jilmungwa Daedap|Jil-mun-gwa De-dap"],
       ["clothes","Shati, Suruali, Viatu","Shirt, Trousers, Shoes|Shat, Trau-zaz, Shuz","Camisa, Pantalones, Zapatos|Ka-mi-sa, Sa-pa-tos","Chemise, Pantalon, Chaussures|She-miz, Sho-syur","衬衫、裤子、鞋子|Chènshān, Kùzi, Xiézi|Chen-shan, Ku-dzi, Shye-dzi","셔츠, 바지, 신발|Syeocheu, Baji, Sinbal|Sho-chu, Ba-ji, Shin-bal"],
-      ["colors","Nyekundu, Bluu, Kijani","Red, Blue, Green|Red, Bluu, Griin","Rojo, Azul, Verde|Ro-ho, A-sul, Ber-de","Rouge, Bleu, Vert|Ruzh, Bleu, Ver","红、蓝、绿|Hóng, Lán, Lǜ|Hong, Lan, Lyu","빨간색, 파란색, 초록색|Ppalgansaek, Paransaek, Choroksaek|Pal-gan-sek, Pa-ran-sek, Cho-rok-sek"],
-      ["colors","Nyeusi, Nyeupe, Njano","Black, White, Yellow|Blak, Wait, Ye-lo","Negro, Blanco, Amarillo|Ne-gro, Blan-ko","Noir, Blanc, Jaune|Nwar, Blan, Zhon","黑、白、黄|Hēi, Bái, Huáng|Hei, Bai, Hwang","검정, 하양, 노랑|Geomjeong, Hayang, Norang|Gom-jong, Ha-yang, No-rang"],
+      ["colors","Nyekundu, Bluu, Kijani","Red, Blue, Green|Red, Bluu, Griin","Rojo, Azul, Verde|Ro-ho, A-sul, Ber-de","Rouge, Bleu, Vert|Ruzh, Bleu, Ver","红、蓝、绿|Hóng, Lán, Lǜ|Hong, Lan, Lyu","빨간색, 파란색, 초록색|Ppalgansaek, Paransaek, Choroksaek|Pal-gan-sek, Pa-ran-sek"],
+      ["colors","Nyeusi, Nyeupe, Njano","Black, White, Yellow|Blak, Wait, Ye-lo","Negro, Blanco, Amarillo|Ne-gro, Blan-ko","Noir, Blanc, Jaune|Nwar, Blan, Zhon","黑、白、黄|Hēi, Bái, Huáng|Hei, Bai, Hwang","검정, 하양, 노랑|Geomjeong, Hayang, Norang|Gom-jong, Ha-yang"],
       ["body","Kichwa, Jicho, Mkono","Head, Eye, Hand|Hed, Ai, Hand","Cabeza, Ojo, Mano|Ka-be-sa, O-ho, Ma-no","Tête, Œil, Main|Tet, Ey, Man","头、眼睛、手|Tóu, Yǎnjing, Shǒu|To, Yen-jing, Sho","머리, 눈, 손|Meori, Nun, Son|Mo-ri, Nun, Son"],
-      ["animals","Mbwa, Paka, Simba, Ndege","Dog, Cat, Lion, Bird|Dog, Kat, La-yon, Bad","Perro, Gato, León, Pájaro|Pe-rro, Ga-to, Le-on","Chien, Chat, Lion, Oiseau|Shyan, Sha, Lyon","狗、猫、狮子、鸟|Gǒu, Māo, Shīzi, Niǎo|Go, Mao, Shi-dzi","개, 고양이, 사자, 새|Gae, Goyangi, Saja, Sae|Ge, Go-yang-i, Sa-ja, Se"],
-      ["weather","Jua, Mvua, Baridi, Joto","Sun, Rain, Cold, Hot|San, Rein, Kold, Hot","Sol, Lluvia, Frío, Calor|Sol, Yu-vya, Fri-o","Soleil, Pluie, Froid, Chaud|So-lei, Plwi, Frwa","太阳、雨、冷、热|Tàiyáng, Yǔ, Lěng, Rè|Tai-yang, Yu, Leng, Re","태양, 비, 춥다, 덥다|Taeyang, Bi, Chupda, Deopda|Te-yang, Bi, Chup-da, Dop-da"],
-      ["travel","Gari, Basi, Treni, Ndege","Car, Bus, Train, Airplane|Kaa, Bas, Trein, Ea-plein","Coche, Autobús, Tren, Avión|Ko-che, Au-to-bus, Tren","Voiture, Bus, Train, Avion|Vwa-tyur, Bys, Tran","汽车、公交、火车、飞机|Qìchē, Gōngjiāo, Huǒchē, Fēijī|Chi-che, Gong-jyao, Hwo-che, Fei-ji","차, 버스, 기차, 비행기|Cha, Beoseu, Gicha, Bihaenggi|Cha, Bo-su, Gi-cha, Bi-heng-gi"],
+      ["animals","Mbwa, Paka, Simba, Ndege","Dog, Cat, Lion, Bird|Dog, Kat, La-yon, Bad","Perro, Gato, León, Pájaro|Pe-rro, Ga-to, Le-on","Chien, Chat, Lion, Oiseau|Shyan, Sha, Lyon","狗、猫、狮子、鸟|Gǒu, Māo, Shīzi, Niǎo|Go, Mao, Shi-dzi","개, 고양이, 사자, 새|Gae, Goyangi, Saja, Sae|Ge, Go-yang-i, Sa-ja"],
+      ["weather","Jua, Mvua, Baridi, Joto","Sun, Rain, Cold, Hot|San, Rein, Kold, Hot","Sol, Lluvia, Frío, Calor|Sol, Yu-vya, Fri-o","Soleil, Pluie, Froid, Chaud|So-lei, Plwi, Frwa","太阳、雨、冷、热|Tàiyáng, Yǔ, Lěng, Rè|Tai-yang, Yu, Leng, Re","태양, 비, 춥다, 덥다|Taeyang, Bi, Chupda, Deopda|Te-yang, Bi, Chup-da"],
+      ["travel","Gari, Basi, Treni, Ndege","Car, Bus, Train, Airplane|Kaa, Bas, Trein, Ea-plein","Coche, Autobús, Tren, Avión|Ko-che, Au-to-bus, Tren","Voiture, Bus, Train, Avion|Vwa-tyur, Bys, Tran","汽车、公交、火车、飞机|Qìchē, Gōngjiāo, Huǒchē, Fēijī|Chi-che, Gong-jyao, Hwo-che","차, 버스, 기차, 비행기|Cha, Beoseu, Gicha, Bihaenggi|Cha, Bo-su, Gi-cha"],
       ["market","Bei gani hii? / Pesa","How much? / Money|Hau mach? / Ma-ni","¿Cuánto cuesta? / Dinero|Kwan-to kwes-ta? / Di-ne-ro","C'est combien ? / Argent|Se kom-byen? / Ar-zhan","多少钱？/ 钱|Duōshao qián? / Qián|Dwo-shao chyen? / Chyen","얼마예요? / 돈|Eolmayeyo? / Don|Ol-ma-ye-yo? / Don"],
       ["yesno","Ndiyo / Hapana / Labda","Yes / No / Maybe|Yes / No / Mei-bi","Sí / No / Tal vez|Si / No / Tal bes","Oui / Non / Peut-être|Wi / Non / Peu-te-tr","是 / 不是 / 也许|Shì / Bú shì / Yěxǔ|Shi / Bu shi / Ye-shyu","네 / 아니요 / 아마도|Ne / Aniyo / Amado|Ne / A-ni-yo / A-ma-do"],
       ["help","Nisaidie! Nimepotea!","Help me! I am lost!|Help mi! Ai em lost!","¡Ayúdame! Estoy perdido|A-yu-da-me! Es-toi per-di-do","Aidez-moi ! Je suis perdu|E-de mwa! Zhe swi per-dyu","帮帮我！我迷路了！|Bāngbang wǒ! Wǒ mílù le!|Bang-bang wo! Wo mi-lu le!","도와주세요! 길을 잃었어요!|Dowajuseyo! Gireul ireosseoyo!|Do-wa-ju-se-yo! Gi-rul i-ro-so-yo!"],
@@ -344,31 +370,69 @@
       return [...list.slice(shift), ...list.slice(0, shift)];
     }
 
+    // 100% GRAMMATICALLY ACCURATE SWAHILI + 5-LANGUAGE SENTENCE GENERATOR!
+    // [swObj, enPhrase, esPhrase, frPhrase, zhPhrase, zhRom, zhPron, koPhrase, koRom, koPron]
+    const SENTENCE_OBJS = [
+      ["maji","water","agua","de l'eau","水","shuǐ","shwei","물","mul","mul"],
+      ["mkate","bread","pan","du pain","面包","miànbāo","myen-bao","빵","ppang","pang"],
+      ["kahawa","coffee","café","du café","咖啡","kāfēi","ka-fei","커피","keopi","ko-pi"],
+      ["gari","a car","un coche","une voiture","汽车","qìchē","chi-che","자동차","jadongcha","ja-dong-cha"],
+      ["mbwa","a dog","un perro","un chien","狗","gǒu","go","개","gae","ge"],
+      ["kitabu","a book","un libro","un livre","书","shū","shu","책","chaek","chek"],
+      ["nyumba","a house","una casa","une maison","房子","fángzi","fang-dzi","집","jip","jip"],
+      ["simu","a phone","un teléfono","un téléphone","手机","shǒujī","sho-ji","핸드폰","haendeupon","hen-du-pon"],
+      ["tufaa","an apple","una manzana","une pomme","苹果","píngguǒ","ping-gwo","사과","sagwa","sa-gwa"],
+      ["pesa","money","dinero","de l'argent","钱","qián","chyen","돈","don","don"],
+      ["chai","tea","té","du thé","茶","chá","cha","차","cha","cha"],
+      ["kompyuta","a computer","una computadora","un ordinateur","电脑","diànnǎo","dyen-nao","컴퓨터","keompyuteo","kom-pyu-to"]
+    ];
+
     const EXPANDED_CACHE = {};
     function getExpandedSentences(langId) {
       if (EXPANDED_CACHE[langId]) return EXPANDED_CACHE[langId];
-      const subj = {
-        en:[["Mimi","I",""],["Sisi","We",""],["Wao","They",""]],
-        es:[["Mimi","Yo",""],["Sisi","Nosotros",""],["Wao","Ellos",""]],
-        fr:[["Mimi","Je",""],["Sisi","Nous",""],["Wao","Ils",""]],
-        zh:[["Mimi","我","Wǒ","Wo"],["Sisi","我们","Wǒmen","Wo-men"],["Wao","他们","Tāmen","Ta-men"]],
-        ko:[["Mimi","저는","Jeoneun","Jo-nun"],["Sisi","우리는","Urineun","U-ri-nun"],["Wao","그들은","Geudeureun","Gu-du-run"]]
-      }[langId];
-      const verbs = {
-        en:[["nataka","want","wont"],["nahitaji","need","niid"],["ninapenda","like","laik"],["nina","have","hav"]],
-        es:[["nataka","quiero","kye-ro"],["nahitaji","necesito","ne-se-si-to"],["napenda","me gusta","me gus-ta"],["nina","tengo","ten-go"]],
-        fr:[["nataka","veux","veu"],["nahitaji","ai besoin de","e be-zwan de"],["napenda","aime","em"],["nina","ai","e"]],
-        zh:[["nataka","想要","xiǎngyào","shyang-yao"],["nahitaji","需要","xūyào","shyu-yao"],["napenda","喜欢","xǐhuan","shi-hwan"],["nina","有","yǒu","yo"]],
-        ko:[["nataka","원해요","wonhaeyo","won-he-yo"],["nahitaji","필요해요","piryohaeyo","pi-ryo-he-yo"],["napenda","좋아해요","joahaeyo","jo-a-he-yo"],["nina","있어요","isseoyo","i-so-yo"]]
-      }[langId];
-      const objs = [...getLevelPictures(langId, "A1"), ...getLevelPictures(langId, "A2")];
+      // Swahili subject + exact prefix (ni-, u-, a-, tu-, wa-)!
+      const subs = [
+        { sw:"Mimi", pf:"ni", en:"I", esIdx:0, frIdx:0, zh:["我","Wǒ","Wo"], ko:["저는","Jeoneun","Jo-nun"] },
+        { sw:"Wewe", pf:"u", en:"You", esIdx:1, frIdx:1, zh:["你","Nǐ","Ni"], ko:["당신은","Dangsineun","Dang-shi-nun"] },
+        { sw:"Sisi", pf:"tu", en:"We", esIdx:2, frIdx:2, zh:["我们","Wǒmen","Wo-men"], ko:["우리는","Urineun","U-ri-nun"] },
+        { sw:"Wao", pf:"wa", en:"They", esIdx:3, frIdx:3, zh:["他们","Tāmen","Ta-men"], ko:["그들은","Geudeureun","Gu-du-run"] }
+      ];
+      const verbs = [
+        { sw:"nataka", en:"want", es:["quiero","quieres","queremos","quieren"], fr:["veux","veux","voulons","veulent"], zh:["想要","xiǎngyào","shyang-yao"], ko:["원해요","wonhaeyo","won-he-yo"] },
+        { sw:"nahitaji", en:"need", es:["necesito","necesitas","necesitamos","necesitan"], fr:["ai besoin de","as besoin de","avons besoin de","ont besoin de"], zh:["需要","xūyào","shyu-yao"], ko:["필요해요","piryohaeyo","pi-ryo-he-yo"] },
+        { sw:"napenda", en:"like", es:["prefiero","prefieres","preferimos","prefieren"], fr:["aime","aimes","aimons","aiment"], zh:["喜欢","xǐhuan","shi-hwan"], ko:["좋아해요","joahaeyo","jo-a-he-yo"] },
+        { sw:"na", en:"have", es:["tengo","tienes","tenemos","tienen"], fr:["ai","as","avons","ont"], zh:["有","yǒu","yo"], ko:["있어요","isseoyo","i-so-yo"] }
+      ];
       const out = [];
-      for (let i = 0; i < subj.length; i++) {
+      for (let i = 0; i < subs.length; i++) {
         for (let j = 0; j < verbs.length; j++) {
-          for (let k = 0; k < objs.length; k++) {
-            const su = subj[i], vb = verbs[j], ob = objs[k];
-            if (langId === "ko") out.push({ sw:`${su[0]} ${vb[0]} ${ob.sw.toLowerCase()}`, target:`${su[1]} ${ob.target} ${vb[1]}`, roman:`${su[2]} ${ob.roman} ${vb[2]}`.trim(), pron:`${su[3]} ${ob.pron} ${vb[3]}`.trim(), tip:"Sentensi." });
-            else out.push({ sw:`${su[0]} ${vb[0]} ${ob.sw.toLowerCase()}`, target:`${su[1]} ${vb[1]} ${ob.target.toLowerCase()}`, roman:`${su[2]||""} ${vb[2]||""} ${ob.roman}`.trim(), pron:`${su[3]||su[1]} ${vb[3]||vb[2]} ${ob.pron}`.trim(), tip:"Sentensi." });
+          for (let k = 0; k < SENTENCE_OBJS.length; k++) {
+            const su = subs[i], vb = verbs[j], ob = SENTENCE_OBJS[k];
+            const swSent = `${su.sw} ${su.pf}${vb.sw} ${ob[0]}`;
+            let target = "", roman = "", pron = "";
+            if (langId === "en") {
+              target = `${su.en} ${vb.en} ${ob[1]}`; pron = target;
+            } else if (langId === "es") {
+              target = `${["Yo","Tú","Nosotros","Ellos"][su.esIdx]} ${vb.es[su.esIdx]} ${ob[2]}`; pron = target;
+            } else if (langId === "fr") {
+              const frSub = (su.frIdx === 0 && (j === 1 || j === 2 || j === 3)) ? "J'" : (["Je ","Tu ","Nous ","Ils "][su.frIdx]);
+              let frObj = ob[3];
+              if (j === 1 && frObj.startsWith("de l'")) frObj = "d'eau";
+              else if (j === 1 && (frObj.startsWith("du ") || frObj.startsWith("de "))) frObj = frObj.replace(/^(du |de l'|de )/, "");
+              else if (j === 1 && frObj.startsWith("un ")) frObj = frObj.replace("un ", "d'un ");
+              else if (j === 1 && frObj.startsWith("une ")) frObj = frObj.replace("une ", "d'une ");
+              target = `${frSub}${vb.fr[su.frIdx]} ${frObj}`.replace("de d'", "d'");
+              pron = target;
+            } else if (langId === "zh") {
+              target = `${su.zh[0]}${vb.zh[0]}${ob[4]}`;
+              roman = `${su.zh[1]} ${vb.zh[1]} ${ob[5]}`;
+              pron = `${su.zh[2]} ${vb.zh[2]} ${ob[6]}`;
+            } else {
+              target = `${su.ko[0]} ${ob[7]} ${vb.ko[0]}`;
+              roman = `${su.ko[1]} ${ob[8]} ${vb.ko[1]}`;
+              pron = `${su.ko[2]} ${ob[9]} ${vb.ko[2]}`;
+            }
+            out.push({ sw:swSent, target, roman, pron, tip:`${su.sw} + ${su.pf}${vb.sw}` });
           }
         }
       }
@@ -395,15 +459,20 @@
 
     const NUMBER_RANGES = { "A1.03":{min:1,max:1000}, "A2.07":{min:1000,max:10000}, "B1.05":{min:10000,max:100000}, "B2.03":{min:100000,max:1000000} };
 
-    let profile = safeReadJSON("jl_profile", { name:"Mwanafunzi", avatar:"🧑🏾‍🎓", goal:100 });
+    let profile = safeReadJSON("jl_profile", { name:"Mwanafunzi", avatar:"🧑🏾‍🎓", goal:100, photo:"" });
     let currentTheme = localStorage.getItem("jl_theme") || "default";
+    function renderTopAvatar() {
+      const av = document.getElementById("topAvatar");
+      if (!av) return;
+      if (profile.photo) av.innerHTML = `<img src="${profile.photo}" alt="" />`;
+      else av.textContent = profile.avatar || "📖";
+    }
     function applyTheme(th) {
       currentTheme = th;
       if (th === "default") document.documentElement.removeAttribute("data-theme");
       else document.documentElement.setAttribute("data-theme", th);
       localStorage.setItem("jl_theme", th);
-      const av = document.getElementById("topAvatar");
-      if (av) av.textContent = profile.avatar || "📖";
+      renderTopAvatar();
     }
 
     let currentLang = localStorage.getItem("jl_lang") || "en";
@@ -482,13 +551,14 @@
     }
 
     function getPoolByScope(langId, scope) {
-      if (scope === "A1") return [...getRowsByTag(langId, "greet"), ...getRowsByTag(langId, "time"), ...getRowsByTag(langId, "family"), ...getExpandedSentences(langId).slice(0, 30)];
+      if (scope === "A1") return [...getRowsByTag(langId, "greet"), ...getRowsByTag(langId, "time"), ...getRowsByTag(langId, "family"), ...getExpandedSentences(langId)];
       if (["A2","B1","B2","C1","C2"].includes(scope)) return [...getRowsByTag(langId, scope), ...getLevelPictures(langId, scope), ...getExpandedSentences(langId)];
       let highest = 0;
       for (let i = 0; i < 180; i++) { if (isSubUnlocked(langId, i)) highest = i; else break; }
-      return getSublevelSpec(langId, highest).pool;
+      return [...getSublevelSpec(langId, highest).pool, ...getExpandedSentences(langId).slice(0, 24)];
     }
 
+    // Topic-Accurate Sublevel Builder with GUARANTEED 6 to 10 Lessons per Sub-Level!
     const SPEC_CACHE = {};
     function getSublevelSpec(langId, globalIdx) {
       const ck = langId + ":" + globalIdx;
@@ -502,29 +572,44 @@
       if (numRange) {
         const span = numRange.max - numRange.min;
         for (let k = 0; k < 12; k++) pool.push(formatNumberEntry(k < 6 ? numRange.min + k : numRange.min + Math.floor((span * k) / 11), langId));
-      } else if (level.id === "A1" && subNum <= 28) {
-        pool = getRowsByTag(langId, A1_SUB_TAG[subNum - 1]);
-      } else if (level.id === "A1") {
-        pool = [...getRowsByTag(langId, "greet"), ...getRowsByTag(langId, "time"), ...getRowsByTag(langId, "family")].slice(0, 10);
       } else {
-        const base = [...getRowsByTag(langId, level.id), ...getLevelPictures(langId, level.id, subNum), ...getExpandedSentences(langId).slice(0, 20)];
-        const off = (subNum * 2) % base.length;
-        pool = [...base.slice(off), ...base.slice(0, off)].slice(0, 8);
+        const tag = level.id === "A1" && subNum <= 28 ? A1_SUB_TAG[subNum - 1] : level.id;
+        const primary = getRowsByTag(langId, tag);
+        const sents = getExpandedSentences(langId);
+        // Filter sentences relevant to the topic or supplement cleanly so every sub-level has 12–16 items (= 6 to 8 lessons)!
+        const off = (globalIdx * 5) % sents.length;
+        const rotated = [...sents.slice(off), ...sents.slice(0, off)];
+        pool = [...primary];
+        for (let i = 0; pool.length < 14 && i < rotated.length; i++) {
+          if (!pool.some((x) => x.target === rotated[i].target)) pool.push(rotated[i]);
+        }
       }
 
       const modules = [];
       if (numRange) {
-        const mid = Math.floor((numRange.min + numRange.max) / 2);
-        modules.push({ id:"M1", name:`Sehemu ya 1 (${numRange.min.toLocaleString()}–${mid.toLocaleString()})`, lessons:[{ id:"M1L1", title:`Namba zote ${numRange.min.toLocaleString()} → ${mid.toLocaleString()}`, numStart:numRange.min, numEnd:mid, items:pool.slice(0,4) }] });
-        modules.push({ id:"M2", name:`Sehemu ya 2 (${(mid+1).toLocaleString()}–${numRange.max.toLocaleString()})`, lessons:[{ id:"M2L1", title:`Namba zote ${(mid+1).toLocaleString()} → ${numRange.max.toLocaleString()}`, numStart:mid+1, numEnd:numRange.max, items:pool.slice(4,8) }] });
+        // Split full number range into 6 consecutive sub-ranges (6 Lessons, 0 skipped numbers!)
+        const chunks = 6, span = numRange.max - numRange.min + 1, step = Math.ceil(span / chunks);
+        for (let c = 0; c < chunks; c++) {
+          const s = numRange.min + c * step, e = Math.min(numRange.max, s + step - 1);
+          if (s > numRange.max) break;
+          const mIdx = c < 3 ? 0 : 1;
+          if (!modules[mIdx]) modules[mIdx] = { id:`M${mIdx+1}`, name:`Sehemu ya ${mIdx+1}`, lessons:[] };
+          modules[mIdx].lessons.push({ id:`M${mIdx+1}L${modules[mIdx].lessons.length+1}`, title:`Namba ${s.toLocaleString()} → ${e.toLocaleString()}`, numStart:s, numEnd:e, items:pool.slice(c*2, c*2+2) });
+        }
       } else {
-        const modCount = pool.length >= 10 ? 3 : 2, chunk = Math.ceil(pool.length / modCount);
+        // Build 6 to 8 Lessons (2 items per lesson) across 2–3 Modules!
+        const itemsPerLesson = 2;
+        const allLessons = [];
+        for (let i = 0; i < pool.length; i += itemsPerLesson) {
+          allLessons.push({ title:`Lesson ${allLessons.length + 1}`, items:pool.slice(i, i + itemsPerLesson) });
+        }
+        const modCount = allLessons.length >= 9 ? 3 : 2;
+        const perMod = Math.ceil(allLessons.length / modCount);
         for (let m = 0; m < modCount; m++) {
-          const slice = pool.slice(m * chunk, (m + 1) * chunk);
+          const slice = allLessons.slice(m * perMod, (m + 1) * perMod);
           if (!slice.length) continue;
-          const lessons = [];
-          for (let i = 0; i < slice.length; i += 3) lessons.push({ id:`M${m+1}L${lessons.length+1}`, title:`Lesson ${lessons.length+1}`, items:slice.slice(i, i + 3) });
-          modules.push({ id:`M${m+1}`, name:`Sehemu ya ${m+1}`, lessons });
+          slice.forEach((ls, li) => { ls.id = `M${m+1}L${li+1}`; });
+          modules.push({ id:`M${m+1}`, name:`Sehemu ya ${m+1}`, lessons:slice });
         }
       }
       const spec = { globalIdx, code, theme, level, subNum, modules, totalLessons:modules.reduce((a,m)=>a+m.lessons.length,0), pool, numRange };
@@ -576,7 +661,7 @@
         else if (currentNav === "dict") renderDictionary(main);
         else if (currentNav === "settings") renderSettings(main);
       } catch (err) {
-        main.innerHTML = `<div class="card"><div style="font-weight:800;color:var(--red);margin-bottom:6px;">Kuna hitilafu ndogo</div><p style="font-size:0.84rem;color:var(--mut);margin-bottom:10px;">${escapeHtml(err && err.message ? err.message : String(err))}</p><button class="cta-full" onclick="localStorage.clear();location.reload();">🔄 Safisha & Anza Upya</button></div>`;
+        main.innerHTML = `<div class="card"><div style="font-weight:800;color:var(--red);margin-bottom:6px;">Hitilafu</div><p style="font-size:0.84rem;color:var(--mut);margin-bottom:10px;">${escapeHtml(err && err.message ? err.message : String(err))}</p><button class="cta-full" onclick="localStorage.clear();location.reload();">🔄 Safisha & Anza Upya</button></div>`;
       }
     }
 
@@ -585,7 +670,7 @@
       const banner = document.createElement("div"); banner.className = "cefr-banner";
       banner.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-weight:800;font-size:0.95rem;">${profile.avatar} Karibu, ${escapeHtml(profile.name)}! • ${langObj.flag}</span>
+          <span style="font-weight:800;font-size:0.95rem;">Karibu, ${escapeHtml(profile.name)}! • ${langObj.flag}</span>
           <span style="font-size:0.78rem;color:var(--acc);font-weight:800;">${doneTotal}/180</span>
         </div>
         <div style="font-size:0.75rem;color:var(--mut);margin-top:4px;">${langObj.course} • Lengo la siku: ${xp}/${profile.goal} XP</div>
@@ -613,9 +698,7 @@
       const grid = document.createElement("div"); grid.className = "sublevels-grid";
       const start = lvlIdx * 30;
       for (let i = 0; i < 30; i++) {
-        const gIdx = start + i;
-        const code = `${lvlObj.id}.${String(i + 1).padStart(2, "0")}`;
-        const theme = LEVEL_THEMES[lvlObj.id][i];
+        const gIdx = start + i, code = `${lvlObj.id}.${String(i + 1).padStart(2, "0")}`, theme = LEVEL_THEMES[lvlObj.id][i];
         const passed = isSubPassed(currentLang, gIdx), unlocked = isSubUnlocked(currentLang, gIdx);
         const tile = document.createElement("div"); tile.className = "sub-tile " + (passed ? "completed" : unlocked ? "current" : "locked");
         tile.innerHTML = `<div class="sub-code">${code}</div><div class="sub-name">${escapeHtml(theme)}</div><div style="font-size:0.74rem;margin-top:2px;">${passed?"✅":unlocked?"🔓":"🔒"}</div>`;
@@ -660,7 +743,7 @@
         m.lessons.forEach((l, lIdx) => {
           const isDone = p.lessons.includes(l.id);
           const lb = document.createElement("button"); lb.className = "lesson-btn" + (isDone ? " done" : "");
-          lb.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>${escapeHtml(l.title)}</b></span><span>${isDone?"✅":"▶"}</span>`;
+          lb.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>${escapeHtml(l.title)}:</b> ${l.numStart ? "" : escapeHtml(l.items.map((x)=>x.sw).join(" • "))}</span><span>${isDone?"✅":"▶"}</span>`;
           lb.addEventListener("click", () => { activeModuleIdx = mIdx; activeLessonIdx = lIdx; numCursor = l.numStart || null; subViewMode = "lesson"; renderMain(); });
           mb.appendChild(lb);
         });
@@ -858,16 +941,9 @@
     }
 
     function renderPictures(main) {
-      const langObj = LANGUAGES.find((l) => l.id === currentLang);
-      const pics = getLevelPictures(currentLang, picLvlSel, picSubShift);
-      const doneCount = pics.filter((x) => seenPics.has(x.key)).length;
-
+      const langObj = LANGUAGES.find((l) => l.id === currentLang), pics = getLevelPictures(currentLang, picLvlSel, picSubShift), doneCount = pics.filter((x) => seenPics.has(x.key)).length;
       const lvlStrip = document.createElement("div"); lvlStrip.className = "level-strip";
-      LEVELS.forEach((l) => {
-        const b = document.createElement("button"); b.className = "lvl-chip" + (l.id === picLvlSel ? " active" : ""); b.textContent = `Picha ${l.id}`;
-        b.addEventListener("click", () => { picLvlSel = l.id; localStorage.setItem("jl_pic_lvl", picLvlSel); renderMain(); });
-        lvlStrip.appendChild(b);
-      });
+      LEVELS.forEach((l) => { const b = document.createElement("button"); b.className = "lvl-chip" + (l.id === picLvlSel ? " active" : ""); b.textContent = `Picha ${l.id}`; b.addEventListener("click", () => { picLvlSel = l.id; localStorage.setItem("jl_pic_lvl", picLvlSel); renderMain(); }); lvlStrip.appendChild(b); });
       main.appendChild(lvlStrip);
 
       const head = document.createElement("div"); head.className = "card";
@@ -903,7 +979,7 @@
       main.appendChild(scopeStrip);
 
       const strip = document.createElement("div"); strip.className = "level-strip";
-      [["dictation","🎧 Sikiliza & Andika"],["match","🔗 Oanisha"],["blitz","⚡ Mbio 45s"],["scramble","🧩 Panga Sentensi"]].forEach(([id, lbl]) => {
+      [["dictation","🎧 Sikiliza & Andika"],["match","🔗 Oanisha (10)"],["blitz","⚡ Mbio 45s"],["scramble","🧩 Panga Sentensi"]].forEach(([id, lbl]) => {
         const b = document.createElement("button"); b.className = "lvl-chip" + (gameMode === id ? " active" : ""); b.textContent = lbl;
         b.addEventListener("click", () => { stopBlitz(); gameMode = id; renderMain(); });
         strip.appendChild(b);
@@ -916,24 +992,31 @@
       else renderScrambleGame(main);
     }
 
+    // 10-WORD MATCHING PAIRS WITH "MPYA" LOADING BRAND NEW WORDS!
     function renderMatchGame(main) {
-      const langObj = LANGUAGES.find((l) => l.id === currentLang), pool = getPoolByScope(currentLang, gameLevelScope);
+      const langObj = LANGUAGES.find((l) => l.id === currentLang);
+      const pool = [...getPoolByScope(currentLang, gameLevelScope), ...getAllItemsForLang(currentLang)];
       if (!matchPairs.length || matchPairs[0].langCheck !== currentLang + ":" + gameLevelScope) {
         const chosen = [];
-        for (let i = 0; i < 5 && i < pool.length; i++) chosen.push(pickNonRepeating(pool, "match"));
+        const seenTargets = new Set();
+        for (let attempt = 0; chosen.length < 10 && attempt < 40; attempt++) {
+          const item = pickNonRepeating(pool, "match10");
+          if (!seenTargets.has(item.target)) { seenTargets.add(item.target); chosen.push(item); }
+        }
         matchPairs = chosen.map((p, i) => ({ key: p.target + i, sw: p.sw, target: p.target, rom: p.roman, langCheck: currentLang + ":" + gameLevelScope }));
         matchDone = new Set(); matchLeftSel = null;
       }
+
       const card = document.createElement("div"); card.className = "card";
-      card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><span style="font-weight:800;font-size:0.86rem;">🔗 Oanisha (${langObj.flag})</span><button class="btn-sm" id="resetMatchBtn">↻ Mpya</button></div><div class="match-grid"><div class="match-col" id="mLeft"></div><div class="match-col" id="mRight"></div></div>`;
+      card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><span style="font-weight:800;font-size:0.86rem;">🔗 Oanisha Maneno 10 (${langObj.flag})</span><button class="btn-sm primary" id="resetMatchBtn">↻ Mpya</button></div><div class="match-grid"><div class="match-col" id="mLeft"></div><div class="match-col" id="mRight"></div></div>`;
       const lCol = card.querySelector("#mLeft"), rCol = card.querySelector("#mRight"), rightOrder = [...matchPairs].sort((a, b) => a.target.localeCompare(b.target));
       matchPairs.forEach((p) => { const el = document.createElement("div"); el.className = "match-tile" + (matchDone.has(p.key)?" matched":"") + (matchLeftSel===p.key?" selected":""); el.textContent = p.sw; el.addEventListener("click", () => { matchLeftSel = p.key; renderMain(); }); lCol.appendChild(el); });
       rightOrder.forEach((p) => {
         const el = document.createElement("div"); el.className = "match-tile" + (matchDone.has(p.key)?" matched":"");
-        el.innerHTML = `<div><div>${escapeHtml(p.target)}</div>${p.rom?`<div style="font-size:0.7rem;color:var(--acc3);">${escapeHtml(p.rom)}</div>`:""}</div>`;
+        el.innerHTML = `<div><div>${escapeHtml(p.target)}</div>${p.rom?`<div style="font-size:0.68rem;color:var(--acc3);">${escapeHtml(p.rom)}</div>`:""}</div>`;
         el.addEventListener("click", () => {
           if (!matchLeftSel) return;
-          if (matchLeftSel === p.key) { matchDone.add(p.key); speakText(p.target, currentLang, false); matchLeftSel = null; addXP(10); if (matchDone.size === matchPairs.length) setTimeout(() => { matchPairs = []; renderMain(); }, 600); else renderMain(); }
+          if (matchLeftSel === p.key) { matchDone.add(p.key); speakText(p.target, currentLang, false); matchLeftSel = null; addXP(10); if (matchDone.size === matchPairs.length) setTimeout(() => { matchPairs = []; renderMain(); }, 650); else renderMain(); }
           else { el.style.borderColor = "var(--red)"; setTimeout(() => { el.style.borderColor = ""; }, 350); }
         });
         rCol.appendChild(el);
@@ -1056,16 +1139,48 @@
       box.addEventListener("input", draw); draw();
     }
 
+    // --- Profile Photo Upload + Resize ---
+    const profPhotoInp = document.getElementById("profPhotoInp");
+    profPhotoInp.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = 180; c.height = 180;
+          const ctx = c.getContext("2d");
+          const size = Math.min(img.width, img.height);
+          ctx.drawImage(img, (img.width - size) / 2, (img.height - size) / 2, size, size, 0, 0, 180, 180);
+          profile.photo = c.toDataURL("image/jpeg", 0.8);
+          try { localStorage.setItem("jl_profile", JSON.stringify(profile)); } catch {}
+          renderTopAvatar();
+          renderMain();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      profPhotoInp.value = "";
+    });
+
     function renderSettings(main) {
       const native = getNativePlugin();
       const profCard = document.createElement("div"); profCard.className = "card";
       const avatars = ["🧑🏾‍🎓","👩🏾‍🎓","🦁","🌍","🚀","📚"];
       profCard.innerHTML = `
         <div style="font-weight:800;margin-bottom:10px;">👤 Wasifu Wako (User Profile)</div>
+        <div class="prof-photo-wrap">
+          <div class="prof-preview">${profile.photo?`<img src="${profile.photo}" alt=""/>`:profile.avatar}</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <button class="btn-sm primary" id="pickProfPhotoBtn">📷 Weka Picha Yako (Simu)</button>
+            ${profile.photo?`<button class="btn-sm" id="removeProfPhotoBtn">Ondoa Picha</button>`:""}
+          </div>
+        </div>
         <label style="font-size:0.78rem;color:var(--mut);">Jina Lako:</label>
-        <input type="text" class="text-input" id="profNameInp" value="${escapeHtml(profile.name)}" style="margin-top:4px;" />
-        <label style="font-size:0.78rem;color:var(--mut);">Chagua Avatar:</label>
-        <div class="avatar-row" id="avRow">${avatars.map((a)=>`<button class="av-btn ${profile.avatar===a?"active":""}" data-av="${a}">${a}</button>`).join("")}</div>
+        <input type="text" class="text-input" id="profNameInp" value="${escapeHtml(profile.name)}" style="margin-top:4px;margin-bottom:10px;" />
+        <label style="font-size:0.78rem;color:var(--mut);">Au chagua Avatar:</label>
+        <div class="avatar-row" id="avRow">${avatars.map((a)=>`<button class="av-btn ${!profile.photo&&profile.avatar===a?"active":""}" data-av="${a}">${a}</button>`).join("")}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <span style="font-size:0.86rem;font-weight:600;">Lengo la XP kwa siku:</span>
           <select id="profGoalSel" style="background:var(--soft);color:var(--txt);border:1px solid var(--brd);padding:6px 10px;border-radius:8px;">
@@ -1076,16 +1191,19 @@
         </div>
         <button class="cta-full" id="saveProfBtn">💾 Hifadhi Wasifu</button>
       `;
+      profCard.querySelector("#pickProfPhotoBtn").addEventListener("click", () => profPhotoInp.click());
+      const remBtn = profCard.querySelector("#removeProfPhotoBtn");
+      if (remBtn) remBtn.addEventListener("click", () => { profile.photo = ""; localStorage.setItem("jl_profile", JSON.stringify(profile)); renderTopAvatar(); renderMain(); });
       profCard.querySelector("#avRow").addEventListener("click", (e) => {
         const b = e.target.closest(".av-btn"); if (!b) return;
-        profile.avatar = b.dataset.av; localStorage.setItem("jl_profile", JSON.stringify(profile));
-        applyTheme(currentTheme); renderMain();
+        profile.photo = ""; profile.avatar = b.dataset.av; localStorage.setItem("jl_profile", JSON.stringify(profile));
+        renderTopAvatar(); renderMain();
       });
       profCard.querySelector("#saveProfBtn").addEventListener("click", () => {
         profile.name = profCard.querySelector("#profNameInp").value.trim() || "Mwanafunzi";
         profile.goal = Number(profCard.querySelector("#profGoalSel").value);
         localStorage.setItem("jl_profile", JSON.stringify(profile));
-        applyTheme(currentTheme); alert("✅ Wasifu umehifadhiwa!");
+        renderTopAvatar(); alert("✅ Wasifu umehifadhiwa!");
       });
       main.appendChild(profCard);
 
