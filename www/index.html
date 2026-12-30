@@ -1,12 +1,9 @@
 
 <!DOCTYPE html>
 <!--
-  JIFUNZE LUGHA v7.1 — FAST BOOT FIX (Imerekebisha tatizo la Plain Screen / Kutokurespond!)
-  Kilichoboreshwa:
-  - Kasi mara 1000x zaidi! Haijengi sub-levels zote 180 kwa mpigo wakati wa kufungua app.
-  - Ina ulinzi wa hitilafu (Safe Storage & Error Catcher) usioacha skrini tupu kamwe.
-  - Inabeba vitu vyote: A1.01–C2.30 (mada halisi), Namba 1–1,000,000 bila kuruka, Picha zinazobadilika na Level,
-    Michezo isiyojirudia, Kamusi kamili, User Profile, Themes 5, na Saa 24 za Ukumbusho!
+  JIFUNZE LUGHA v7.2 — SYNTAX FIX (Imerekebisha kosa la mabano "}" lililosababisha plain screen!)
+  Kila kitu sasa kinafanya kazi: Kozi 180 (mada zinazoendana), Namba 1–1,000,000, Picha zinazobadilika na Level,
+  Michezo isiyojirudia, Kamusi kamili, User Profile, Themes 5, na Saa 24 za Ukumbusho!
 
   JINSI YA KUWEKA:
   1. Bonyeza Copy chini ya meseji hii -> fungua www/index.html kule GitHub -> Edit -> Select All & Paste.
@@ -162,6 +159,12 @@
   </div>
 
   <script>
+    window.onerror = function (msg, src, line) {
+      var m = document.getElementById("mainScroll");
+      if (m) m.innerHTML = '<div class="card">Hitilafu (L' + line + '): ' + msg + '</div>';
+    };
+  </script>
+  <script>
     Array.from(document.body.childNodes).forEach((n) => { if (n.nodeType === 3 && n.textContent.includes("```")) n.remove(); });
 
     function safeReadJSON(key, fallback) {
@@ -295,7 +298,7 @@
       ["body","Kichwa, Jicho, Mkono","Head, Eye, Hand|Hed, Ai, Hand","Cabeza, Ojo, Mano|Ka-be-sa, O-ho, Ma-no","Tête, Œil, Main|Tet, Ey, Man","头、眼睛、手|Tóu, Yǎnjing, Shǒu|To, Yen-jing, Sho","머리, 눈, 손|Meori, Nun, Son|Mo-ri, Nun, Son"],
       ["animals","Mbwa, Paka, Simba, Ndege","Dog, Cat, Lion, Bird|Dog, Kat, La-yon, Bad","Perro, Gato, León, Pájaro|Pe-rro, Ga-to, Le-on","Chien, Chat, Lion, Oiseau|Shyan, Sha, Lyon","狗、猫、狮子、鸟|Gǒu, Māo, Shīzi, Niǎo|Go, Mao, Shi-dzi","개, 고양이, 사자, 새|Gae, Goyangi, Saja, Sae|Ge, Go-yang-i, Sa-ja, Se"],
       ["weather","Jua, Mvua, Baridi, Joto","Sun, Rain, Cold, Hot|San, Rein, Kold, Hot","Sol, Lluvia, Frío, Calor|Sol, Yu-vya, Fri-o","Soleil, Pluie, Froid, Chaud|So-lei, Plwi, Frwa","太阳、雨、冷、热|Tàiyáng, Yǔ, Lěng, Rè|Tai-yang, Yu, Leng, Re","태양, 비, 춥다, 덥다|Taeyang, Bi, Chupda, Deopda|Te-yang, Bi, Chup-da, Dop-da"],
-      ["travel","Gari, Basi, Treni, Ndege","Car, Bus, Train, Airplane|Kaa, Bas, Trein, Ea-plein","Coche, Autobús, Tren, Avión|Ko-che, Au-to-bus, Tren","Voiture, Bus, Train, Avion|Vwa-tyur, Bys, Tran","汽车、公交、火车、飞机|Qìchē, Gōngjiāo, Huǒchē, Fēijī|Chi-che, Gong-jyao, Fei-ji","차, 버스, 기차, 비행기|Cha, Beoseu, Gicha, Bihaenggi|Cha, Bo-su, Gi-cha, Bi-heng-gi"],
+      ["travel","Gari, Basi, Treni, Ndege","Car, Bus, Train, Airplane|Kaa, Bas, Trein, Ea-plein","Coche, Autobús, Tren, Avión|Ko-che, Au-to-bus, Tren","Voiture, Bus, Train, Avion|Vwa-tyur, Bys, Tran","汽车、公交、火车、飞机|Qìchē, Gōngjiāo, Huǒchē, Fēijī|Chi-che, Gong-jyao, Hwo-che, Fei-ji","차, 버스, 기차, 비행기|Cha, Beoseu, Gicha, Bihaenggi|Cha, Bo-su, Gi-cha, Bi-heng-gi"],
       ["market","Bei gani hii? / Pesa","How much? / Money|Hau mach? / Ma-ni","¿Cuánto cuesta? / Dinero|Kwan-to kwes-ta? / Di-ne-ro","C'est combien ? / Argent|Se kom-byen? / Ar-zhan","多少钱？/ 钱|Duōshao qián? / Qián|Dwo-shao chyen? / Chyen","얼마예요? / 돈|Eolmayeyo? / Don|Ol-ma-ye-yo? / Don"],
       ["yesno","Ndiyo / Hapana / Labda","Yes / No / Maybe|Yes / No / Mei-bi","Sí / No / Tal vez|Si / No / Tal bes","Oui / Non / Peut-être|Wi / Non / Peu-te-tr","是 / 不是 / 也许|Shì / Bú shì / Yěxǔ|Shi / Bu shi / Ye-shyu","네 / 아니요 / 아마도|Ne / Aniyo / Amado|Ne / A-ni-yo / A-ma-do"],
       ["help","Nisaidie! Nimepotea!","Help me! I am lost!|Help mi! Ai em lost!","¡Ayúdame! Estoy perdido|A-yu-da-me! Es-toi per-di-do","Aidez-moi ! Je suis perdu|E-de mwa! Zhe swi per-dyu","帮帮我！我迷路了！|Bāngbang wǒ! Wǒ mílù le!|Bang-bang wo! Wo mi-lu le!","도와주세요! 길을 잃었어요!|Dowajuseyo! Gireul ireosseoyo!|Do-wa-ju-se-yo! Gi-rul i-ro-so-yo!"],
@@ -537,7 +540,6 @@
     }
     function saveProgress() { try { localStorage.setItem("jl_course_prog", JSON.stringify(progress)); } catch {} }
 
-    // FAST O(1) check — no heavy computation for uncompleted sub-levels!
     function isSubPassed(langId, globalIdx) {
       const p = progress[langId] && progress[langId][globalIdx];
       if (!p || !p.assess || !p.speak || !Array.isArray(p.lessons)) return false;
@@ -1005,7 +1007,7 @@
       main.appendChild(info);
 
       const box = document.createElement("input"); box.className = "search-box";
-      box.placeholder = "Andika neno au namba yoyote (mfano: maji, 54320)...";
+      box.placeholder = "Andika neno au namba yoyote (mfano: maji, 45800)...";
       box.value = window._dictQ || ""; main.appendChild(box);
 
       const fStrip = document.createElement("div"); fStrip.className = "level-strip";
@@ -1141,7 +1143,7 @@
       donateModal.classList.add("open");
     }
     document.getElementById("closeDonateBtn").addEventListener("click", () => donateModal.classList.remove("open"));
-    donateModal.addEventListener("click", (e) => { if (e.target === donateModal) donateModal.classList.remove("open"));
+    donateModal.addEventListener("click", (e) => { if (e.target === donateModal) donateModal.classList.remove("open"); });
     document.getElementById("copyDonateBtn").addEventListener("click", () => {
       if (navigator.clipboard) navigator.clipboard.writeText(DONATE_CONFIG.number.replace(/\s+/g, "")).catch(() => {});
       const btn = document.getElementById("copyDonateBtn"); btn.textContent = "✅ Namba Imenakiliwa!";
