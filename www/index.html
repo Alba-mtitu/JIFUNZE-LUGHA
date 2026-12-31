@@ -1,11 +1,14 @@
 
 <!DOCTYPE html>
 <!--
-  JIFUNZE LUGHA v8.1 — PURE TOPIC-MATCHED LESSONS + CLEAN "Changia (uendeshaji)" PANEL!
-  Kilichoboreshwa:
-  1. Panel ya kuchangia sasa inaandika "Changia (uendeshaji)" pekee bila maneno ya ziada.
-  2. Kila sub-level sasa inapakia maneno na sentensi za MADA HIYO HIYO PEKEE (hakuna kuchanganya maji/gari kwenye Siku & Muda au Familia!), na ina masomo 6–8 kwa kila sub-level.
-  3. Tafsiri sahihi za Kiswahili ("Sisi tunataka gari", "Sisi tunahitaji mbwa"), Profile Photo, Themes 5, Masaa 24, na Oanisha 10.
+  JIFUNZE LUGHA v9.0 — APP ADMINISTRATOR MODE + SWAHILI NGELI GRAMMAR FIX!
+  Kilichoongezwa:
+  1. 🔐 APP ADMINISTRATOR MODE (PIN ya kuanzia: 2026):
+     - Fungua kwenye Mipangilio -> "Msimamizi (Admin)" au gusa jina "JIFUNZE LUGHA" mara 5!
+     - Uwezo wa KUFUNGUA SUB-LEVELS ZOTE 180 bila kujibu quizzes ili ukague masomo yote!
+     - Kitufe cha "✏️ Hariri" kwenye KILA neno/sentensi (Lessons, Picha, Kamusi) ili urekebishe tafsiri yoyote moja kwa moja kwenye simu yako!
+     - Kitufe cha "➕ Ongeza Somo" kuongeza maneno yako mapya ndani ya sub-level yoyote + Export/Backup marekebisho yako!
+  2. Marekebisho ya Ngeli za Kiswahili ("Haya ni maziwa", "Hii ni chai", "Huyu ni mama", "Nzuri sana / Mzima").
 
   JINSI YA KUWEKA:
   1. Bonyeza Copy chini ya meseji hii -> fungua www/index.html kule GitHub -> Edit -> Select All & Paste.
@@ -35,9 +38,11 @@
     .app-shell { width:100%; max-width:700px; min-height:100vh; min-height:100dvh; background:var(--bg); display:flex; flex-direction:column; border-left:1px solid var(--brd); border-right:1px solid var(--brd); }
     .top-bar { padding:calc(14px + var(--st)) 16px 10px; background:var(--card); border-bottom:1px solid var(--brd); position:sticky; top:0; z-index:20; }
     .top-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
-    .brand { display:flex; align-items:center; gap:8px; font-weight:800; font-size:1rem; }
+    .brand { display:flex; align-items:center; gap:8px; font-weight:800; font-size:0.98rem; cursor:pointer; }
     .brand-icon { width:32px; height:32px; border-radius:50%; background:var(--acc); color:#fff; display:grid; place-items:center; overflow:hidden; flex-shrink:0; }
     .brand-icon img { width:100%; height:100%; object-fit:cover; }
+    .admin-pill { background:var(--red); color:#fff; font-size:0.62rem; font-weight:900; padding:2px 6px; border-radius:999px; display:none; }
+    .admin-pill.show { display:inline-block; }
     .stats-pills { display:flex; align-items:center; gap:5px; }
     .stat-pill { background:var(--soft); border:1px solid var(--brd); padding:4px 9px; border-radius:999px; font-size:0.72rem; font-weight:700; }
     .lang-strip,.level-strip { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px 0; }
@@ -70,16 +75,18 @@
     .stage-btn { background:var(--soft); border:1.5px solid var(--brd); border-radius:14px; padding:12px 6px; color:var(--txt); font-weight:700; font-size:0.78rem; cursor:pointer; text-align:center; }
     .stage-btn.pass { border-color:var(--acc); color:var(--acc); }
     .stage-btn.highlight { border-color:var(--acc2); color:var(--acc2); }
-    .word-card { background:var(--card); border:1px solid var(--brd); border-radius:16px; padding:13px; display:flex; flex-direction:column; gap:6px; }
+    .word-card { background:var(--card); border:1px solid var(--brd); border-radius:16px; padding:13px; display:flex; flex-direction:column; gap:6px; position:relative; }
     .word-target { font-size:1.12rem; font-weight:800; }
     .word-roman { font-size:0.8rem; color:var(--acc3); }
     .word-pron { font-size:0.76rem; color:var(--acc2); }
     .word-sw { font-size:0.88rem; font-weight:600; color:var(--acc); padding-top:6px; border-top:1px solid var(--brd); }
     .grammar-tip { background:var(--soft); border-left:3px solid var(--acc3); padding:8px 11px; border-radius:10px; font-size:0.78rem; color:var(--mut); line-height:1.4; }
+    .edit-btn { background:rgba(239,68,68,0.16); border:1px solid var(--red); color:#fca5a5; padding:4px 9px; border-radius:999px; font-size:0.7rem; font-weight:700; cursor:pointer; }
+    .admin-bar { background:rgba(239,68,68,0.12); border:1px solid var(--red); border-radius:14px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:0.8rem; }
     .num-pager { display:flex; justify-content:space-between; align-items:center; gap:6px; background:var(--card); padding:10px; border-radius:14px; border:1px solid var(--brd); flex-wrap:wrap; }
     .hidden-word-box { background:var(--soft); border:2px dashed var(--brd); border-radius:16px; padding:20px 14px; text-align:center; margin:10px 0; cursor:pointer; }
     .hidden-word-box.revealed { border-style:solid; border-color:var(--acc); }
-    .text-input,.search-box { width:100%; background:var(--bg); color:var(--txt); border:1.5px solid var(--brd); border-radius:12px; padding:11px 12px; font-size:0.94rem; outline:none; }
+    .text-input,.search-box { width:100%; background:var(--bg); color:var(--txt); border:1.5px solid var(--brd); border-radius:12px; padding:10px 12px; font-size:0.92rem; outline:none; margin-bottom:8px; }
     .text-input:focus,.search-box:focus { border-color:var(--acc); }
     .blitz-hud { display:flex; justify-content:space-between; align-items:center; background:var(--soft); padding:10px 14px; border-radius:14px; border:1px solid var(--brd); font-weight:800; margin-bottom:10px; }
     .mic-btn { width:80px; height:80px; border-radius:50%; background:var(--acc); color:#fff; border:none; font-size:2rem; display:grid; place-items:center; margin:12px auto; cursor:pointer; }
@@ -131,7 +138,7 @@
   <div class="app-shell">
     <header class="top-bar">
       <div class="top-row">
-        <div class="brand"><div class="brand-icon" id="topAvatar">📖</div><span>JIFUNZE LUGHA</span></div>
+        <div class="brand" id="brandTap"><div class="brand-icon" id="topAvatar">📖</div><span>JIFUNZE LUGHA</span><span class="admin-pill" id="adminBadge">ADMIN</span></div>
         <div class="stats-pills">
           <div class="stat-pill" id="courseProgressPill">0/180</div>
           <div class="stat-pill" id="streakPill">🔥 1</div>
@@ -152,6 +159,7 @@
 
   <input type="file" id="profPhotoInp" accept="image/*" hidden />
 
+  <!-- Donate Modal -->
   <div class="modal-backdrop" id="donateModal">
     <div class="sheet">
       <div class="sheet-head"><span style="font-weight:800;font-size:1.05rem;">❤️ Changia (uendeshaji)</span><button class="btn-sm" id="closeDonateBtn">Funga</button></div>
@@ -162,6 +170,27 @@
       </div>
       <button class="cta-full" id="copyDonateBtn">📋 Copy Namba ya Kuchangia</button>
       <button class="cta-full" id="callDonateBtn" style="background:var(--acc2);color:#1a1000;">📞 Fungua Simu (Piga / Tuma)</button>
+    </div>
+  </div>
+
+  <!-- Admin Edit / Add Modal -->
+  <div class="modal-backdrop" id="adminEditModal">
+    <div class="sheet">
+      <div class="sheet-head"><span style="font-weight:800;font-size:1rem;" id="adminEditTitle">✏️ Hariri Somo</span><button class="btn-sm" id="closeAdminEditBtn">Funga</button></div>
+      <label style="font-size:0.76rem;color:var(--mut);">Kiswahili:</label>
+      <input type="text" class="text-input" id="edSw" />
+      <label style="font-size:0.76rem;color:var(--mut);">Lugha Lengwa (Target):</label>
+      <input type="text" class="text-input" id="edTarget" />
+      <label style="font-size:0.76rem;color:var(--mut);">Romanization / Pinyin (Kama ipo):</label>
+      <input type="text" class="text-input" id="edRoman" />
+      <label style="font-size:0.76rem;color:var(--mut);">Matamshi kwa Kiswahili:</label>
+      <input type="text" class="text-input" id="edPron" />
+      <label style="font-size:0.76rem;color:var(--mut);">Maelezo / Kidokezo:</label>
+      <input type="text" class="text-input" id="edTip" />
+      <div style="display:flex;gap:8px;">
+        <button class="cta-full" id="saveAdminEditBtn">💾 Hifadhi Mabadiliko</button>
+        <button class="cta-full" id="resetAdminItemBtn" style="background:var(--soft);color:var(--txt);border:1px solid var(--brd);display:none;">↺ Rudisha Awali</button>
+      </div>
     </div>
   </div>
 
@@ -258,7 +287,7 @@
       ["greet","Habari za jioni","Good evening|Gud iv-ning","Buenas tardes|Bwe-nas tar-des","Bonsoir|Bon-swaa","晚上好|Wǎnshang hǎo|Wan-shang hao","안녕하세요 (저녁)|Annyeonghaseyo|An-nyong-ha-se-yo"],
       ["greet","Usiku mwema","Good night|Gud nait","Buenas noches|Bwe-nas no-ches","Bonne nuit|Bon nwi","晚安|Wǎn'ān|Wan-an","잘 자요|Jal jayo|Jal ja-yo"],
       ["greet","Hali yako?","How are you?|Hau a yu?","¿Cómo estás?|Ko-mo es-tas?","Comment ça va ?|Ko-man sa va?","你好吗？|Nǐ hǎo ma?|Ni hao ma?","잘 지냈어요?|Jal jinaesseoyo?|Jal ji-ne-so-yo?"],
-      ["greet","Mzuri sana, asante","I am fine, thank you|Ai em fain, thenk yu","Muy bien, gracias|Mui byen, gra-syas","Ça va bien, merci|Sa va byen, mer-si","我很好，谢谢|Wǒ hěn hǎo, xièxie|Wo hen hao, shye-shye","잘 지냈어요, 감사합니다|Jal jinaesseoyo, gamsahamnida|Jal ji-ne-so-yo, gam-sa-ham-ni-da"],
+      ["greet","Sijambo / Nzuri sana, asante","I am fine, thank you|Ai em fain, thenk yu","Muy bien, gracias|Mui byen, gra-syas","Ça va bien, merci|Sa va byen, mer-si","我很好，谢谢|Wǒ hěn hǎo, xièxie|Wo hen hao, shye-shye","잘 지냈어요, 감사합니다|Jal jinaesseoyo, gamsahamnida|Jal ji-ne-so-yo, gam-sa-ham-ni-da"],
       ["greet","Tafadhali","Please|Pliiz","Por favor|Por fa-vor","S'il vous plaît|Sil vu ple","请|Qǐng|Ching","부탁해요|Butakhaeyo|Bu-tak-he-yo"],
       ["greet","Asante sana","Thank you very much|Thenk yu ve-ri mach","Muchas gracias|Mu-chas gra-syas","Merci beaucoup|Mer-si bo-ku","非常感谢|Fēicháng gǎnxiè|Fei-chang gan-shye","정말 감사합니다|Jeongmal gamsahamnida|Jong-mal gam-sa-ham-ni-da"],
       ["greet","Karibu (usijali)","You are welcome|Yu a wel-kam","De nada|De na-da","De rien|De ryan","不客气|Bú kèqi|Bu ke-chi","천만에요|Cheonmaneyo|Chon-ma-ne-yo"],
@@ -293,19 +322,19 @@
       ["family","Bibi","Grandmother|Grand-ma-dha","Abuela|A-bwe-la","Grand-mère|Gran-mer","奶奶|Nǎinai|Nai-nai","할머니|Halmeoni|Hal-mo-ni"],
       ["family","Mume na Mke","Husband and Wife|Haz-band end Waif","Esposo y Esposa|Es-po-so i Es-po-sa","Mari et Femme|Ma-ri e Fam","丈夫和妻子|Zhàngfu hé Qīzi|Jang-fu he Chi-dzi","남편과 아내|Nampyeongwa Anae|Nam-pyon-gwa A-ne"],
       ["family","Familia yangu ni kubwa","My family is big|Mai fe-mi-li iz big","Mi familia es grande|Mi fa-mi-lya es gran-de","Ma famille est grande|Ma fa-mii e grand","我的家很大|Wǒ de jiā hěn dà|Wo de jya hen da","우리 가족은 커요|Uri gajogeun keoyo|U-ri ga-jo-gun ko-yo"],
-      ["drinks","Maji ya kunywa","Drinking water|Drin-king wo-ta","Agua potable|A-gwa po-ta-ble","Eau potable|O po-ta-bl","饮用水|Yǐnyòngshuǐ|Yin-yong-shwei","마실 물|Masil mul|Ma-shil mul"],
-      ["drinks","Chai ya moto","Hot tea|Hot tii","Té caliente|Te ka-lyen-te","Thé chaud|Te sho","热茶|Rè chá|Re cha","따뜻한 차|Ttatteuthan cha|Ta-tu-tan cha"],
+      ["drinks","Maji","Water|Wo-ta","Agua|A-gwa","Eau|O","水|Shuǐ|Shwei","물|Mul|Mul"],
+      ["drinks","Chai","Tea|Tii","Té|Te","Thé|Te","茶|Chá|Cha","차|Cha|Cha"],
       ["drinks","Kahawa","Coffee|Ko-fi","Café|Ka-fe","Café|Ka-fe","咖啡|Kāfēi|Ka-fei","커피|Keopi|Ko-pi"],
-      ["drinks","Maziwa safi","Fresh milk|Fresh milk","Leche fresca|Le-che fres-ka","Lait frais|Le fre","鲜牛奶|Xiān niúnǎi|Shyen nyo-nai","신선한 우유|Sinseonhan uyu|Shin-son-han u-yu"],
-      ["drinks","Juisi ya matunda","Fruit juice|Frut jus","Jugo de frutas|Hu-go de fru-tas","Jus de fruits|Zhyu de frwi","果汁|Guǒzhī|Gwo-ji","과일 주스|Gwail juseu|Gwa-il ju-su"],
+      ["drinks","Maziwa","Milk|Milk","Leche|Le-che","Lait|Le","牛奶|Niúnǎi|Nyo-nai","우유|Uyu|U-yu"],
+      ["drinks","Juisi","Juice|Jus","Jugo|Hu-go","Jus|Zhyu","果汁|Guǒzhī|Gwo-ji","주스|Juseu|Ju-su"],
       ["drinks","Soda baridi","Cold soda|Kold so-da","Refresco frío|Re-fres-ko fri-o","Soda frais|So-da fre","冰汽水|Bīng qìshuǐ|Bing chi-shwei","차가운 탄산음료|Chagaun tansaneumnyo|Cha-ga-un tan-san-um-nyo"],
       ["food","Mkate","Bread|Bred","Pan|Pan","Pain|Pan","面包|Miànbāo|Myen-bao","빵|Ppang|Pang"],
       ["food","Wali","Rice|Rais","Arroz|A-rroz","Riz|Ri","米饭|Mǐfàn|Mi-fan","밥|Bap|Bap"],
       ["food","Mayai","Eggs|Egz","Huevos|We-vos","Œufs|Eu","鸡蛋|Jīdàn|Ji-dan","계란|Gyeran|Gye-ran"],
       ["food","Samaki","Fish|Fish","Pescado|Pes-ka-do","Poisson|Pwa-son","鱼|Yú|Yu","생선|Saengseon|Seng-son"],
       ["food","Nyama","Meat|Miit","Carne|Kar-ne","Viande|Vyand","肉|Ròu|Ro","고기|Gogi|Go-gi"],
-      ["food","Chumvi na Sukari","Salt and Sugar|Solt end Shu-ga","Sal y Azúcar|Sal i A-su-kar","Sel et Sucre|Sel e Syukr","盐和糖|Yán hé Táng|Yen he Tang","소금과 설탕|Sogeumgwa Seoltang|So-gum-gwa Sol-tang"],
-      ["fruits","Tufaa (Apple)","Apple|A-po","Manzana|Man-za-na","Pomme|Pom","苹果|Píngguǒ|Ping-gwo","사과|Sagwa|Sa-gwa"],
+      ["food","Sukari na Chumvi","Sugar and Salt|Shu-ga end Solt","Azúcar y Sal|A-su-kar i Sal","Sucre et Sel|Syukr e Sel","糖和盐|Táng hé Yán|Tang he Yen","설탕과 소금|Seoltanggwa Sogeum|Sol-tang-gwa So-gum"],
+      ["fruits","Tufaa","Apple|A-po","Manzana|Man-za-na","Pomme|Pom","苹果|Píngguǒ|Ping-gwo","사과|Sagwa|Sa-gwa"],
       ["fruits","Ndizi","Banana|Ba-na-na","Plátano|Pla-ta-no","Banane|Ba-nan","香蕉|Xiāngjiāo|Shyang-jyao","바나나|Banana|Ba-na-na"],
       ["fruits","Embe","Mango|Man-go","Mango|Man-go","Mangue|Mang","芒果|Mángguǒ|Mang-gwo","망고|Manggo|Mang-go"],
       ["fruits","Limao","Lemon|Le-mon","Limón|Li-mon","Citron|Si-tron","柠檬|Níngméng|Ning-meng","레몬|Remon|Re-mon"],
@@ -333,9 +362,9 @@
       ["colors","Njano","Yellow|Ye-lo","Amarillo|A-ma-ri-yo","Jaune|Zhon","黄色|Huángsè|Hwang-se","노란색|Noransaek|No-ran-sek"],
       ["colors","Nyeusi na Nyeupe","Black and White|Blak end Wait","Negro y Blanco|Ne-gro i Blan-ko","Noir et Blanc|Nwar e Blan","黑色和白色|Hēisè hé Báisè|Hei-se he Bai-se","검정과 하양|Geomjeonggwa Hayang|Gom-jong-gwa Ha-yang"],
       ["body","Kichwa","Head|Hed","Cabeza|Ka-be-sa","Tête|Tet","头|Tóu|To","머리|Meori|Mo-ri"],
-      ["body","Jicho / Macho","Eye / Eyes|Ai / Aiz","Ojo / Ojos|O-ho / O-hos","Œil / Yeux|Ey / Yeu","眼睛|Yǎnjing|Yen-jing","눈|Nun|Nun"],
+      ["body","Jicho","Eye|Ai","Ojo|O-ho","Œil|Ey","眼睛|Yǎnjing|Yen-jing","눈|Nun|Nun"],
       ["body","Mkono","Hand|Hand","Mano|Ma-no","Main|Man","手|Shǒu|Sho","손|Son|Son"],
-      ["body","Mguu","Foot / Leg|Fut / Leg","Pie / Pierna|Pye / Pyer-na","Pied / Jambe|Pye / Zhamb","脚|Jiǎo|Jyao","발|Bal|Bal"],
+      ["body","Mguu","Foot|Fut","Pie|Pye","Pied|Pye","脚|Jiǎo|Jyao","발|Bal|Bal"],
       ["animals","Mbwa","Dog|Dog","Perro|Pe-rro","Chien|Shyan","狗|Gǒu|Go","개|Gae|Ge"],
       ["animals","Paka","Cat|Kat","Gato|Ga-to","Chat|Sha","猫|Māo|Mao","고양이|Goyangi|Go-yang-i"],
       ["animals","Simba","Lion|La-yon","León|Le-on","Lion|Lyon","狮子|Shīzi|Shi-dzi","사자|Saja|Sa-ja"],
@@ -386,50 +415,69 @@
 
     const A1_SUB_TAG = ["greet","intro","numbers","time","family","drinks","food","fruits","home","school","clothes","colors","body","animals","weather","travel","market","yesno","help","questions","questions","verbs","feelings","verbs","feelings","dir","phone","greet"];
 
+    // Smart Swahili Ngeli Demonstrative ("Haya ni maziwa", "Hii ni chai", "Huyu ni mama", "Hiki ni kitabu", "Huu ni mkate")
+    function swDemo(sw) {
+      const low = String(sw || "").toLowerCase();
+      if (/^(maziwa|maji|mayai|macho)/.test(low)) return "Haya ni";
+      if (/^(mama|baba|kaka|dada|mtoto|rafiki|babu|bibi|mume|mwalimu|mwanafunzi|mbwa|paka|simba|ndege)/.test(low)) return "Huyu ni";
+      if (/^(kitabu|kiti|kitanda|kichwa|kitunguu|chakula)/.test(low)) return "Hiki ni";
+      if (/^(viatu)/.test(low)) return "Hivi ni";
+      if (/^(mkate|mlango|mkono|mguu)/.test(low)) return "Huu ni";
+      return "Hii ni";
+    }
+
+    let adminOverrides = safeReadJSON("jl_admin_overrides", {});
+    let adminSubCustom = safeReadJSON("jl_admin_sub_custom", {});
+    let adminUnlocked = safeReadJSON("jl_admin_unlocked", false);
+    let adminUnlockAll = safeReadJSON("jl_admin_unlock_all", false);
+    let adminPin = localStorage.getItem("jl_admin_pin") || "2026";
+
+    function applyOverride(langId, item) {
+      const bk = item.baseKey || `${langId}::${item.target}`;
+      const ov = adminOverrides[bk];
+      if (ov) return { ...item, ...ov, baseKey: bk, edited: true };
+      return { ...item, baseKey: bk };
+    }
+
     function getRowsByTag(langId, tag) {
-      const col = { en:2, es:3, fr:4, zh:5, ko:6 }[langId];
-      const out = [];
+      const col = { en:2, es:3, fr:4, zh:5, ko:6 }[langId], out = [];
       for (let i = 0; i < TOPIC_ROWS.length; i++) {
-        const r = TOPIC_ROWS[i];
-        if (r[0] !== tag) continue;
-        const pts = r[col].split("|");
-        const isCjk = (langId === "zh" || langId === "ko");
-        out.push({ sw:r[1], target:pts[0], roman:isCjk?(pts[1]||""):"", pron:isCjk?(pts[2]||pts[1]):(pts[1]||pts[0]), tip:"Mada: "+tag.toUpperCase() });
+        const r = TOPIC_ROWS[i]; if (r[0] !== tag) continue;
+        const pts = r[col].split("|"), isCjk = (langId === "zh" || langId === "ko");
+        out.push(applyOverride(langId, { sw:r[1], target:pts[0], roman:isCjk?(pts[1]||""):"", pron:isCjk?(pts[2]||pts[1]):(pts[1]||pts[0]), tip:"Mada: "+tag.toUpperCase() }));
       }
       return out;
     }
 
-    // Topic-PURE Lesson Expander: expands ONLY using words from that SAME topic so lessons NEVER mix unrelated topics!
-    function expandSameTopic(langId, baseItems, tag) {
+    // Topic-PURE Lesson Expander (Uses ONLY words from that same topic with proper Swahili Ngeli!)
+    function expandSameTopic(langId, baseItems, themeName) {
       const out = [...baseItems];
-      const tTemplates = {
+      const mk = {
         en: (w) => [
-          { sw:`Hii ni: ${w.sw}`, target:`This is: ${w.target}`, roman:"", pron:`Dhis iz: ${w.pron}`, tip:`Mada ya ${tag}` },
-          { sw:`Ninajifunza: ${w.sw}`, target:`I am learning: ${w.target}`, roman:"", pron:`Ai em la-ning: ${w.pron}`, tip:`Mada ya ${tag}` }
+          { sw:`${swDemo(w.sw)} ${w.sw.toLowerCase()}`, target:`This is ${w.target.toLowerCase()}`, roman:"", pron:`Dhis iz ${w.pron}`, tip:`Sentensi ya ${themeName}` },
+          { sw:`Ninajifunza neno: ${w.sw}`, target:`I am learning: ${w.target}`, roman:"", pron:`Ai em la-ning: ${w.pron}`, tip:`Mazoezi ya ${themeName}` }
         ],
         es: (w) => [
-          { sw:`Hii ni: ${w.sw}`, target:`Esto es: ${w.target}`, roman:"", pron:`Es-to es: ${w.pron}`, tip:`Mada ya ${tag}` },
-          { sw:`Ninajifunza: ${w.sw}`, target:`Aprendo: ${w.target}`, roman:"", pron:`A-pren-do: ${w.pron}`, tip:`Mada ya ${tag}` }
+          { sw:`${swDemo(w.sw)} ${w.sw.toLowerCase()}`, target:`Esto es ${w.target.toLowerCase()}`, roman:"", pron:`Es-to es ${w.pron}`, tip:`Sentensi ya ${themeName}` },
+          { sw:`Ninajifunza neno: ${w.sw}`, target:`Aprendo: ${w.target}`, roman:"", pron:`A-pren-do: ${w.pron}`, tip:`Mazoezi ya ${themeName}` }
         ],
         fr: (w) => [
-          { sw:`Hii ni: ${w.sw}`, target:`C'est : ${w.target}`, roman:"", pron:`Se: ${w.pron}`, tip:`Mada ya ${tag}` },
-          { sw:`Ninajifunza: ${w.sw}`, target:`J'apprends : ${w.target}`, roman:"", pron:`Zha-pran: ${w.pron}`, tip:`Mada ya ${tag}` }
+          { sw:`${swDemo(w.sw)} ${w.sw.toLowerCase()}`, target:`C'est ${w.target.toLowerCase()}`, roman:"", pron:`Se ${w.pron}`, tip:`Sentensi ya ${themeName}` },
+          { sw:`Ninajifunza neno: ${w.sw}`, target:`J'apprends : ${w.target}`, roman:"", pron:`Zha-pran: ${w.pron}`, tip:`Mazoezi ya ${themeName}` }
         ],
         zh: (w) => [
-          { sw:`Hii ni: ${w.sw}`, target:`这是 ${w.target}`, roman:`Zhè shì ${w.roman||w.target}`, pron:`Je shi ${w.pron}`, tip:`Mada ya ${tag}` },
-          { sw:`Ninajifunza: ${w.sw}`, target:`我在学 ${w.target}`, roman:`Wǒ zài xué ${w.roman||w.target}`, pron:`Wo dzai shwe ${w.pron}`, tip:`Mada ya ${tag}` }
+          { sw:`${swDemo(w.sw)} ${w.sw.toLowerCase()}`, target:`这是 ${w.target}`, roman:`Zhè shì ${w.roman||w.target}`, pron:`Je shi ${w.pron}`, tip:`Sentensi ya ${themeName}` },
+          { sw:`Ninajifunza neno: ${w.sw}`, target:`我在学 ${w.target}`, roman:`Wǒ zài xué ${w.roman||w.target}`, pron:`Wo dzai shwe ${w.pron}`, tip:`Mazoezi ya ${themeName}` }
         ],
         ko: (w) => [
-          { sw:`Hii ni: ${w.sw}`, target:`이것은 ${w.target}`, roman:`Igeoseun ${w.roman||w.target}`, pron:`I-go-sun ${w.pron}`, tip:`Mada ya ${tag}` },
-          { sw:`Ninajifunza: ${w.sw}`, target:`${w.target} 배워요`, roman:`${w.roman||w.target} baewoyo`, pron:`${w.pron} be-wo-yo`, tip:`Mada ya ${tag}` }
+          { sw:`${swDemo(w.sw)} ${w.sw.toLowerCase()}`, target:`이것은 ${w.target}`, roman:`Igeoseun ${w.roman||w.target}`, pron:`I-go-sun ${w.pron}`, tip:`Sentensi ya ${themeName}` },
+          { sw:`Ninajifunza neno: ${w.sw}`, target:`${w.target} 배워요`, roman:`${w.roman||w.target} baewoyo`, pron:`${w.pron} be-wo-yo`, tip:`Mazoezi ya ${themeName}` }
         ]
       }[langId];
 
       let k = 0;
       while (out.length < 12 && baseItems.length > 0 && k < baseItems.length * 2) {
-        const src = baseItems[k % baseItems.length];
-        const variants = tTemplates(src);
-        const pick = variants[Math.floor(k / baseItems.length) % variants.length];
+        const src = baseItems[k % baseItems.length], vars = mk(src), pick = applyOverride(langId, vars[Math.floor(k / baseItems.length) % vars.length]);
         if (!out.some((x) => x.target === pick.target)) out.push(pick);
         k++;
       }
@@ -440,13 +488,12 @@
       const bank = PIC_BANK[lvlId] || PIC_BANK.A1, col = { en:3, es:4, fr:5, zh:6, ko:7 }[langId];
       const list = bank.map((row, i) => {
         const pts = row[col].split("|");
-        return { key:`p:${langId}:${lvlId}:${i}`, emoji:row[0], bg:row[1], sw:row[2], target:pts[0], roman:pts[1]||"", pron:pts[2]||pts[1]||pts[0] };
+        return applyOverride(langId, { key:`p:${langId}:${lvlId}:${i}`, emoji:row[0], bg:row[1], sw:row[2], target:pts[0], roman:pts[1]||"", pron:pts[2]||pts[1]||pts[0] });
       });
       const shift = subOffset % list.length;
       return [...list.slice(shift), ...list.slice(0, shift)];
     }
 
-    // 100% GRAMMATICALLY ACCURATE SWAHILI + 5-LANGUAGE SENTENCES FOR GAMES & KAMUSI!
     const SENTENCE_OBJS = [
       ["maji","water","agua","de l'eau","水","shuǐ","shwei","물","mul","mul"],
       ["mkate","bread","pan","du pain","面包","miànbāo","myen-bao","빵","ppang","pang"],
@@ -499,7 +546,7 @@
             } else {
               target = `${su.ko[0]} ${ob[7]} ${vb.ko[0]}`; roman = `${su.ko[1]} ${ob[8]} ${vb.ko[1]}`; pron = `${su.ko[2]} ${ob[9]} ${vb.ko[2]}`;
             }
-            out.push({ sw:swSent, target, roman, pron, tip:`${su.sw} + ${su.pf}${vb.sw}` });
+            out.push(applyOverride(langId, { sw:swSent, target, roman, pron, tip:`${su.sw} + ${su.pf}${vb.sw}` }));
           }
         }
       }
@@ -529,10 +576,11 @@
     let profile = safeReadJSON("jl_profile", { name:"Mwanafunzi", avatar:"🧑🏾‍🎓", goal:100, photo:"" });
     let currentTheme = localStorage.getItem("jl_theme") || "default";
     function renderTopAvatar() {
-      const av = document.getElementById("topAvatar");
-      if (!av) return;
+      const av = document.getElementById("topAvatar"); if (!av) return;
       if (profile.photo) av.innerHTML = `<img src="${profile.photo}" alt="" />`;
       else av.textContent = profile.avatar || "📖";
+      const badge = document.getElementById("adminBadge");
+      if (badge) badge.classList.toggle("show", !!adminUnlocked);
     }
     function applyTheme(th) {
       currentTheme = th;
@@ -606,8 +654,7 @@
     function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (m) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m])); }
 
     function getAllItemsForLang(langId) {
-      const all = [];
-      const seenTags = new Set();
+      const all = [], seenTags = new Set();
       A1_SUB_TAG.forEach((tag) => { if (tag !== "numbers" && !seenTags.has(tag)) { seenTags.add(tag); all.push(...getRowsByTag(langId, tag)); } });
       ["A2","B1","B2","C1","C2"].forEach((lvl) => all.push(...getRowsByTag(langId, lvl)));
       LEVELS.forEach((l) => all.push(...getLevelPictures(langId, l.id)));
@@ -624,8 +671,9 @@
       return [...getSublevelSpec(langId, highest).pool, ...getExpandedSentences(langId).slice(0, 24)];
     }
 
-    // Topic-PURE Sublevel Builder: NEVER leaks unrelated words into a topic!
-    const SPEC_CACHE = {};
+    let SPEC_CACHE = {};
+    function clearCaches() { SPEC_CACHE = {}; delete EXPANDED_CACHE[currentLang]; }
+
     function getSublevelSpec(langId, globalIdx) {
       const ck = langId + ":" + globalIdx;
       if (SPEC_CACHE[ck]) return SPEC_CACHE[ck];
@@ -640,8 +688,7 @@
         for (let k = 0; k < 12; k++) pool.push(formatNumberEntry(k < 6 ? numRange.min + k : numRange.min + Math.floor((span * k) / 11), langId));
       } else if (level.id === "A1" && subNum <= 28) {
         const tag = A1_SUB_TAG[subNum - 1];
-        const primary = getRowsByTag(langId, tag);
-        pool = expandSameTopic(langId, primary, theme);
+        pool = expandSameTopic(langId, getRowsByTag(langId, tag), theme);
       } else if (level.id === "A1") {
         pool = [...getRowsByTag(langId, "greet"), ...getRowsByTag(langId, "time"), ...getRowsByTag(langId, "family")].slice(0, 14);
       } else {
@@ -649,6 +696,12 @@
         const pure = expandSameTopic(langId, primary, theme);
         const off = (subNum * 2) % pure.length;
         pool = [...pure.slice(off), ...pure.slice(0, off)].slice(0, 12);
+      }
+
+      // Append any Admin-added custom items for this specific sub-level!
+      const customKey = `${langId}:${globalIdx}`;
+      if (Array.isArray(adminSubCustom[customKey])) {
+        adminSubCustom[customKey].forEach((ci) => pool.push(applyOverride(langId, ci)));
       }
 
       const modules = [];
@@ -663,9 +716,7 @@
         }
       } else {
         const allLessons = [];
-        for (let i = 0; i < pool.length; i += 2) {
-          allLessons.push({ title:`Lesson ${allLessons.length + 1}`, items:pool.slice(i, i + 2) });
-        }
+        for (let i = 0; i < pool.length; i += 2) allLessons.push({ title:`Lesson ${allLessons.length + 1}`, items:pool.slice(i, i + 2) });
         const modCount = allLessons.length >= 9 ? 3 : 2, perMod = Math.ceil(allLessons.length / modCount);
         for (let m = 0; m < modCount; m++) {
           const slice = allLessons.slice(m * perMod, (m + 1) * perMod);
@@ -692,7 +743,10 @@
       if (!p || !p.assess || !p.speak || !Array.isArray(p.lessons)) return false;
       return p.lessons.length >= getSublevelSpec(langId, globalIdx).totalLessons;
     }
-    function isSubUnlocked(langId, globalIdx) { return globalIdx === 0 || isSubPassed(langId, globalIdx - 1); }
+    function isSubUnlocked(langId, globalIdx) {
+      if (adminUnlocked && adminUnlockAll) return true;
+      return globalIdx === 0 || isSubPassed(langId, globalIdx - 1);
+    }
     function getCompletedCount(langId) { let c = 0; for (let i = 0; i < 180; i++) if (isSubPassed(langId, i)) c++; return c; }
     function addXP(pts) { xp += pts; localStorage.setItem("jl_xp", String(xp)); updateTopStats(); }
 
@@ -700,6 +754,32 @@
       document.getElementById("courseProgressPill").textContent = `${getCompletedCount(currentLang)}/180`;
       document.getElementById("streakPill").textContent = `🔥 ${streak}`;
       document.getElementById("xpPill").textContent = `⚡ ${xp} XP`;
+    }
+
+    // Secret 5-tap Admin Trigger on Brand Title!
+    let brandTapCount = 0, brandTapTimer = null;
+    document.getElementById("brandTap").addEventListener("click", () => {
+      brandTapCount++;
+      clearTimeout(brandTapTimer);
+      brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1500);
+      if (brandTapCount >= 5) {
+        brandTapCount = 0;
+        if (adminUnlocked) { currentNav = "settings"; activeSubIdx = null; renderMain(); }
+        else promptAdminUnlock();
+      }
+    });
+
+    function promptAdminUnlock() {
+      const pin = prompt("Ingiza Admin PIN (ya kuanzia ni 2026):");
+      if (pin === null) return;
+      if (pin === adminPin) {
+        adminUnlocked = true; adminUnlockAll = true;
+        localStorage.setItem("jl_admin_unlocked", "true");
+        localStorage.setItem("jl_admin_unlock_all", "true");
+        renderTopAvatar(); renderMain();
+      } else {
+        alert("PIN si sahihi!");
+      }
     }
 
     function renderLangStrip() {
@@ -729,6 +809,15 @@
 
     function renderCourseMap(main) {
       const langObj = LANGUAGES.find((l) => l.id === currentLang), doneTotal = getCompletedCount(currentLang), pct = Math.round((doneTotal / 180) * 100);
+      if (adminUnlocked) {
+        const abar = document.createElement("div"); abar.className = "admin-bar";
+        abar.innerHTML = `<span>🛠️ <b>ADMIN MODE:</b> ${adminUnlockAll?"Sub-levels zote 180 zimefunguliwa":"Mpangilio wa kawaida"}</span><button class="edit-btn" id="toggleUnlockAllBtn">${adminUnlockAll?"Funga Kufuli":"Fungua Zote 180"}</button>`;
+        abar.querySelector("#toggleUnlockAllBtn").addEventListener("click", () => {
+          adminUnlockAll = !adminUnlockAll; localStorage.setItem("jl_admin_unlock_all", JSON.stringify(adminUnlockAll)); renderMain();
+        });
+        main.appendChild(abar);
+      }
+
       const banner = document.createElement("div"); banner.className = "cefr-banner";
       banner.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -789,6 +878,17 @@
       top.querySelector("#backMapBtn").addEventListener("click", () => { activeSubIdx = null; renderMain(); });
       main.appendChild(top);
 
+      if (adminUnlocked) {
+        const abar = document.createElement("div"); abar.className = "admin-bar";
+        abar.innerHTML = `<span>🛠️ Admin Controls</span><div style="display:flex;gap:6px;"><button class="edit-btn" id="adminAddItemBtn">➕ Ongeza Neno</button><button class="edit-btn" id="adminPassSubBtn">⚡ Pitisha Zote</button></div>`;
+        abar.querySelector("#adminAddItemBtn").addEventListener("click", () => openAdminAddModal(spec.globalIdx));
+        abar.querySelector("#adminPassSubBtn").addEventListener("click", () => {
+          spec.modules.forEach((m) => m.lessons.forEach((l) => { if (!p.lessons.includes(l.id)) p.lessons.push(l.id); }));
+          p.assess = true; p.speak = true; saveProgress(); renderMain();
+        });
+        main.appendChild(abar);
+      }
+
       const gate = document.createElement("div"); gate.className = "gate-card";
       gate.innerHTML = `
         <div style="font-weight:800;font-size:0.86rem;color:var(--acc3);">🎯 Hatua za Kukamilisha ${spec.code}</div>
@@ -818,6 +918,33 @@
       acts.querySelector("#goAssess").addEventListener("click", () => { assessQIdx=0; assessCorrect=0; assessAnswered=false; assessOpts=[]; subViewMode="assessment"; renderMain(); });
       acts.querySelector("#goSpeak").addEventListener("click", () => { speakStep=0; speakTranscript=""; subViewMode="speaking"; renderMain(); });
       main.appendChild(acts);
+    }
+
+    function buildWordCard(w) {
+      const card = document.createElement("div"); card.className = "word-card";
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div style="flex:1;min-width:0;">
+            <div class="word-target">${escapeHtml(w.target)}</div>
+            ${w.roman?`<div class="word-roman">${escapeHtml(w.roman)}</div>`:""}
+            <div class="word-pron">Tamka: "${escapeHtml(w.pron)}"</div>
+          </div>
+          ${adminUnlocked ? `<button class="edit-btn">✏️ Hariri</button>` : ""}
+        </div>
+        <div class="word-sw">${escapeHtml(w.sw)}</div>
+        ${w.tip?`<div class="grammar-tip">💡 ${escapeHtml(w.tip)}</div>`:""}
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button class="btn-sm primary" data-s="0">🔊 Sikiliza</button>
+          <button class="btn-sm" data-s="1">🐢 Polepole</button>
+        </div>
+      `;
+      card.querySelector('[data-s="0"]').addEventListener("click", () => speakText(w.target, currentLang, false));
+      card.querySelector('[data-s="1"]').addEventListener("click", () => speakText(w.target, currentLang, true));
+      if (adminUnlocked) {
+        const eb = card.querySelector(".edit-btn");
+        if (eb) eb.addEventListener("click", () => openAdminEditModal(w));
+      }
+      return card;
     }
 
     function renderLessonView(main, spec) {
@@ -852,13 +979,7 @@
           main.appendChild(c);
         }
       } else {
-        les.items.forEach((w) => {
-          const card = document.createElement("div"); card.className = "word-card";
-          card.innerHTML = `<div class="word-target">${escapeHtml(w.target)}</div>${w.roman?`<div class="word-roman">${escapeHtml(w.roman)}</div>`:""}<div class="word-pron">Tamka: "${escapeHtml(w.pron)}"</div><div class="word-sw">${escapeHtml(w.sw)}</div><div class="grammar-tip">💡 ${escapeHtml(w.tip)}</div><div style="display:flex;gap:8px;margin-top:4px;"><button class="btn-sm primary" data-s="0">🔊 Sikiliza</button><button class="btn-sm" data-s="1">🐢 Polepole</button></div>`;
-          card.querySelector('[data-s="0"]').addEventListener("click", () => speakText(w.target, currentLang, false));
-          card.querySelector('[data-s="1"]').addEventListener("click", () => speakText(w.target, currentLang, true));
-          main.appendChild(card);
-        });
+        les.items.forEach((w) => main.appendChild(buildWordCard(w)));
       }
 
       const doneBtn = document.createElement("button"); doneBtn.className = "cta-full";
@@ -1016,7 +1137,11 @@
       const grid = document.createElement("div"); grid.className = "pic-grid";
       pics.forEach((p) => {
         const isSeen = seenPics.has(p.key), card = document.createElement("div"); card.className = "pic-card" + (isSeen ? " seen" : "");
-        card.innerHTML = `<div class="pic-stage" style="background:linear-gradient(135deg,${p.bg})">${isSeen?`<span class="pic-check">✅</span>`:""}<span>${p.emoji}</span></div><div class="pic-body"><div style="font-weight:800;font-size:0.94rem;">${escapeHtml(p.target)}</div>${p.roman?`<div style="font-size:0.72rem;color:var(--acc3);">${escapeHtml(p.roman)}</div>`:""}<div style="font-size:0.71rem;color:var(--acc2);">"${escapeHtml(p.pron)}"</div><div style="font-size:0.78rem;color:var(--acc);font-weight:700;margin-top:2px;">${escapeHtml(p.sw)}</div></div>`;
+        card.innerHTML = `<div class="pic-stage" style="background:linear-gradient(135deg,${p.bg})">${isSeen?`<span class="pic-check">✅</span>`:""}<span>${p.emoji}</span></div><div class="pic-body"><div style="display:flex;justify-content:space-between;align-items:center;"><div style="font-weight:800;font-size:0.92rem;">${escapeHtml(p.target)}</div>${adminUnlocked?`<button class="edit-btn" style="padding:2px 6px;">✏️</button>`:""}</div>${p.roman?`<div style="font-size:0.72rem;color:var(--acc3);">${escapeHtml(p.roman)}</div>`:""}<div style="font-size:0.71rem;color:var(--acc2);">"${escapeHtml(p.pron)}"</div><div style="font-size:0.78rem;color:var(--acc);font-weight:700;margin-top:2px;">${escapeHtml(p.sw)}</div></div>`;
+        if (adminUnlocked) {
+          const eb = card.querySelector(".edit-btn");
+          if (eb) eb.addEventListener("click", (e) => { e.stopPropagation(); openAdminEditModal(p); });
+        }
         card.addEventListener("click", () => {
           speakText(p.target, currentLang, false);
           if (!seenPics.has(p.key)) { seenPics.add(p.key); localStorage.setItem("jl_seen_pics", JSON.stringify([...seenPics])); addXP(3); }
@@ -1189,15 +1314,74 @@
           });
           listWrap.appendChild(trCard);
         }
-        results.slice(0, 80).forEach((w) => {
-          const c = document.createElement("div"); c.className = "word-card";
-          c.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start;"><div><div class="word-target">${escapeHtml(w.target)}</div>${w.roman?`<div class="word-roman">${escapeHtml(w.roman)}</div>`:""}<div class="word-pron">Tamka: "${escapeHtml(w.pron)}"</div></div><button class="btn-sm primary">🔊</button></div><div class="word-sw">${escapeHtml(w.sw)}</div>`;
-          c.querySelector("button").addEventListener("click", () => speakText(w.target, currentLang, false));
-          listWrap.appendChild(c);
-        });
+        results.slice(0, 80).forEach((w) => listWrap.appendChild(buildWordCard(w)));
       }
       box.addEventListener("input", draw); draw();
     }
+
+    // --- Admin Edit / Add Modal Logic ---
+    const adminEditModal = document.getElementById("adminEditModal");
+    let editingTargetItem = null, addingToSubIdx = null;
+
+    function openAdminEditModal(item) {
+      editingTargetItem = item; addingToSubIdx = null;
+      document.getElementById("adminEditTitle").textContent = "✏️ Hariri Somo / Tafsiri";
+      document.getElementById("edSw").value = item.sw || "";
+      document.getElementById("edTarget").value = item.target || "";
+      document.getElementById("edRoman").value = item.roman || "";
+      document.getElementById("edPron").value = item.pron || "";
+      document.getElementById("edTip").value = item.tip || "";
+      document.getElementById("resetAdminItemBtn").style.display = adminOverrides[item.baseKey] ? "block" : "none";
+      adminEditModal.classList.add("open");
+    }
+
+    function openAdminAddModal(subGlobalIdx) {
+      editingTargetItem = null; addingToSubIdx = subGlobalIdx;
+      document.getElementById("adminEditTitle").textContent = "➕ Ongeza Neno / Sentensi Mpya";
+      document.getElementById("edSw").value = "";
+      document.getElementById("edTarget").value = "";
+      document.getElementById("edRoman").value = "";
+      document.getElementById("edPron").value = "";
+      document.getElementById("edTip").value = "";
+      document.getElementById("resetAdminItemBtn").style.display = "none";
+      adminEditModal.classList.add("open");
+    }
+
+    document.getElementById("closeAdminEditBtn").addEventListener("click", () => adminEditModal.classList.remove("open"));
+    adminEditModal.addEventListener("click", (e) => { if (e.target === adminEditModal) adminEditModal.classList.remove("open"); });
+
+    document.getElementById("saveAdminEditBtn").addEventListener("click", () => {
+      const sw = document.getElementById("edSw").value.trim();
+      const target = document.getElementById("edTarget").value.trim();
+      const roman = document.getElementById("edRoman").value.trim();
+      const pron = document.getElementById("edPron").value.trim() || target;
+      const tip = document.getElementById("edTip").value.trim();
+      if (!sw || !target) return alert("Jaza Kiswahili na Lugha Lengwa!");
+
+      if (addingToSubIdx !== null) {
+        const key = `${currentLang}:${addingToSubIdx}`;
+        if (!adminSubCustom[key]) adminSubCustom[key] = [];
+        adminSubCustom[key].push({ sw, target, roman, pron, tip: tip || "Imeongezwa na Admin", baseKey:`${currentLang}::custom_${Date.now()}` });
+        localStorage.setItem("jl_admin_sub_custom", JSON.stringify(adminSubCustom));
+      } else if (editingTargetItem) {
+        const bk = editingTargetItem.baseKey || `${currentLang}::${editingTargetItem.target}`;
+        adminOverrides[bk] = { sw, target, roman, pron, tip };
+        localStorage.setItem("jl_admin_overrides", JSON.stringify(adminOverrides));
+      }
+      clearCaches();
+      adminEditModal.classList.remove("open");
+      renderMain();
+    });
+
+    document.getElementById("resetAdminItemBtn").addEventListener("click", () => {
+      if (editingTargetItem && editingTargetItem.baseKey) {
+        delete adminOverrides[editingTargetItem.baseKey];
+        localStorage.setItem("jl_admin_overrides", JSON.stringify(adminOverrides));
+        clearCaches();
+      }
+      adminEditModal.classList.remove("open");
+      renderMain();
+    });
 
     const profPhotoInp = document.getElementById("profPhotoInp");
     profPhotoInp.addEventListener("change", (e) => {
@@ -1301,6 +1485,48 @@
         if (native && native.scheduleReminder) native.scheduleReminder({ enabled: reminderOn, hour: reminderHour, streak }).catch(() => {});
       });
       main.appendChild(card);
+
+      // Admin Panel Card!
+      const adminCard = document.createElement("div"); adminCard.className = "card";
+      if (!adminUnlocked) {
+        adminCard.innerHTML = `
+          <div style="font-weight:800;margin-bottom:8px;">🔐 Msimamizi (App Administrator)</div>
+          <p style="font-size:0.78rem;color:var(--mut);margin-bottom:10px;">Kwa msimamizi pekee: hariri tafsiri za maneno na ukague sub-levels zote 180 bila quizzes.</p>
+          <button class="btn-sm primary" id="openAdminPinBtn">🔑 Ingia kama Admin (PIN: 2026)</button>
+        `;
+        adminCard.querySelector("#openAdminPinBtn").addEventListener("click", promptAdminUnlock);
+      } else {
+        const editCount = Object.keys(adminOverrides).length;
+        adminCard.innerHTML = `
+          <div style="font-weight:800;color:var(--acc);margin-bottom:8px;">🛠️ App Administrator (Imewashwa)</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--brd);">
+            <span style="font-size:0.84rem;font-weight:600;">Fungua Sub-Levels zote (180/180)</span>
+            <button class="btn-sm ${adminUnlockAll?"primary":""}" id="admUnlockBtn">${adminUnlockAll?"Imewashwa":"Imezimwa"}</button>
+          </div>
+          <div style="font-size:0.78rem;color:var(--mut);margin:8px 0;">Marekebisho yaliyohifadhiwa: <b>${editCount}</b></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+            <button class="btn-sm" id="admExportBtn">📤 Copy Marekebisho</button>
+            <button class="btn-sm" id="admPinBtn">🔑 Badili PIN</button>
+            <button class="btn-sm" id="admLockBtn" style="color:var(--red);">🔒 Ondoka Admin</button>
+          </div>
+        `;
+        adminCard.querySelector("#admUnlockBtn").addEventListener("click", () => {
+          adminUnlockAll = !adminUnlockAll; localStorage.setItem("jl_admin_unlock_all", JSON.stringify(adminUnlockAll)); renderMain();
+        });
+        adminCard.querySelector("#admExportBtn").addEventListener("click", () => {
+          const data = JSON.stringify({ overrides: adminOverrides, added: adminSubCustom });
+          if (navigator.clipboard) navigator.clipboard.writeText(data).catch(() => {});
+          alert("✅ Marekebisho yote yamekopiwa kwenye clipboard!");
+        });
+        adminCard.querySelector("#admPinBtn").addEventListener("click", () => {
+          const np = prompt("Weka PIN mpya ya Admin:", adminPin);
+          if (np && np.trim()) { adminPin = np.trim(); localStorage.setItem("jl_admin_pin", adminPin); alert("✅ PIN imebadilishwa!"); }
+        });
+        adminCard.querySelector("#admLockBtn").addEventListener("click", () => {
+          adminUnlocked = false; localStorage.setItem("jl_admin_unlocked", "false"); renderTopAvatar(); renderMain();
+        });
+      }
+      main.appendChild(adminCard);
 
       const don = document.createElement("div"); don.className = "donate-panel";
       don.innerHTML = `<div style="font-size:0.88rem;font-weight:800;color:var(--acc2);">❤️ Changia (uendeshaji)</div><button class="donate-cta">Fungua</button>`;
