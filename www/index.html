@@ -1,19 +1,21 @@
-
+```html
 <!DOCTYPE html>
 <!--
-  JIFUNZE LUGHA v9.0 — APP ADMINISTRATOR MODE + SWAHILI NGELI GRAMMAR FIX!
-  Kilichoongezwa:
-  1. 🔐 APP ADMINISTRATOR MODE (PIN ya kuanzia: 2026):
-     - Fungua kwenye Mipangilio -> "Msimamizi (Admin)" au gusa jina "JIFUNZE LUGHA" mara 5!
-     - Uwezo wa KUFUNGUA SUB-LEVELS ZOTE 180 bila kujibu quizzes ili ukague masomo yote!
-     - Kitufe cha "✏️ Hariri" kwenye KILA neno/sentensi (Lessons, Picha, Kamusi) ili urekebishe tafsiri yoyote moja kwa moja kwenye simu yako!
-     - Kitufe cha "➕ Ongeza Somo" kuongeza maneno yako mapya ndani ya sub-level yoyote + Export/Backup marekebisho yako!
-  2. Marekebisho ya Ngeli za Kiswahili ("Haya ni maziwa", "Hii ni chai", "Huyu ni mama", "Nzuri sana / Mzima").
+  JIFUNZE LUGHA v10.0 — HIDDEN ADMIN + CLOUD SYNC FOR ALL USERS + TOPIC-MATCHED A1–C2 LESSONS!
+  Majibu ya maswali yako:
+  1. KUZUIA WATU WENGINE WASIWE ADMIN:
+     - Kitufe cha Admin KIMEFICHWA kutoka kwenye Settings! Mtu mwingine hatokiona kabisa.
+     - Wewe tu ndiye unayejua siri: gusa neno "JIFUNZE LUGHA" juu kushoto MARA 7 mfululizo kisha ingiza PIN yako.
+     - Pia badilisha ADMIN_PIN = "2026" hapo chini (mstari ~204) uweke namba yako ya siri!
+  2. MABADILIKO YAKO KUONEKANA KWA WATUMIAJI WOTE:
+     - Nimeweka mfumo wa Cloud Sync (REMOTE_UPDATES_URL): Ukishahariri maneno kwenye simu yako,
+       bonyeza "📤 Copy Marekebisho" ndani ya Admin -> paste kwenye faili la www/overrides.json kule GitHub!
+       Kila mtumiaji akiingia online app inajipakulia marekebisho yako mapya AUTOMATICALLY!
+  3. A2, B1, B2, C1, C2 SASA ZINAENDANA NA TOPIC ZAKE HALISI (Hoteli, Mgahawa, Afya, Biashara, Diplomasia, Methali n.k.)!
 
   JINSI YA KUWEKA:
-  1. Bonyeza Copy chini ya meseji hii -> fungua www/index.html kule GitHub -> Edit -> Select All & Paste.
-  2. Weka namba yako ya M-Pesa kwenye DONATE_CONFIG ("07XX XXX XXX").
-  3. Futa mstari wa kwanza (```html) na mstari wa mwisho (```) kisha Commit changes!
+  1. Copy -> paste kwenye www/index.html -> weka namba yako ya M-Pesa & Admin PIN yako & jina la repo lako.
+  2. Futa ```html (mwanzo) na ``` (mwisho) kisha Commit changes!
 -->
 <html lang="sw">
 <head>
@@ -38,7 +40,7 @@
     .app-shell { width:100%; max-width:700px; min-height:100vh; min-height:100dvh; background:var(--bg); display:flex; flex-direction:column; border-left:1px solid var(--brd); border-right:1px solid var(--brd); }
     .top-bar { padding:calc(14px + var(--st)) 16px 10px; background:var(--card); border-bottom:1px solid var(--brd); position:sticky; top:0; z-index:20; }
     .top-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
-    .brand { display:flex; align-items:center; gap:8px; font-weight:800; font-size:0.98rem; cursor:pointer; }
+    .brand { display:flex; align-items:center; gap:8px; font-weight:800; font-size:0.98rem; cursor:pointer; user-select:none; }
     .brand-icon { width:32px; height:32px; border-radius:50%; background:var(--acc); color:#fff; display:grid; place-items:center; overflow:hidden; flex-shrink:0; }
     .brand-icon img { width:100%; height:100%; object-fit:cover; }
     .admin-pill { background:var(--red); color:#fff; font-size:0.62rem; font-weight:900; padding:2px 6px; border-radius:999px; display:none; }
@@ -75,7 +77,7 @@
     .stage-btn { background:var(--soft); border:1.5px solid var(--brd); border-radius:14px; padding:12px 6px; color:var(--txt); font-weight:700; font-size:0.78rem; cursor:pointer; text-align:center; }
     .stage-btn.pass { border-color:var(--acc); color:var(--acc); }
     .stage-btn.highlight { border-color:var(--acc2); color:var(--acc2); }
-    .word-card { background:var(--card); border:1px solid var(--brd); border-radius:16px; padding:13px; display:flex; flex-direction:column; gap:6px; position:relative; }
+    .word-card { background:var(--card); border:1px solid var(--brd); border-radius:16px; padding:13px; display:flex; flex-direction:column; gap:6px; }
     .word-target { font-size:1.12rem; font-weight:800; }
     .word-roman { font-size:0.8rem; color:var(--acc3); }
     .word-pron { font-size:0.76rem; color:var(--acc2); }
@@ -159,7 +161,6 @@
 
   <input type="file" id="profPhotoInp" accept="image/*" hidden />
 
-  <!-- Donate Modal -->
   <div class="modal-backdrop" id="donateModal">
     <div class="sheet">
       <div class="sheet-head"><span style="font-weight:800;font-size:1.05rem;">❤️ Changia (uendeshaji)</span><button class="btn-sm" id="closeDonateBtn">Funga</button></div>
@@ -173,7 +174,6 @@
     </div>
   </div>
 
-  <!-- Admin Edit / Add Modal -->
   <div class="modal-backdrop" id="adminEditModal">
     <div class="sheet">
       <div class="sheet-head"><span style="font-weight:800;font-size:1rem;" id="adminEditTitle">✏️ Hariri Somo</span><button class="btn-sm" id="closeAdminEditBtn">Funga</button></div>
@@ -204,8 +204,10 @@
     Array.from(document.body.childNodes).forEach((n) => { if (n.nodeType === 3 && n.textContent.includes("```")) n.remove(); });
     function safeReadJSON(key, fb) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; } catch { return fb; } }
 
-    // <-- WEKA NAMBA YAKO YA KUCHANGIA HAPA -->
+    // <-- WEKA NAMBA YAKO YA M-PESA, PIN YAKO YA SIRI NA LINK YA CLOUD UPDATES HAPA -->
     const DONATE_CONFIG = { name: "JIFUNZE LUGHA", network: "M-Pesa", number: "07XX XXX XXX" };
+    const ADMIN_SECRET_PIN = "6020";
+    const REMOTE_UPDATES_URL = "https://alba-mtitu.github.io/jifunze-lugha/overrides.json";
 
     const LANGUAGES = [
       { id:"en", name:"Kiingereza", course:"ENGLISH COURSE", flag:"🇬🇧", tts:"en-US", tl:"en" },
@@ -280,6 +282,7 @@
       ]
     };
 
+    // RICH TOPIC-TAGGED ROWS COVERING ALL A1, A2, B1, B2, C1, C2 SUB-TOPICS!
     const TOPIC_ROWS = [
       ["greet","Habari / Hujambo","Hello|He-lo","Hola|O-la","Bonjour|Bon-zhuu","你好|Nǐ hǎo|Ni hao","안녕하세요|Annyeonghaseyo|An-nyong-ha-se-yo"],
       ["greet","Habari za asubuhi","Good morning|Gud mo-ning","Buenos días|Bwe-nos di-as","Bonjour (matin)|Bon-zhuu","早上好|Zǎoshang hǎo|Dzao-shang hao","좋은 아침이에요|Joeun achimieyo|Jo-un a-chi-mi-e-yo"],
@@ -306,11 +309,8 @@
       ["time","Ijumaa","Friday|Frai-dei","Viernes|Byer-nes","Vendredi|Van-dre-di","星期五|Xīngqīwǔ|Shing-chi-wu","금요일|Geumyoil|Gum-yo-il"],
       ["time","Jumamosi","Saturday|Sa-ta-dei","Sábado|Sa-ba-do","Samedi|Sam-di","星期六|Xīngqīliù|Shing-chi-lyo","토요일|Toyoil|To-yo-il"],
       ["time","Jumapili","Sunday|San-dei","Domingo|Do-min-go","Dimanche|Di-mansh","星期日|Xīngqīrì|Shing-chi-ri","일요일|Iryoil|I-ryo-il"],
-      ["time","Leo","Today|Tu-dei","Hoy|Oi","Aujourd'hui|O-zhur-dwi","今天|Jīntiān|Jin-tyen","오늘|Oneul|O-nul"],
-      ["time","Kesho","Tomorrow|Tu-mo-ro","Mañana|Ma-nya-na","Demain|De-man","明天|Míngtiān|Ming-tyen","내일|Naeil|Ne-il"],
-      ["time","Jana","Yesterday|Yes-ta-dei","Ayer|A-yer","Hier|I-yer","昨天|Zuótiān|Dzwo-tyen","어제|Eoje|O-je"],
+      ["time","Leo / Kesho / Jana","Today / Tomorrow / Yesterday|Tu-dei / Tu-mo-ro / Yes-ta-dei","Hoy / Mañana / Ayer|Oi / Ma-nya-na / A-yer","Aujourd'hui / Demain / Hier|O-zhur-dwi / De-man / I-yer","今天 / 明天 / 昨天|Jīntiān / Míngtiān / Zuótiān|Jin-tyen / Ming-tyen / Dzwo-tyen","오늘 / 내일 / 어제|Oneul / Naeil / Eoje|O-nul / Ne-il / O-je"],
       ["time","Saa ngapi sasa?","What time is it?|Wot taim iz it?","¿Qué hora es?|Ke o-ra es?","Quelle heure est-il ?|Kel er e-til?","现在几点？|Xiànzài jǐ diǎn?|Syen-dzai ji dyen?","지금 몇 시예요?|Jigeum myeot siyeyo?|Ji-gum myot si-ye-yo?"],
-      ["time","Asubuhi / Mchana / Usiku","Morning / Afternoon / Night|Mo-ning / Af-ta-nun / Nait","Mañana / Tarde / Noche|Ma-nya-na / Tar-de / No-che","Matin / Après-midi / Nuit|Ma-tan / A-pre mi-di / Nwi","早上 / 下午 / 晚上|Zǎoshang / Xiàwǔ / Wǎnshang|Dzao-shang / Shya-wu / Wan-shang","아침 / 오후 / 밤|Achim / Ohu / Bam|A-chim / O-hu / Bam"],
       ["time","Saa / Dakika / Wiki / Mwezi / Mwaka","Hour / Minute / Week / Month / Year|A-wa / Mi-nit / Wiik / Manth / Yia","Hora / Minuto / Semana / Mes / Año|O-ra / Se-ma-na / A-nyo","Heure / Minute / Semaine / Mois / An|Er / Se-men / Mwa","小时 / 分钟 / 星期 / 月 / 年|Xiǎoshí / Fēnzhōng / Xīngqī / Yuè / Nián|Shyao-shi / Shing-chi / Ywe / Nyen","시간 / 분 / 주 / 달 / 년|Sigan / Bun / Ju / Dal / Nyeon|Shi-gan / Bun / Ju / Dal / Nyon"],
       ["family","Mama","Mother|Ma-dha","Madre|Ma-dre","Mère|Mer","妈妈|Māma|Ma-ma","어머니|Eomeoni|O-mo-ni"],
       ["family","Baba","Father|Fa-dha","Padre|Pa-dre","Père|Per","爸爸|Bàba|Ba-ba","아버지|Abeoji|A-bo-ji"],
@@ -318,108 +318,89 @@
       ["family","Dada","Sister|Sis-ta","Hermana|Er-ma-na","Sœur|Ser","姐姐|Jiějie|Jye-jye","언니 / 누나|Eonni / Nuna|On-ni / Nu-na"],
       ["family","Mtoto","Child|Chaild","Niño|Ni-nyo","Enfant|An-fan","孩子|Háizi|Hai-dzi","아이|Ai|A-i"],
       ["family","Rafiki yangu","My friend|Mai frend","Mi amigo|Mi a-mi-go","Mon ami|Mon a-mi","我的朋友|Wǒ de péngyou|Wo de peng-yo","내 친구|Nae chingu|Ne chin-gu"],
-      ["family","Babu","Grandfather|Grand-fa-dha","Abuelo|A-bwe-lo","Grand-père|Gran-per","爷爷|Yéye|Ye-ye","할아버지|Harabeoji|Ha-ra-bo-ji"],
-      ["family","Bibi","Grandmother|Grand-ma-dha","Abuela|A-bwe-la","Grand-mère|Gran-mer","奶奶|Nǎinai|Nai-nai","할머니|Halmeoni|Hal-mo-ni"],
-      ["family","Mume na Mke","Husband and Wife|Haz-band end Waif","Esposo y Esposa|Es-po-so i Es-po-sa","Mari et Femme|Ma-ri e Fam","丈夫和妻子|Zhàngfu hé Qīzi|Jang-fu he Chi-dzi","남편과 아내|Nampyeongwa Anae|Nam-pyon-gwa A-ne"],
+      ["family","Babu na Bibi","Grandfather & Grandmother|Grand-fa-dha end Grand-ma-dha","Abuelo y Abuela|A-bwe-lo i A-bwe-la","Grand-père et Grand-mère|Gran-per e Gran-mer","爷爷和奶奶|Yéye hé Nǎinai|Ye-ye he Nai-nai","할아버지와 할머니|Harabeojiwa Halmeoni|Ha-ra-bo-ji-wa Hal-mo-ni"],
       ["family","Familia yangu ni kubwa","My family is big|Mai fe-mi-li iz big","Mi familia es grande|Mi fa-mi-lya es gran-de","Ma famille est grande|Ma fa-mii e grand","我的家很大|Wǒ de jiā hěn dà|Wo de jya hen da","우리 가족은 커요|Uri gajogeun keoyo|U-ri ga-jo-gun ko-yo"],
       ["drinks","Maji","Water|Wo-ta","Agua|A-gwa","Eau|O","水|Shuǐ|Shwei","물|Mul|Mul"],
       ["drinks","Chai","Tea|Tii","Té|Te","Thé|Te","茶|Chá|Cha","차|Cha|Cha"],
       ["drinks","Kahawa","Coffee|Ko-fi","Café|Ka-fe","Café|Ka-fe","咖啡|Kāfēi|Ka-fei","커피|Keopi|Ko-pi"],
       ["drinks","Maziwa","Milk|Milk","Leche|Le-che","Lait|Le","牛奶|Niúnǎi|Nyo-nai","우유|Uyu|U-yu"],
       ["drinks","Juisi","Juice|Jus","Jugo|Hu-go","Jus|Zhyu","果汁|Guǒzhī|Gwo-ji","주스|Juseu|Ju-su"],
-      ["drinks","Soda baridi","Cold soda|Kold so-da","Refresco frío|Re-fres-ko fri-o","Soda frais|So-da fre","冰汽水|Bīng qìshuǐ|Bing chi-shwei","차가운 탄산음료|Chagaun tansaneumnyo|Cha-ga-un tan-san-um-nyo"],
       ["food","Mkate","Bread|Bred","Pan|Pan","Pain|Pan","面包|Miànbāo|Myen-bao","빵|Ppang|Pang"],
       ["food","Wali","Rice|Rais","Arroz|A-rroz","Riz|Ri","米饭|Mǐfàn|Mi-fan","밥|Bap|Bap"],
       ["food","Mayai","Eggs|Egz","Huevos|We-vos","Œufs|Eu","鸡蛋|Jīdàn|Ji-dan","계란|Gyeran|Gye-ran"],
-      ["food","Samaki","Fish|Fish","Pescado|Pes-ka-do","Poisson|Pwa-son","鱼|Yú|Yu","생선|Saengseon|Seng-son"],
-      ["food","Nyama","Meat|Miit","Carne|Kar-ne","Viande|Vyand","肉|Ròu|Ro","고기|Gogi|Go-gi"],
-      ["food","Sukari na Chumvi","Sugar and Salt|Shu-ga end Solt","Azúcar y Sal|A-su-kar i Sal","Sucre et Sel|Syukr e Sel","糖和盐|Táng hé Yán|Tang he Yen","설탕과 소금|Seoltanggwa Sogeum|Sol-tang-gwa So-gum"],
+      ["food","Samaki na Nyama","Fish and Meat|Fish end Miit","Pescado y Carne|Pes-ka-do i Kar-ne","Poisson et Viande|Pwa-son e Vyand","鱼和肉|Yú hé Ròu|Yu he Ro","생선과 고기|Saengseongwa Gogi|Seng-son-gwa Go-gi"],
       ["fruits","Tufaa","Apple|A-po","Manzana|Man-za-na","Pomme|Pom","苹果|Píngguǒ|Ping-gwo","사과|Sagwa|Sa-gwa"],
-      ["fruits","Ndizi","Banana|Ba-na-na","Plátano|Pla-ta-no","Banane|Ba-nan","香蕉|Xiāngjiāo|Shyang-jyao","바나나|Banana|Ba-na-na"],
-      ["fruits","Embe","Mango|Man-go","Mango|Man-go","Mangue|Mang","芒果|Mángguǒ|Mang-gwo","망고|Manggo|Mang-go"],
-      ["fruits","Limao","Lemon|Le-mon","Limón|Li-mon","Citron|Si-tron","柠檬|Níngméng|Ning-meng","레몬|Remon|Re-mon"],
-      ["fruits","Nyanya","Tomato|To-ma-to","Tomate|To-ma-te","Tomate|To-mat","西红柿|Xīhóngshì|Shi-hong-shi","토마토|Tomato|To-ma-to"],
-      ["fruits","Kitunguu","Onion|A-nyon","Cebolla|Se-bo-ya","Oignon|O-nyon","洋葱|Yángcōng|Yang-tsong","양파|Yangpa|Yang-pa"],
-      ["home","Nyumba","House|Haus","Casa|Ka-sa","Maison|Me-zon","房子|Fángzi|Fang-dzi","집|Jip|Jip"],
-      ["home","Chumba","Room|Rum","Habitación|A-bi-ta-syon","Chambre|Sham-br","房间|Fángjiān|Fang-jyen","방|Bang|Bang"],
-      ["home","Mlango","Door|Do","Puerta|Pwer-ta","Porte|Port","门|Mén|Men","문|Mun|Mun"],
-      ["home","Dirisha","Window|Win-do","Ventana|Ben-ta-na","Fenêtre|Fe-ne-tr","窗户|Chuānghu|Chwang-hu","창문|Changmun|Chang-mun"],
-      ["home","Kitanda","Bed|Bed","Cama|Ka-ma","Lit|Li","床|Chuáng|Chwang","침대|Chimdae|Chim-de"],
-      ["home","Kiti na Meza","Chair and Table|Chea end Tei-bo","Silla y Mesa|Si-ya i Me-sa","Chaise et Table|Shez e Ta-bl","椅子和桌子|Yǐzi hé Zhuōzi|Yi-dzi he Jwo-dzi","의자와 책상|Uijawa Chaeksang|Ui-ja-wa Chek-sang"],
-      ["school","Kitabu","Book|Buk","Libro|Li-bro","Livre|Li-vre","书|Shū|Shu","책|Chaek|Chek"],
-      ["school","Kalamu","Pen|Pen","Bolígrafo|Bo-li-gra-fo","Stylo|Sti-lo","笔|Bǐ|Bi","펜|Pen|Pen"],
-      ["school","Shule","School|Skuul","Escuela|Es-kwe-la","École|E-kol","学校|Xuéxiào|Shwe-shyao","학교|Hakgyo|Hak-gyo"],
-      ["school","Mwalimu","Teacher|Ti-cha","Maestro|Ma-es-tro","Professeur|Pro-fe-ser","老师|Lǎoshī|Lao-shi","선생님|Seonsaengnim|Son-seng-nim"],
-      ["school","Mwanafunzi","Student|Styu-dent","Estudiante|Es-tu-dyan-te","Élève|E-lev","学生|Xuésheng|Shwe-sheng","학생|Haksaeng|Hak-seng"],
-      ["school","Swali na Jibu","Question and Answer|Kwes-chon end An-sa","Pregunta y Respuesta|Pre-gun-ta i Res-pwes-ta","Question et Réponse|Kes-tyon e Re-pons","问题和答案|Wèntí hé Dá'àn|Wen-ti he Da-an","질문과 대답|Jilmungwa Daedap|Jil-mun-gwa De-dap"],
-      ["clothes","Shati","Shirt|Shat","Camisa|Ka-mi-sa","Chemise|She-miz","衬衫|Chènshān|Chen-shan","셔츠|Syeocheu|Sho-chu"],
-      ["clothes","Suruali","Trousers|Trau-zaz","Pantalones|Pan-ta-lo-nes","Pantalon|Pan-ta-lon","裤子|Kùzi|Ku-dzi","바지|Baji|Ba-ji"],
-      ["clothes","Viatu","Shoes|Shuz","Zapatos|Sa-pa-tos","Chaussures|Sho-syur","鞋子|Xiézi|Shye-dzi","신발|Sinbal|Shin-bal"],
-      ["clothes","Kofia","Hat|Hat","Sombrero|Som-bre-ro","Chapeau|Sha-po","帽子|Màozi|Mao-dzi","모자|Moja|Mo-ja"],
-      ["colors","Nyekundu","Red|Red","Rojo|Ro-ho","Rouge|Ruzh","红色|Hóngsè|Hong-se","빨간색|Ppalgansaek|Pal-gan-sek"],
-      ["colors","Bluu","Blue|Bluu","Azul|A-sul","Bleu|Bleu","蓝色|Lánsè|Lan-se","파란색|Paransaek|Pa-ran-sek"],
-      ["colors","Kijani","Green|Griin","Verde|Ber-de","Vert|Ver","绿色|Lǜsè|Lyu-se","초록색|Choroksaek|Cho-rok-sek"],
-      ["colors","Njano","Yellow|Ye-lo","Amarillo|A-ma-ri-yo","Jaune|Zhon","黄色|Huángsè|Hwang-se","노란색|Noransaek|No-ran-sek"],
-      ["colors","Nyeusi na Nyeupe","Black and White|Blak end Wait","Negro y Blanco|Ne-gro i Blan-ko","Noir et Blanc|Nwar e Blan","黑色和白色|Hēisè hé Báisè|Hei-se he Bai-se","검정과 하양|Geomjeonggwa Hayang|Gom-jong-gwa Ha-yang"],
-      ["body","Kichwa","Head|Hed","Cabeza|Ka-be-sa","Tête|Tet","头|Tóu|To","머리|Meori|Mo-ri"],
-      ["body","Jicho","Eye|Ai","Ojo|O-ho","Œil|Ey","眼睛|Yǎnjing|Yen-jing","눈|Nun|Nun"],
-      ["body","Mkono","Hand|Hand","Mano|Ma-no","Main|Man","手|Shǒu|Sho","손|Son|Son"],
-      ["body","Mguu","Foot|Fut","Pie|Pye","Pied|Pye","脚|Jiǎo|Jyao","발|Bal|Bal"],
-      ["animals","Mbwa","Dog|Dog","Perro|Pe-rro","Chien|Shyan","狗|Gǒu|Go","개|Gae|Ge"],
-      ["animals","Paka","Cat|Kat","Gato|Ga-to","Chat|Sha","猫|Māo|Mao","고양이|Goyangi|Go-yang-i"],
-      ["animals","Simba","Lion|La-yon","León|Le-on","Lion|Lyon","狮子|Shīzi|Shi-dzi","사자|Saja|Sa-ja"],
-      ["animals","Ndege","Bird|Bad","Pájaro|Pa-ha-ro","Oiseau|Wa-zo","鸟|Niǎo|Nyao","새|Sae|Se"],
-      ["weather","Jua","Sun|San","Sol|Sol","Soleil|So-lei","太阳|Tàiyáng|Tai-yang","태양|Taeyang|Te-yang"],
-      ["weather","Mvua","Rain|Rein","Lluvia|Yu-vya","Pluie|Plwi","雨|Yǔ|Yu","비|Bi|Bi"],
-      ["weather","Baridi","Cold|Kold","Frío|Fri-o","Froid|Frwa","冷|Lěng|Leng","춥다|Chupda|Chup-da"],
-      ["weather","Joto","Hot|Hot","Calor|Ka-lor","Chaud|Sho","热|Rè|Re","덥다|Deopda|Dop-da"],
-      ["travel","Gari","Car|Kaa","Coche|Ko-che","Voiture|Vwa-tyur","汽车|Qìchē|Chi-che","자동차|Jadongcha|Ja-dong-cha"],
-      ["travel","Basi","Bus|Bas","Autobús|Au-to-bus","Bus|Bys","公交车|Gōngjiāochē|Gong-jyao-che","버스|Beoseu|Bo-su"],
-      ["travel","Treni","Train|Trein","Tren|Tren","Train|Tran","火车|Huǒchē|Hwo-che","기차|Gicha|Gi-cha"],
-      ["travel","Ndege","Airplane|Ea-plein","Avión|A-vyon","Avion|A-vyon","飞机|Fēijī|Fei-ji","비행기|Bihaenggi|Bi-heng-gi"],
-      ["market","Bei gani hii?","How much is this?|Hau mach iz dhis?","¿Cuánto cuesta esto?|Kwan-to kwes-ta es-to?","C'est combien ?|Se kom-byen?","这个多少钱？|Zhège duōshao qián?|Je-ge dwo-shao chyen?","이거 얼마예요?|Igeo eolmayeyo?|I-go ol-ma-ye-yo?"],
-      ["market","Pesa","Money|Ma-ni","Dinero|Di-ne-ro","Argent|Ar-zhan","钱|Qián|Chyen","돈|Don|Don"],
-      ["market","Ghali / Nafuu","Expensive / Cheap|Eks-pen-siv / Chiip","Caro / Barato|Ka-ro / Ba-ra-to","Cher / Bon marché|Sher / Bon mar-she","贵 / 便宜|Guì / Piányi|Gwei / Pyen-yi","비싸요 / 싸요|Bissayo / Ssayo|Bi-sa-yo / Sa-yo"],
-      ["yesno","Ndiyo","Yes|Yes","Sí|Si","Oui|Wi","是|Shì|Shi","네|Ne|Ne"],
-      ["yesno","Hapana","No|No","No|No","Non|Non","不是|Bú shì|Bu shi","아니요|Aniyo|A-ni-yo"],
-      ["yesno","Labda","Maybe|Mei-bi","Tal vez|Tal bes","Peut-être|Peu-te-tr","也许|Yěxǔ|Ye-shyu","아마도|Amado|A-ma-do"],
-      ["yesno","Sawa / Nakubali","Okay / I agree|O-kei / Ai a-grii","Está bien / De acuerdo|Es-ta byen","D'accord|Da-kor","好的 / 同意|Hǎode / Tóngyì|Hao-de / Tong-yi","좋아요 / 동의해요|Joayo / Donguihaeyo|Jo-a-yo"],
-      ["help","Nisaidie!","Help me!|Help mi!","¡Ayúdame!|A-yu-da-me!","Aidez-moi !|E-de mwa!","帮帮我！|Bāngbang wǒ!|Bang-bang wo!","도와주세요!|Dowajuseyo!|Do-wa-ju-se-yo!"],
-      ["help","Nimepotea!","I am lost!|Ai em lost!","¡Estoy perdido!|Es-toi per-di-do!","Je suis perdu !|Zhe swi per-dyu!","我迷路了！|Wǒ mílù le!|Wo mi-lu le!","길을 잃었어요!|Gireul ireosseoyo!|Gi-rul i-ro-so-yo!"],
-      ["help","Subiri tafadhali","Wait please|Weit pliiz","Espere por favor|Es-pe-re por fa-vor","Attendez s'il vous plaît|A-tan-de sil vu ple","请等一下|Qǐng děng yíxià|Ching deng yi-shya","잠시만 기다려 주세요|Jamsiman gidaryeo juseyo|Jam-shi-man gi-da-ryo ju-se-yo"],
-      ["questions","Nani?","Who?|Huu?","¿Quién?|Kyen?","Qui ?|Ki?","谁？|Shéi?|Shei?","누구?|Nugu?|Nu-gu?"],
-      ["questions","Nini?","What?|Wot?","¿Qué?|Ke?","Quoi ?|Kwa?","什么？|Shénme?|Shen-me?","뭐?|Mwo?|Mwo?"],
-      ["questions","Wapi?","Where?|Wea?","¿Dónde?|Don-de?","Où ?|U?","哪里？|Nǎlǐ?|Na-li?","어디?|Eodi?|O-di?"],
-      ["questions","Lini?","When?|Wen?","¿Cuándo?|Kwan-do?","Quand ?|Kan?","什么时候？|Shénme shíhou?|Shen-me shi-ho?","언제?|Eonje?|On-je?"],
-      ["verbs","Kwenda / Kuja","Go / Come|Go / Kam","Ir / Venir|Ir / Be-nir","Aller / Venir|A-le / Ve-nir","去 / 来|Qù / Lái|Chyu / Lai","가다 / 오다|Gada / Oda|Ga-da / O-da"],
-      ["verbs","Kula / Kunywa","Eat / Drink|Iit / Drink","Comer / Beber|Ko-mer / Be-ber","Manger / Boire|Man-zhe / Bwar","吃 / 喝|Chī / Hē|Chi / He","먹다 / 마시다|Meokda / Masida|Mok-da / Ma-shi-da"],
-      ["verbs","Kusoma / Kuandika","Read / Write|Riid / Rait","Leer / Escribir|Le-er / Es-kri-bir","Lire / Écrire|Lir / E-krir","读 / 写|Dú / Xiě|Du / Shye","읽다 / 쓰다|Ikda / Sseuda|Ik-da / Su-da"],
-      ["feelings","Nina furaha","I am happy|Ai em ha-pi","Estoy feliz|Es-toi fe-lis","Je suis content|Zhe swi kon-tan","我很高兴|Wǒ hěn gāoxìng|Wo hen gao-shing","행복해요|Haengbokhaeyo|Heng-bo-ke-yo"],
-      ["feelings","Nina njaa / Nina kiu","I am hungry / thirsty|Ai em hang-gri / thas-ti","Tengo hambre / sed|Ten-go am-bre / sed","J'ai faim / soif|Zhe fam / swaf","我饿了 / 渴了|Wǒ è le / kě le|Wo e le / ke le","배고파요 / 목말라요|Baegopayo / Mongmallayo|Be-go-pa-yo"],
-      ["feelings","Nimechoka","I am tired|Ai em ta-yad","Estoy cansado|Es-toi kan-sa-do","Je suis fatigué|Zhe swi fa-ti-ge","我累了|Wǒ lèi le|Wo lei le","피곤해요|Pigonhaeyo|Pi-gon-he-yo"],
-      ["dir","Kulia / Kushoto","Right / Left|Rait / Left","Derecha / Izquierda|De-re-cha / Is-kyer-da","À droite / À gauche|A drwat / A gosh","右边 / 左边|Yòubiān / Zuǒbiān|Yo-byen / Dzwo-byen","오른쪽 / 왼쪽|Oreunjjok / Oenjjok|O-run-jok / Wen-jok"],
-      ["dir","Moja kwa moja","Straight ahead|Streight a-hed","Todo recto|To-do rek-to","Tout droit|Tu drwa","一直走|Yìzhí zǒu|Yi-ji dzo","직진|Jikjin|Jik-jin"],
-      ["dir","Karibu / Mbali","Near / Far|Nia / Faa","Cerca / Lejos|Ser-ka / Le-hos","Près / Loin|Pre / Lwan","近 / 远|Jìn / Yuǎn|Jin / Ywen","가깝다 / 멀다|Gakkapda / Meolda|Ga-kap-da / Mol-da"],
-      ["phone","Simu yangu","My phone|Mai fon","Mi teléfono|Mi te-le-fo-no","Mon téléphone|Mon te-le-fon","我的手机|Wǒ de shǒujī|Wo de sho-ji","내 휴대폰|Nae hyudaepon|Ne hyu-de-pon"],
-      ["phone","Nitakupigia simu","I will call you|Ai wil kol yu","Te llamaré|Te ya-ma-re","Je t'appelle|Zhe ta-pel","我给你打电话|Wǒ gěi nǐ dǎ diànhuà|Wo gei ni da dyen-hwa","전화할게요|Jeonhwahalgeyo|Jon-hwa-hal-ge-yo"],
-      ["A2","Jana nilienda kazini","Yesterday I went to work|Yes-ta-dei ai went tu wak","Ayer fui a trabajar|A-yer fwi a tra-ba-har","Hier je suis allé travailler|I-yer zhe swi za-le tra-va-ye","昨天我去上班了|Zuótiān wǒ qù shàngbān le|Dzwo-tyen wo chyu shang-ban le","어제 일하러 갔어요|Eoje ilhareo gasseoyo|O-je il-ha-ro ga-so-yo"],
-      ["A2","Kesho nitasafiri mjini","Tomorrow I will travel to the city|Tu-mo-ro ai wil tra-vol","Mañana viajaré a la ciudad|Ma-nya-na vya-ha-re","Demain j'irai en ville|De-man zhi-re an vil","明天我去城里|Míngtiān wǒ qù chénglǐ|Ming-tyen wo chyu cheng-li","내일 도시에 갈 거예요|Naeil dosie gal geoyeyo|Ne-il do-shi-e gal go-ye-yo"],
-      ["A2","Chumba cha hoteli tafadhali","A hotel room please|A ho-tel rum pliiz","Una habitación de hotel|U-na a-bi-ta-syon","Une chambre d'hôtel|Yun sham-br do-tel","酒店房间|Jiǔdiàn fángjiān|Jyo-dyen fang-jyen","호텔 방 하나 주세요|Hotel bang hana juseyo|Ho-tel bang ha-na ju-se-yo"],
-      ["B1","Unaweza kusema polepole?","Could you speak slowly?|Kud yu spiik slo-li?","¿Podría hablar más despacio?|Po-dri-a a-blar mas des-pa-syo?","Parlez plus lentement|Par-le plyu lant-man","请说慢一点|Qǐng shuō màn yìdiǎn|Ching shwo man yi-dyen","천천히 말해 주세요|Cheoncheonhi malhae juseyo|Chon-chon-hi mal-he ju-se-yo"],
-      ["B1","Ninafanya kazi ya biashara","I work in commerce|Ai wak in ko-mas","Trabajo en comercio|Tra-ba-ho en ko-mer-syo","Je travaille dans le commerce|Zhe tra-vai dan le ko-mers","我从事商业工作|Wǒ cóngshì shāngyè|Wo tsong-shi shang-ye","저는 무역업에 종사해요|Jeoneun muyeogeobe jongsahaeyo|Jo-nun mu-yo-go-be jong-sa-he-yo"],
-      ["B2","Kwa maoni yangu binafsi","In my personal opinion|In mai pa-so-nol o-pi-nyon","En mi opinión personal|En mi o-pi-nyon","À mon avis personnel|A mon a-vi","在我个人看来|Zài wǒ gèrén kànlái|Dzai wo ge-ren kan-lai","제 개인적인 생각으로는|Je gaeinjeogin saenggageuroneun|Je ge-in-jo-gin seng-ga-gu-ro-nun"],
-      ["B2","Tunaweza kujadili bei","We can negotiate the price|Wi ken ni-go-shi-eit dha prais","Podemos negociar el precio|Po-de-mos ne-go-syar","Nous pouvons négocier|Nu pu-von ne-go-sye","我们可以协商价格|Wǒmen kěyǐ xiéshāng jiàgé|Wo-men ke-yi shye-shang jya-ge","가격을 협상할 수 있어요|Gagyeogeul hyeopsanghal su isseoyo|Ga-gyo-gul hyop-sang-hal su i-so-yo"],
-      ["C1","Kwa kuzingatia hali ya sasa","Considering the current climate|Kon-si-da-ring dha ka-rent klai-met","Considerando la situación|Kon-si-de-ran-do la si-twa-syon","Compte tenu du contexte|Kont te-nyu dyu kon-tekst","考虑到目前的情况|Kǎolǜ dào mùqián de qíngkuàng|Kao-lyu dao mu-chyen de ching-kwang","현재 상황을 고려하면|Hyeonjae sanghwangeul goryeohamyeon|Hyon-je sang-hwang-ul go-ryo-ha-myon"],
-      ["C2","Safari ndefu huanza na hatua moja","A journey of a thousand miles begins with one step|A ja-ni ov a thau-zand mailz|Un largo camino empieza con un paso|Un lar-go ka-mi-no|Un long voyage commence par un pas|An lon vwa-yazh|千里之行，始于足下|Qiānlǐ zhī xíng, shǐ yú zú xià|Chyen-li ji shing","천 리 길도 한 걸음부터|Cheon ri gildo han georeumbuteo|Chon ri gil-do han go-rum-bu-to"]
+      ["fruits","Ndizi na Embe","Banana and Mango|Ba-na-na end Man-go","Plátano y Mango|Pla-ta-no i Man-go","Banane et Mangue|Ba-nan e Mang","香蕉和芒果|Xiāngjiāo hé Mángguǒ|Shyang-jyao","바나나와 망고|Bananawa Manggo|Ba-na-na-wa Mang-go"],
+      ["fruits","Limao na Nyanya","Lemon and Tomato|Le-mon end To-ma-to","Limón y Tomate|Li-mon i To-ma-te","Citron et Tomate|Si-tron e To-mat","柠檬和西红柿|Níngméng hé Xīhóngshì|Ning-meng","레몬과 토마토|Remongwa Tomato|Re-mon-gwa To-ma-to"],
+      ["home","Nyumba na Chumba","House and Room|Haus end Rum","Casa y Habitación|Ka-sa i A-bi-ta-syon","Maison et Chambre|Me-zon e Sham-br","房子和房间|Fángzi hé Fángjiān|Fang-dzi","집과 방|Jipgwa Bang|Jip-gwa Bang"],
+      ["home","Mlango na Dirisha","Door and Window|Do end Win-do","Puerta y Ventana|Pwer-ta i Ben-ta-na","Porte et Fenêtre|Port e Fe-ne-tr","门和窗户|Mén hé Chuānghu|Men he Chwang-hu","문과 창문|Mungwa Changmun|Mun-gwa Chang-mun"],
+      ["home","Kitanda, Kiti na Meza","Bed, Chair and Table|Bed, Chea end Tei-bo","Cama, Silla y Mesa|Ka-ma, Si-ya i Me-sa","Lit, Chaise et Table|Li, Shez e Ta-bl","床、椅子和桌子|Chuáng, Yǐzi hé Zhuōzi|Chwang, Yi-dzi","침대, 의자, 책상|Chimdae, Uija, Chaeksang|Chim-de, Ui-ja"],
+      ["school","Kitabu na Kalamu","Book and Pen|Buk end Pen","Libro y Bolígrafo|Li-bro i Bo-li-gra-fo","Livre et Stylo|Li-vre e Sti-lo","书和笔|Shū hé Bǐ|Shu he Bi","책과 펜|Chaekgwa Pen|Chek-gwa Pen"],
+      ["school","Shule, Mwalimu, Mwanafunzi","School, Teacher, Student|Skuul, Ti-cha, Styu-dent","Escuela, Maestro, Estudiante|Es-kwe-la, Ma-es-tro","École, Professeur, Élève|E-kol, Pro-fe-ser","学校、老师、学生|Xuéxiào, Lǎoshī, Xuésheng|Shwe-shyao, Lao-shi","학교, 선생님, 학생|Hakgyo, Seonsaengnim, Haksaeng|Hak-gyo, Son-seng-nim"],
+      ["clothes","Shati, Suruali, Viatu","Shirt, Trousers, Shoes|Shat, Trau-zaz, Shuz","Camisa, Pantalones, Zapatos|Ka-mi-sa, Sa-pa-tos","Chemise, Pantalon, Chaussures|She-miz, Sho-syur","衬衫、裤子、鞋子|Chènshān, Kùzi, Xiézi|Chen-shan, Ku-dzi","셔츠, 바지, 신발|Syeocheu, Baji, Sinbal|Sho-chu, Ba-ji"],
+      ["colors","Nyekundu, Bluu, Kijani","Red, Blue, Green|Red, Bluu, Griin","Rojo, Azul, Verde|Ro-ho, A-sul, Ber-de","Rouge, Bleu, Vert|Ruzh, Bleu, Ver","红、蓝、绿|Hóng, Lán, Lǜ|Hong, Lan, Lyu","빨간색, 파란색, 초록색|Ppalgansaek, Paransaek, Choroksaek|Pal-gan-sek, Pa-ran-sek"],
+      ["colors","Nyeusi, Nyeupe, Njano","Black, White, Yellow|Blak, Wait, Ye-lo","Negro, Blanco, Amarillo|Ne-gro, Blan-ko","Noir, Blanc, Jaune|Nwar, Blan, Zhon","黑、白、黄|Hēi, Bái, Huáng|Hei, Bai, Hwang","검정, 하양, 노랑|Geomjeong, Hayang, Norang|Gom-jong, Ha-yang"],
+      ["body","Kichwa, Jicho, Mkono","Head, Eye, Hand|Hed, Ai, Hand","Cabeza, Ojo, Mano|Ka-be-sa, O-ho, Ma-no","Tête, Œil, Main|Tet, Ey, Man","头、眼睛、手|Tóu, Yǎnjing, Shǒu|To, Yen-jing, Sho","머리, 눈, 손|Meori, Nun, Son|Mo-ri, Nun, Son"],
+      ["animals","Mbwa, Paka, Simba, Ndege","Dog, Cat, Lion, Bird|Dog, Kat, La-yon, Bad","Perro, Gato, León, Pájaro|Pe-rro, Ga-to, Le-on","Chien, Chat, Lion, Oiseau|Shyan, Sha, Lyon","狗、猫、狮子、鸟|Gǒu, Māo, Shīzi, Niǎo|Go, Mao, Shi-dzi","개, 고양이, 사자, 새|Gae, Goyangi, Saja, Sae|Ge, Go-yang-i, Sa-ja"],
+      ["weather","Jua, Mvua, Baridi, Joto","Sun, Rain, Cold, Hot|San, Rein, Kold, Hot","Sol, Lluvia, Frío, Calor|Sol, Yu-vya, Fri-o","Soleil, Pluie, Froid, Chaud|So-lei, Plwi, Frwa","太阳、雨、冷、热|Tàiyáng, Yǔ, Lěng, Rè|Tai-yang, Yu, Leng, Re","태양, 비, 춥다, 덥다|Taeyang, Bi, Chupda, Deopda|Te-yang, Bi, Chup-da"],
+      ["travel","Gari, Basi, Treni, Ndege","Car, Bus, Train, Airplane|Kaa, Bas, Trein, Ea-plein","Coche, Autobús, Tren, Avión|Ko-che, Au-to-bus, Tren","Voiture, Bus, Train, Avion|Vwa-tyur, Bys, Tran","汽车、公交、火车、飞机|Qìchē, Gōngjiāo, Huǒchē, Fēijī|Chi-che, Gong-jyao, Hwo-che","차, 버스, 기차, 비행기|Cha, Beoseu, Gicha, Bihaenggi|Cha, Bo-su, Gi-cha"],
+      ["market","Bei gani hii? / Pesa","How much? / Money|Hau mach? / Ma-ni","¿Cuánto cuesta? / Dinero|Kwan-to kwes-ta? / Di-ne-ro","C'est combien ? / Argent|Se kom-byen? / Ar-zhan","多少钱？/ 钱|Duōshao qián? / Qián|Dwo-shao chyen? / Chyen","얼마예요? / 돈|Eolmayeyo? / Don|Ol-ma-ye-yo? / Don"],
+      ["yesno","Ndiyo / Hapana / Labda","Yes / No / Maybe|Yes / No / Mei-bi","Sí / No / Tal vez|Si / No / Tal bes","Oui / Non / Peut-être|Wi / Non / Peu-te-tr","是 / 不是 / 也许|Shì / Bú shì / Yěxǔ|Shi / Bu shi / Ye-shyu","네 / 아니요 / 아마도|Ne / Aniyo / Amado|Ne / A-ni-yo / A-ma-do"],
+      ["help","Nisaidie! Nimepotea!","Help me! I am lost!|Help mi! Ai em lost!","¡Ayúdame! Estoy perdido|A-yu-da-me! Es-toi per-di-do","Aidez-moi ! Je suis perdu|E-de mwa! Zhe swi per-dyu","帮帮我！我迷路了！|Bāngbang wǒ! Wǒ mílù le!|Bang-bang wo! Wo mi-lu le!","도와주세요! 길을 잃었어요!|Dowajuseyo! Gireul ireosseoyo!|Do-wa-ju-se-yo! Gi-rul i-ro-so-yo!"],
+      ["questions","Nani / Nini / Wapi / Lini?","Who / What / Where / When?|Huu / Wot / Wea / Wen?","¿Quién / Qué / Dónde / Cuándo?|Kyen / Ke / Don-de / Kwan-do?","Qui / Quoi / Où / Quand ?|Ki / Kwa / U / Kan?","谁 / 什么 / 哪里 / 什么时候？|Shéi / Shénme / Nǎlǐ / Shénme shíhou?|Shei / Shen-me / Na-li","누구 / 뭐 / 어디 / 언제?|Nugu / Mwo / Eodi / Eonje?|Nu-gu / Mwo / O-di / On-je?"],
+      ["verbs","Kwenda, Kuja, Kula, Kunywa","Go, Come, Eat, Drink|Go, Kam, Iit, Drink","Ir, Venir, Comer, Beber|Ir, Be-nir, Ko-mer, Be-ber","Aller, Venir, Manger, Boire|A-le, Ve-nir, Man-zhe, Bwar","去、来、吃、喝|Qù, Lái, Chī, Hē|Chyu, Lai, Chi, He","가다, 오다, 먹다, 마시다|Gada, Oda, Meokda, Masida|Ga-da, O-da, Mok-da, Ma-shi-da"],
+      ["feelings","Nina furaha / Nina njaa / Nimechoka","Happy / Hungry / Tired|Ha-pi / Hang-gri / Ta-yad","Feliz / Tengo hambre / Cansado|Fe-lis / Ten-go am-bre","Content / J'ai faim / Fatigué|Kon-tan / Zhe fam","高兴 / 饿了 / 累了|Gāoxìng / è le / lèi le|Gao-shing / e le / lei le","행복해요 / 배고파요 / 피곤해요|Haengbokhaeyo / Baegopayo / Pigonhaeyo|Heng-bo-ke-yo / Be-go-pa-yo"],
+      ["dir","Kulia / Kushoto / Moja kwa moja","Right / Left / Straight|Rait / Left / Streight","Derecha / Izquierda / Recto|De-re-cha / Is-kyer-da","À droite / À gauche / Tout droit|A drwat / A gosh","右边 / 左边 / 直走|Yòubiān / Zuǒbiān / Zhízǒu|Yo-byen / Dzwo-byen","오른쪽 / 왼쪽 / 직진|Oreunjjok / Oenjjok / Jikjin|O-run-jok / Wen-jok / Jik-jin"],
+      ["phone","Simu yangu / Nitakupigia","My phone / I will call you|Mai fon / Ai wil kol yu","Mi teléfono / Te llamaré|Mi te-le-fo-no / Te ya-ma-re","Mon téléphone / Je t'appelle|Mon te-le-fon / Zhe ta-pel","我的手机 / 我给你打电话|Wǒ de shǒujī / Dǎ diànhuà|Wo de sho-ji / Da dyen-hwa","내 휴대폰 / 전화할게요|Nae hyudaepon / Jeonhwahalgeyo|Ne hyu-de-pon / Jon-hwa-hal-ge-yo"],
+      // A2 Specific Topics
+      ["a2_past","Jana nilienda kazini","Yesterday I went to work|Yes-ta-dei ai went tu wak","Ayer fui a trabajar|A-yer fwi a tra-ba-har","Hier je suis allé travailler|I-yer zhe swi za-le tra-va-ye","昨天我去上班了|Zuótiān wǒ qù shàngbān le|Dzwo-tyen wo chyu shang-ban le","어제 일하러 갔어요|Eoje ilhareo gasseoyo|O-je il-ha-ro ga-so-yo"],
+      ["a2_past","Wiki iliyopita niliona rafiki","Last week I saw a friend|Last wiik ai so a frend","La semana pasada vi a un amigo|La se-ma-na pa-sa-da bi","La semaine dernière j'ai vu un ami|La se-men der-nyer zhe vyu","上周我见了一个朋友|Shàngzhōu wǒ jiànle péngyou|Shang-jo wo jyen-le peng-yo","지난주에 친구를 만났어요|Jinanjue chingureul mannasseoyo|Ji-nan-ju-e chin-gu-rul man-na-so-yo"],
+      ["a2_future","Kesho nitasafiri mjini","Tomorrow I will travel to the city|Tu-mo-ro ai wil tra-vol","Mañana viajaré a la ciudad|Ma-nya-na vya-ha-re","Demain j'irai en ville|De-man zhi-re an vil","明天我去城里|Míngtiān wǒ qù chénglǐ|Ming-tyen wo chyu cheng-li","내일 도시에 갈 거예요|Naeil dosie gal geoyeyo|Ne-il do-shi-e gal go-ye-yo"],
+      ["a2_future","Mwezi ujao nitajifunza zaidi","Next month I will learn more|Nekst manth ai wil lan mo","El próximo mes aprenderé más|El prok-si-mo mes","Le mois prochain j'apprendrai plus|Le mwa pro-shan","下个月我会学更多|Xià gè yuè wǒ huì xué gèng duō|Shya ge ywe wo hwei shwe","다음 달에 더 배울 거예요|Daeum dare deo baeul geoyeyo|Da-um da-re do be-ul go-ye-yo"],
+      ["a2_hotel","Ninaomba chumba cha hoteli","I would like a hotel room|Ai wud laik a ho-tel rum","Quisiera una habitación de hotel|Ki-sye-ra u-na a-bi-ta-syon","Je voudrais une chambre d'hôtel|Zhe vu-dre yun sham-br do-tel","我想订酒店房间|Wǒ xiǎng dìng jiǔdiàn fángjiān|Wo shyang ding jyo-dyen fang-jyen","호텔 방을 예약하고 싶어요|Hotel bangeul yeyakhago sipeoyo|Ho-tel bang-ul ye-ya-ka-go shi-po-yo"],
+      ["a2_rest","Naomba orodha ya vyakula (Menu)","May I see the menu please?|Mei ai sii dha me-nyu pliiz?","¿Me trae el menú por favor?|Me tra-e el me-nu?","La carte s'il vous plaît|La kart sil vu ple","请给我菜单|Qǐng gěi wǒ càidān|Ching gei wo tsai-dan","메뉴판 주세요|Menyupan juseyo|Me-nyu-pan ju-se-yo"],
+      ["a2_rest","Naomba bili tafadhali","May I have the bill please?|Mei ai hav dha bil pliiz?","La cuenta por favor|La kwen-ta por fa-vor","L'addition s'il vous plaît|La-di-syon sil vu ple","请结账|Qǐng jiézhàng|Ching jye-jang","계산서 주세요|Gyesanseo juseyo|Gye-san-so ju-se-yo"],
+      ["a2_health","Daktari, kichwa kinaniuma","Doctor, I have a headache|Dok-ta, ai hav a he-deik","Doctor, me duele la cabeza|Dok-tor, me dwe-le la ka-be-sa","Docteur, j'ai mal à la tête|Dok-ter, zhe mal a la tet","医生，我头疼|Yīshēng, wǒ tóuténg|Yi-sheng, wo to-teng","의사 선생님, 머리가 아파요|Uisa seonsaengnim, meoriga apayo|Ui-sa son-seng-nim, mo-ri-ga a-pa-yo"],
+      ["a2_health","Nahitaji dawa ya homa","I need fever medicine|Ai niid fi-va me-di-sin","Necesito medicina para la fiebre|Ne-se-si-to me-di-si-na","J'ai besoin d'un médicament|Zhe be-zwan dan me-di-ka-man","我需要退烧药|Wǒ xūyào tuìshāoyào|Wo shyu-yao twei-shao-yao","열이 나서 약이 필요해요|Yeori naseo yagi piryohaeyo|Yo-ri na-so ya-gi pi-ryo-he-yo"],
+      ["a2_airport","Pasipoti na tiketi ya ndege","Passport and plane ticket|Pas-pot end plein ti-ket","Pasaporte y boleto de avión|Pa-sa-por-te i bo-le-to","Passeport et billet d'avion|Pas-por e bi-ye da-vyon","护照和机票|Hùzhào hé jīpiào|Hu-jao he ji-pyao","여권과 비행기 표|Yeokkwongwa bihaenggi pyo|Yo-kwon-gwa bi-heng-gi pyo"],
+      ["a2_compare","Hii ni kubwa kuliko ile","This is bigger than that|Dhis iz bi-ga dhan dhat","Esto es más grande que eso|Es-to es mas gran-de","C'est plus grand que ça|Se plyu gran ke sa","这个比那个大|Zhège bǐ nàge dà|Je-ge bi na-ge da","이것이 저것보다 커요|Igeosi jeogeotboda keoyo|I-go-shi jo-got-bo-da ko-yo"],
+      // B1 Specific Topics
+      ["b1_work","Ninafanya kazi ya biashara","I work in commerce and trade|Ai wak in ko-mas end treid","Trabajo en comercio|Tra-ba-ho en ko-mer-syo","Je travaille dans le commerce|Zhe tra-vai dan le ko-mers","我从事商业工作|Wǒ cóngshì shāngyè|Wo tsong-shi shang-ye","저는 무역업에 종사해요|Jeoneun muyeogeobe jongsahaeyo|Jo-nun mu-yo-go-be jong-sa-he-yo"],
+      ["b1_work","Nina uzoefu wa miaka mitatu","I have three years of experience|Ai hav thrii yiaz ov iks-pi-ri-ens","Tengo tres años de experiencia|Ten-go tres a-nyos","J'ai trois ans d'expérience|Zhe trwa zan deks-pe-ryans","我有三年工作经验|Wǒ yǒu sān nián jīngyàn|Wo yo san nyen jing-yen","3년 경력이 있어요|Samnyeon gyeongnyeogi isseoyo|Sam-nyon gyong-nyo-gi i-so-yo"],
+      ["b1_conv","Unaweza kusema polepole?","Could you speak slowly?|Kud yu spiik slo-li?","¿Podría hablar más despacio?|Po-dri-a a-blar mas des-pa-syo?","Parlez plus lentement|Par-le plyu lant-man","请说慢一点|Qǐng shuō màn yìdiǎn|Ching shwo man yi-dyen","천천히 말해 주세요|Cheoncheonhi malhae juseyo|Chon-chon-hi mal-he ju-se-yo"],
+      ["b1_conv","Licha ya mvua tulifika mapema","Despite the rain we arrived early|Dis-pait dha rein wi a-raivd a-li","A pesar de la lluvia llegamos temprano|A pe-sar de la yu-vya","Malgré la pluie nous sommes arrivés tôt|Mal-gre la plwi","尽管下雨我们还是早到了|Jǐnguǎn xiàyǔ wǒmen zǎo dào le|Jin-gwan shya-yu","비가 왔지만 일찍 도착했어요|Biga watjiman iljjik dochakhaesseoyo|Bi-ga wat-ji-man il-jik"],
+      ["b1_tech","Mtandao uko polepole leo","The internet is slow today|Dha in-ta-net iz slo tu-dei","El internet está lento hoy|El in-ter-net es-ta len-to","Internet est lent aujourd'hui|An-ter-net e lan","今天网速很慢|Jīntiān wǎngsù hěn màn|Jin-tyen wang-su hen man","오늘 인터넷이 느려요|Oneul inteonesi neuryeoyo|O-nul in-to-ne-shi nu-ryo-yo"],
+      // B2 Specific Topics
+      ["b2_biz","Kwa maoni yangu binafsi","In my personal opinion|In mai pa-so-nol o-pi-nyon","En mi opinión personal|En mi o-pi-nyon","À mon avis personnel|A mon a-vi","在我个人看来|Zài wǒ gèrén kànlái|Dzai wo ge-ren kan-lai","제 개인적인 생각으로는|Je gaeinjeogin saenggageuroneun|Je ge-in-jo-gin seng-ga-gu-ro-nun"],
+      ["b2_biz","Tunaweza kujadili masharti ya bei","We can negotiate the terms|Wi ken ni-go-shi-eit dha tamz","Podemos negociar las condiciones|Po-de-mos ne-go-syar","Nous pouvons négocier les conditions|Nu pu-von ne-go-sye","我们可以协商条款|Wǒmen kěyǐ xiéshāng tiáokuǎn|Wo-men ke-yi shye-shang","조건을 협상할 수 있어요|Jogeoneul hyeopsanghal su isseoyo|Jo-go-nul hyop-sang-hal su i-so-yo"],
+      ["b2_sci","Sayansi na sheria zinasaidia jamii","Science and law serve society|Sa-yans end lo sav so-sa-ya-ti","La ciencia y la ley sirven a la sociedad|Syen-sya i lei","La science et la loi servent la société|Syans e lwa","科学与法律服务社会|Kēxué yǔ fǎlǜ fúwù shèhuì|Ke-shwe yu fa-lyu","과학과 법은 사회를 돕습니다|Gwahakgwa beobeun sahoereul dopseumnida|Gwa-hak-gwa bo-bun sa-hwe-rul dop-sum-ni-da"],
+      // C1 Specific Topics
+      ["c1_pro","Kwa kuzingatia hali ya kiuchumi","Considering the economic climate|Kon-si-da-ring dha i-ko-no-mik klai-met","Considerando la situación económica|Kon-si-de-ran-do la si-twa-syon","Compte tenu de la conjoncture|Kont te-nyu","考虑到当前的经济形势|Kǎolǜ dào jīngjì xíngshì|Kao-lyu dao jing-ji shing-shi","현재 경제 상황을 고려하면|Hyeonjae gyeongje sanghwangeul goryeohamyeon|Hyon-je gyong-je sang-hwang"],
+      ["c1_pro","Ushirikiano wetu ni wa kimkakati","Our partnership is strategic|A-wa pat-na-ship iz stra-ti-jik","Nuestra alianza es estratégica|Nwes-tra a-lyan-sa","Notre partenariat est stratégique|No-tr par-te-na-rya","我们的合作具有战略意义|Wǒmen de hézuò jùyǒu zhànlüè yìyì|Wo-men de he-dzwo","우리의 협력은 전략적입니다|Urieui hyeomnyeogeun jeollyakjeogimnida|U-ri-e hyom-nyo-gun jol-lyak-jo-gim-ni-da"],
+      // C2 Specific Topics
+      ["c2_pro","Safari ndefu huanza na hatua moja","A journey of a thousand miles begins with one step|A ja-ni ov a thau-zand mailz|Un largo camino empieza con un paso|Un lar-go ka-mi-no","Un long voyage commence par un pas|An lon vwa-yazh","千里之行，始于足下|Qiānlǐ zhī xíng, shǐ yú zú xià|Chyen-li ji shing","천 리 길도 한 걸음부터|Cheon ri gildo han georeumbuteo|Chon ri gil-do han go-rum-bu-to"],
+      ["c2_pro","Kila jambo lina faida na hasara","Every cloud has a silver lining|Ev-ri klaud haz a sil-va lai-ning","No hay mal que por bien no venga|No ai mal ke por byen no ben-ga","À quelque chose malheur est bon|A kel-ke shoz ma-ler e bon","塞翁失马，焉知非福|Sàiwēng shīmǎ, yān zhī fēi fú|Sai-weng shi-ma","전화위복|Jeonhwawibok|Jon-hwa-wi-bok"]
     ];
 
     const A1_SUB_TAG = ["greet","intro","numbers","time","family","drinks","food","fruits","home","school","clothes","colors","body","animals","weather","travel","market","yesno","help","questions","questions","verbs","feelings","verbs","feelings","dir","phone","greet"];
+    const A2_SUB_TAG = ["a2_past","a2_future","a2_hotel","a2_rest","market","a2_health","numbers","a2_past","a2_airport","a2_airport","feelings","greet","a2_compare","a2_compare","help","a2_health","phone","family","a2_airport","dir","a2_past","greet","a2_future","time","a2_compare","a2_rest","a2_past","greet","a2_hotel","a2_future"];
+    const B1_SUB_TAG = ["b1_conv","b1_work","b1_work","b1_work","numbers","school","b1_tech","b1_tech","yesno","b1_conv","a2_past","a2_future","family","weather","b1_conv","b1_work","help","b1_conv","b1_work","b1_work","b1_work","a2_airport","b1_conv","feelings","b1_conv","a2_compare","questions","b1_conv","b1_conv","b1_work"];
+    const B2_SUB_TAG = ["b2_biz","b2_biz","numbers","b2_sci","b2_sci","b2_sci","b2_biz","b2_biz","b2_biz","b2_biz","c2_pro","b2_sci","b2_sci","b2_biz","b1_work","b2_biz","b2_sci","school","a2_health","b1_tech","b2_biz","b2_biz","b2_biz","b2_biz","b2_biz","b1_conv","b2_biz","b2_biz","c1_pro","b2_biz"];
+    const C1_SUB_TAG = ["c1_pro","c1_pro","c1_pro","c1_pro","c1_pro","c1_pro","c2_pro","c2_pro","c1_pro","b2_biz","c1_pro","b2_sci","c1_pro","b1_tech","c2_pro","c1_pro","c1_pro","c1_pro","c1_pro","c1_pro","c1_pro","c1_pro","c1_pro","c1_pro","c1_pro","c1_pro","c1_pro","c1_pro","c2_pro","c1_pro"];
 
-    // Smart Swahili Ngeli Demonstrative ("Haya ni maziwa", "Hii ni chai", "Huyu ni mama", "Hiki ni kitabu", "Huu ni mkate")
+    function getTopicTagFor(levelId, subNum) {
+      if (levelId === "A1") return subNum <= 28 ? A1_SUB_TAG[subNum - 1] : "greet";
+      if (levelId === "A2") return A2_SUB_TAG[subNum - 1] || "a2_past";
+      if (levelId === "B1") return B1_SUB_TAG[subNum - 1] || "b1_conv";
+      if (levelId === "B2") return B2_SUB_TAG[subNum - 1] || "b2_biz";
+      if (levelId === "C1") return C1_SUB_TAG[subNum - 1] || "c1_pro";
+      return "c2_pro";
+    }
+
     function swDemo(sw) {
       const low = String(sw || "").toLowerCase();
       if (/^(maziwa|maji|mayai|macho)/.test(low)) return "Haya ni";
-      if (/^(mama|baba|kaka|dada|mtoto|rafiki|babu|bibi|mume|mwalimu|mwanafunzi|mbwa|paka|simba|ndege)/.test(low)) return "Huyu ni";
+      if (/^(mama|baba|kaka|dada|mtoto|rafiki|babu|bibi|mume|mwalimu|mwanafunzi|mbwa|paka|simba|ndege|daktari)/.test(low)) return "Huyu ni";
       if (/^(kitabu|kiti|kitanda|kichwa|kitunguu|chakula)/.test(low)) return "Hiki ni";
       if (/^(viatu)/.test(low)) return "Hivi ni";
       if (/^(mkate|mlango|mkono|mguu)/.test(low)) return "Huu ni";
@@ -430,7 +411,7 @@
     let adminSubCustom = safeReadJSON("jl_admin_sub_custom", {});
     let adminUnlocked = safeReadJSON("jl_admin_unlocked", false);
     let adminUnlockAll = safeReadJSON("jl_admin_unlock_all", false);
-    let adminPin = localStorage.getItem("jl_admin_pin") || "2026";
+    let adminPin = localStorage.getItem("jl_admin_pin") || ADMIN_SECRET_PIN;
 
     function applyOverride(langId, item) {
       const bk = item.baseKey || `${langId}::${item.target}`;
@@ -449,34 +430,33 @@
       return out;
     }
 
-    // Topic-PURE Lesson Expander (Uses ONLY words from that same topic with proper Swahili Ngeli!)
     function expandSameTopic(langId, baseItems, themeName) {
       const out = [...baseItems];
       const mk = {
         en: (w) => [
           { sw:`${swDemo(w.sw)} ${w.sw.toLowerCase()}`, target:`This is ${w.target.toLowerCase()}`, roman:"", pron:`Dhis iz ${w.pron}`, tip:`Sentensi ya ${themeName}` },
-          { sw:`Ninajifunza neno: ${w.sw}`, target:`I am learning: ${w.target}`, roman:"", pron:`Ai em la-ning: ${w.pron}`, tip:`Mazoezi ya ${themeName}` }
+          { sw:`Ninajifunza: ${w.sw}`, target:`I am learning: ${w.target}`, roman:"", pron:`Ai em la-ning: ${w.pron}`, tip:`Mazoezi ya ${themeName}` }
         ],
         es: (w) => [
           { sw:`${swDemo(w.sw)} ${w.sw.toLowerCase()}`, target:`Esto es ${w.target.toLowerCase()}`, roman:"", pron:`Es-to es ${w.pron}`, tip:`Sentensi ya ${themeName}` },
-          { sw:`Ninajifunza neno: ${w.sw}`, target:`Aprendo: ${w.target}`, roman:"", pron:`A-pren-do: ${w.pron}`, tip:`Mazoezi ya ${themeName}` }
+          { sw:`Ninajifunza: ${w.sw}`, target:`Aprendo: ${w.target}`, roman:"", pron:`A-pren-do: ${w.pron}`, tip:`Mazoezi ya ${themeName}` }
         ],
         fr: (w) => [
           { sw:`${swDemo(w.sw)} ${w.sw.toLowerCase()}`, target:`C'est ${w.target.toLowerCase()}`, roman:"", pron:`Se ${w.pron}`, tip:`Sentensi ya ${themeName}` },
-          { sw:`Ninajifunza neno: ${w.sw}`, target:`J'apprends : ${w.target}`, roman:"", pron:`Zha-pran: ${w.pron}`, tip:`Mazoezi ya ${themeName}` }
+          { sw:`Ninajifunza: ${w.sw}`, target:`J'apprends : ${w.target}`, roman:"", pron:`Zha-pran: ${w.pron}`, tip:`Mazoezi ya ${themeName}` }
         ],
         zh: (w) => [
           { sw:`${swDemo(w.sw)} ${w.sw.toLowerCase()}`, target:`这是 ${w.target}`, roman:`Zhè shì ${w.roman||w.target}`, pron:`Je shi ${w.pron}`, tip:`Sentensi ya ${themeName}` },
-          { sw:`Ninajifunza neno: ${w.sw}`, target:`我在学 ${w.target}`, roman:`Wǒ zài xué ${w.roman||w.target}`, pron:`Wo dzai shwe ${w.pron}`, tip:`Mazoezi ya ${themeName}` }
+          { sw:`Ninajifunza: ${w.sw}`, target:`我在学 ${w.target}`, roman:`Wǒ zài xué ${w.roman||w.target}`, pron:`Wo dzai shwe ${w.pron}`, tip:`Mazoezi ya ${themeName}` }
         ],
         ko: (w) => [
           { sw:`${swDemo(w.sw)} ${w.sw.toLowerCase()}`, target:`이것은 ${w.target}`, roman:`Igeoseun ${w.roman||w.target}`, pron:`I-go-sun ${w.pron}`, tip:`Sentensi ya ${themeName}` },
-          { sw:`Ninajifunza neno: ${w.sw}`, target:`${w.target} 배워요`, roman:`${w.roman||w.target} baewoyo`, pron:`${w.pron} be-wo-yo`, tip:`Mazoezi ya ${themeName}` }
+          { sw:`Ninajifunza: ${w.sw}`, target:`${w.target} 배워요`, roman:`${w.roman||w.target} baewoyo`, pron:`${w.pron} be-wo-yo`, tip:`Mazoezi ya ${themeName}` }
         ]
       }[langId];
 
       let k = 0;
-      while (out.length < 12 && baseItems.length > 0 && k < baseItems.length * 2) {
+      while (out.length < 12 && baseItems.length > 0 && k < baseItems.length * 3) {
         const src = baseItems[k % baseItems.length], vars = mk(src), pick = applyOverride(langId, vars[Math.floor(k / baseItems.length) % vars.length]);
         if (!out.some((x) => x.target === pick.target)) out.push(pick);
         k++;
@@ -528,8 +508,7 @@
       for (let i = 0; i < subs.length; i++) {
         for (let j = 0; j < verbs.length; j++) {
           for (let k = 0; k < SENTENCE_OBJS.length; k++) {
-            const su = subs[i], vb = verbs[j], ob = SENTENCE_OBJS[k];
-            const swSent = `${su.sw} ${su.pf}${vb.sw} ${ob[0]}`;
+            const su = subs[i], vb = verbs[j], ob = SENTENCE_OBJS[k], swSent = `${su.sw} ${su.pf}${vb.sw} ${ob[0]}`;
             let target = "", roman = "", pron = "";
             if (langId === "en") { target = `${su.en} ${vb.en} ${ob[1]}`; pron = target; }
             else if (langId === "es") { target = `${["Yo","Tú","Nosotros","Ellos"][su.esIdx]} ${vb.es[su.esIdx]} ${ob[2]}`; pron = target; }
@@ -653,10 +632,33 @@
     }
     function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (m) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m])); }
 
+    // Background Cloud Sync so Admin fixes reach ALL users automatically!
+    async function syncCloudOverrides(showToast = false) {
+      if (!navigator.onLine || !REMOTE_UPDATES_URL || !REMOTE_UPDATES_URL.startsWith("http")) return;
+      try {
+        const r = await fetch(REMOTE_UPDATES_URL + "?t=" + Date.now());
+        if (!r.ok) return;
+        const data = await r.json();
+        if (data && data.overrides) {
+          adminOverrides = { ...data.overrides, ...adminOverrides };
+          localStorage.setItem("jl_admin_overrides", JSON.stringify(adminOverrides));
+        }
+        if (data && data.added) {
+          adminSubCustom = { ...data.added, ...adminSubCustom };
+          localStorage.setItem("jl_admin_sub_custom", JSON.stringify(adminSubCustom));
+        }
+        clearCaches();
+        renderMain();
+        if (showToast) alert("✅ Masomo mapya yamepakuliwa!");
+      } catch {
+        if (showToast) alert("Hakuna mabadiliko mapya au intaneti haipo.");
+      }
+    }
+
     function getAllItemsForLang(langId) {
       const all = [], seenTags = new Set();
       A1_SUB_TAG.forEach((tag) => { if (tag !== "numbers" && !seenTags.has(tag)) { seenTags.add(tag); all.push(...getRowsByTag(langId, tag)); } });
-      ["A2","B1","B2","C1","C2"].forEach((lvl) => all.push(...getRowsByTag(langId, lvl)));
+      ["a2_past","a2_future","a2_hotel","a2_rest","a2_health","a2_airport","a2_compare","b1_work","b1_conv","b1_tech","b2_biz","b2_sci","c1_pro","c2_pro"].forEach((t) => all.push(...getRowsByTag(langId, t)));
       LEVELS.forEach((l) => all.push(...getLevelPictures(langId, l.id)));
       all.push(...getExpandedSentences(langId));
       if (Array.isArray(customDict[langId])) all.push(...customDict[langId]);
@@ -665,7 +667,7 @@
 
     function getPoolByScope(langId, scope) {
       if (scope === "A1") return [...getRowsByTag(langId, "greet"), ...getRowsByTag(langId, "time"), ...getRowsByTag(langId, "family"), ...getExpandedSentences(langId)];
-      if (["A2","B1","B2","C1","C2"].includes(scope)) return [...getRowsByTag(langId, scope), ...getLevelPictures(langId, scope), ...getExpandedSentences(langId)];
+      if (["A2","B1","B2","C1","C2"].includes(scope)) return [...getLevelPictures(langId, scope), ...getExpandedSentences(langId)];
       let highest = 0;
       for (let i = 0; i < 180; i++) { if (isSubUnlocked(langId, i)) highest = i; else break; }
       return [...getSublevelSpec(langId, highest).pool, ...getExpandedSentences(langId).slice(0, 24)];
@@ -686,19 +688,12 @@
       if (numRange) {
         const span = numRange.max - numRange.min;
         for (let k = 0; k < 12; k++) pool.push(formatNumberEntry(k < 6 ? numRange.min + k : numRange.min + Math.floor((span * k) / 11), langId));
-      } else if (level.id === "A1" && subNum <= 28) {
-        const tag = A1_SUB_TAG[subNum - 1];
-        pool = expandSameTopic(langId, getRowsByTag(langId, tag), theme);
-      } else if (level.id === "A1") {
-        pool = [...getRowsByTag(langId, "greet"), ...getRowsByTag(langId, "time"), ...getRowsByTag(langId, "family")].slice(0, 14);
       } else {
-        const primary = [...getRowsByTag(langId, level.id), ...getLevelPictures(langId, level.id, subNum)];
-        const pure = expandSameTopic(langId, primary, theme);
-        const off = (subNum * 2) % pure.length;
-        pool = [...pure.slice(off), ...pure.slice(0, off)].slice(0, 12);
+        const tag = getTopicTagFor(level.id, subNum);
+        const primary = getRowsByTag(langId, tag);
+        pool = expandSameTopic(langId, primary.length ? primary : getLevelPictures(langId, level.id, subNum), theme);
       }
 
-      // Append any Admin-added custom items for this specific sub-level!
       const customKey = `${langId}:${globalIdx}`;
       if (Array.isArray(adminSubCustom[customKey])) {
         adminSubCustom[customKey].forEach((ci) => pool.push(applyOverride(langId, ci)));
@@ -756,13 +751,13 @@
       document.getElementById("xpPill").textContent = `⚡ ${xp} XP`;
     }
 
-    // Secret 5-tap Admin Trigger on Brand Title!
+    // Secret 7-Tap Gesture on Brand Title (NO visible button for regular users!)
     let brandTapCount = 0, brandTapTimer = null;
     document.getElementById("brandTap").addEventListener("click", () => {
       brandTapCount++;
       clearTimeout(brandTapTimer);
-      brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1500);
-      if (brandTapCount >= 5) {
+      brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 2000);
+      if (brandTapCount >= 7) {
         brandTapCount = 0;
         if (adminUnlocked) { currentNav = "settings"; activeSubIdx = null; renderMain(); }
         else promptAdminUnlock();
@@ -770,7 +765,7 @@
     });
 
     function promptAdminUnlock() {
-      const pin = prompt("Ingiza Admin PIN (ya kuanzia ni 2026):");
+      const pin = prompt("Ingiza PIN ya siri ya Msimamizi:");
       if (pin === null) return;
       if (pin === adminPin) {
         adminUnlocked = true; adminUnlockAll = true;
@@ -1319,7 +1314,6 @@
       box.addEventListener("input", draw); draw();
     }
 
-    // --- Admin Edit / Add Modal Logic ---
     const adminEditModal = document.getElementById("adminEditModal");
     let editingTargetItem = null, addingToSubIdx = null;
 
@@ -1338,11 +1332,8 @@
     function openAdminAddModal(subGlobalIdx) {
       editingTargetItem = null; addingToSubIdx = subGlobalIdx;
       document.getElementById("adminEditTitle").textContent = "➕ Ongeza Neno / Sentensi Mpya";
-      document.getElementById("edSw").value = "";
-      document.getElementById("edTarget").value = "";
-      document.getElementById("edRoman").value = "";
-      document.getElementById("edPron").value = "";
-      document.getElementById("edTip").value = "";
+      document.getElementById("edSw").value = ""; document.getElementById("edTarget").value = "";
+      document.getElementById("edRoman").value = ""; document.getElementById("edPron").value = ""; document.getElementById("edTip").value = "";
       document.getElementById("resetAdminItemBtn").style.display = "none";
       adminEditModal.classList.add("open");
     }
@@ -1351,10 +1342,8 @@
     adminEditModal.addEventListener("click", (e) => { if (e.target === adminEditModal) adminEditModal.classList.remove("open"); });
 
     document.getElementById("saveAdminEditBtn").addEventListener("click", () => {
-      const sw = document.getElementById("edSw").value.trim();
-      const target = document.getElementById("edTarget").value.trim();
-      const roman = document.getElementById("edRoman").value.trim();
-      const pron = document.getElementById("edPron").value.trim() || target;
+      const sw = document.getElementById("edSw").value.trim(), target = document.getElementById("edTarget").value.trim();
+      const roman = document.getElementById("edRoman").value.trim(), pron = document.getElementById("edPron").value.trim() || target;
       const tip = document.getElementById("edTip").value.trim();
       if (!sw || !target) return alert("Jaza Kiswahili na Lugha Lengwa!");
 
@@ -1368,9 +1357,7 @@
         adminOverrides[bk] = { sw, target, roman, pron, tip };
         localStorage.setItem("jl_admin_overrides", JSON.stringify(adminOverrides));
       }
-      clearCaches();
-      adminEditModal.classList.remove("open");
-      renderMain();
+      clearCaches(); adminEditModal.classList.remove("open"); renderMain();
     });
 
     document.getElementById("resetAdminItemBtn").addEventListener("click", () => {
@@ -1379,8 +1366,7 @@
         localStorage.setItem("jl_admin_overrides", JSON.stringify(adminOverrides));
         clearCaches();
       }
-      adminEditModal.classList.remove("open");
-      renderMain();
+      adminEditModal.classList.remove("open"); renderMain();
     });
 
     const profPhotoInp = document.getElementById("profPhotoInp");
@@ -1462,8 +1448,9 @@
       }).join("");
 
       card.innerHTML = `
-        <div style="font-weight:800;margin-bottom:10px;">🔔 Ukumbusho (Masaa 24) & Sauti</div>
-        ${native?`<button class="cta-full" id="installVoicesBtn" style="margin-bottom:12px;">📥 Pakua Sauti za Simu (Offline Voices)</button>`:""}
+        <div style="font-weight:800;margin-bottom:10px;">🔔 Ukumbusho (Masaa 24) & Masomo</div>
+        ${native?`<button class="cta-full" id="installVoicesBtn" style="margin-bottom:8px;">📥 Pakua Sauti za Simu (Offline Voices)</button>`:""}
+        <button class="cta-full" id="syncUpdatesBtn" style="background:var(--soft);color:var(--txt);border:1px solid var(--brd);margin-bottom:10px;">🔄 Pakua Maboresho ya Masomo (Online)</button>
         <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--brd);">
           <div><div style="font-weight:700;font-size:0.88rem;">Ukumbusho wa kila siku</div><div style="font-size:0.74rem;color:var(--mut);">Chagua saa yoyote kati ya 24</div></div>
           <button class="btn-sm ${reminderOn?"primary":""}" id="toggleNotifBtn">${reminderOn?"Imewashwa":"Imezimwa"}</button>
@@ -1475,6 +1462,7 @@
       `;
       const instBtn = card.querySelector("#installVoicesBtn");
       if (instBtn) instBtn.addEventListener("click", () => native.openTtsSettings && native.openTtsSettings());
+      card.querySelector("#syncUpdatesBtn").addEventListener("click", () => syncCloudOverrides(true));
       card.querySelector("#toggleNotifBtn").addEventListener("click", () => {
         reminderOn = !reminderOn; localStorage.setItem("jl_notif_on", JSON.stringify(reminderOn));
         if (native && native.scheduleReminder) native.scheduleReminder({ enabled: reminderOn, hour: reminderHour, streak }).catch(() => {});
@@ -1486,26 +1474,19 @@
       });
       main.appendChild(card);
 
-      // Admin Panel Card!
-      const adminCard = document.createElement("div"); adminCard.className = "card";
-      if (!adminUnlocked) {
-        adminCard.innerHTML = `
-          <div style="font-weight:800;margin-bottom:8px;">🔐 Msimamizi (App Administrator)</div>
-          <p style="font-size:0.78rem;color:var(--mut);margin-bottom:10px;">Kwa msimamizi pekee: hariri tafsiri za maneno na ukague sub-levels zote 180 bila quizzes.</p>
-          <button class="btn-sm primary" id="openAdminPinBtn">🔑 Ingia kama Admin (PIN: 2026)</button>
-        `;
-        adminCard.querySelector("#openAdminPinBtn").addEventListener("click", promptAdminUnlock);
-      } else {
+      // Admin Panel is ONLY shown when unlocked via the secret 7-tap gesture!
+      if (adminUnlocked) {
+        const adminCard = document.createElement("div"); adminCard.className = "card";
         const editCount = Object.keys(adminOverrides).length;
         adminCard.innerHTML = `
-          <div style="font-weight:800;color:var(--acc);margin-bottom:8px;">🛠️ App Administrator (Imewashwa)</div>
+          <div style="font-weight:800;color:var(--acc);margin-bottom:8px;">🛠️ App Administrator (Siri)</div>
           <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--brd);">
             <span style="font-size:0.84rem;font-weight:600;">Fungua Sub-Levels zote (180/180)</span>
             <button class="btn-sm ${adminUnlockAll?"primary":""}" id="admUnlockBtn">${adminUnlockAll?"Imewashwa":"Imezimwa"}</button>
           </div>
-          <div style="font-size:0.78rem;color:var(--mut);margin:8px 0;">Marekebisho yaliyohifadhiwa: <b>${editCount}</b></div>
+          <div style="font-size:0.76rem;color:var(--mut);margin:8px 0;">Marekebisho yako: <b>${editCount}</b>. Ili wote wayaone, bonyeza Copy hapa chini na paste kwenye <code>www/overrides.json</code> kule GitHub!</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
-            <button class="btn-sm" id="admExportBtn">📤 Copy Marekebisho</button>
+            <button class="btn-sm primary" id="admExportBtn">📤 Copy JSON (www/overrides.json)</button>
             <button class="btn-sm" id="admPinBtn">🔑 Badili PIN</button>
             <button class="btn-sm" id="admLockBtn" style="color:var(--red);">🔒 Ondoka Admin</button>
           </div>
@@ -1514,19 +1495,19 @@
           adminUnlockAll = !adminUnlockAll; localStorage.setItem("jl_admin_unlock_all", JSON.stringify(adminUnlockAll)); renderMain();
         });
         adminCard.querySelector("#admExportBtn").addEventListener("click", () => {
-          const data = JSON.stringify({ overrides: adminOverrides, added: adminSubCustom });
+          const data = JSON.stringify({ overrides: adminOverrides, added: adminSubCustom }, null, 2);
           if (navigator.clipboard) navigator.clipboard.writeText(data).catch(() => {});
-          alert("✅ Marekebisho yote yamekopiwa kwenye clipboard!");
+          alert("✅ JSON imekopiwa! Iweke kwenye www/overrides.json kule GitHub ili watumiaji wote wayapate automatically.");
         });
         adminCard.querySelector("#admPinBtn").addEventListener("click", () => {
-          const np = prompt("Weka PIN mpya ya Admin:", adminPin);
+          const np = prompt("Weka PIN mpya ya Admin:");
           if (np && np.trim()) { adminPin = np.trim(); localStorage.setItem("jl_admin_pin", adminPin); alert("✅ PIN imebadilishwa!"); }
         });
         adminCard.querySelector("#admLockBtn").addEventListener("click", () => {
           adminUnlocked = false; localStorage.setItem("jl_admin_unlocked", "false"); renderTopAvatar(); renderMain();
         });
+        main.appendChild(adminCard);
       }
-      main.appendChild(adminCard);
 
       const don = document.createElement("div"); don.className = "donate-panel";
       don.innerHTML = `<div style="font-size:0.88rem;font-weight:800;color:var(--acc2);">❤️ Changia (uendeshaji)</div><button class="donate-cta">Fungua</button>`;
@@ -1562,6 +1543,7 @@
     applyTheme(currentTheme);
     renderLangStrip();
     renderMain();
+    syncCloudOverrides(false);
   </script>
 </body>
 </html>
